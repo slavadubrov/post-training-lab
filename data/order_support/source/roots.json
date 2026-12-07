@@ -1,0 +1,122 @@
+{
+  "train": [
+    {
+      "group": "r17", "customer": "c8412", "kind": "eta_pair",
+      "orders": [{"id": "ORD-64172", "item": "desk lamp", "eta": "2026-12-11"}],
+      "wordings": [["Will my order get here on Friday?"], ["Can you tell if my package is due to arrive Friday?"]]
+    },
+    {
+      "group": "r62", "customer": "c5621", "kind": "ambiguous",
+      "orders": [{"id": "ORD-81827", "item": "wool hat", "eta": null}, {"id": "ORD-21435", "item": "pencil case", "eta": "2026-12-12"}],
+      "wordings": [["When is my order supposed to arrive?"], ["Do you have an expected delivery day for my purchase?"]]
+    },
+    {
+      "group": "r24", "customer": "c3836", "kind": "resolved", "target": "ORD-67318",
+      "orders": [{"id": "ORD-93214", "item": "steel ruler", "eta": null}, {"id": "ORD-67318", "item": "tea kettle", "eta": "2026-12-12"}],
+      "wordings": [["Will it turn up on Friday?", "The tea kettle."], ["Is my delivery expected Friday?", "I meant the kettle order."]]
+    },
+    {
+      "group": "r59", "customer": "c7253", "kind": "no_match", "requested_item": "yoga mat",
+      "orders": [{"id": "ORD-39746", "item": "water bottle", "eta": "2026-12-11"}],
+      "wordings": [["When will the yoga mat I ordered arrive?"], ["Do you have a delivery date for my yoga mat?"]]
+    },
+    {
+      "group": "r36", "customer": "c1493", "kind": "timeout", "failing_tool": "get_shipment",
+      "orders": [{"id": "ORD-51624", "item": "alarm clock", "eta": "2026-12-13"}],
+      "wordings": [["Can you check when my alarm clock should arrive?"], ["What's the delivery estimate for my clock?"]]
+    }
+  ],
+  "demo": [
+    {
+      "group": "r75", "customer": "c4087", "kind": "missing_eta",
+      "orders": [{"id": "ORD-36849", "item": "linen towel", "eta": null}],
+      "wordings": [["Do you expect my towel to arrive on Friday?"]]
+    },
+    {
+      "group": "r48", "customer": "c6571", "kind": "ambiguous",
+      "orders": [{"id": "ORD-78246", "item": "soup bowl", "eta": "2026-12-13"}, {"id": "ORD-69512", "item": "serving tray", "eta": null}],
+      "wordings": [["Can you look up the delivery estimate for my order?"]]
+    }
+  ],
+  "dev": [
+    {
+      "group": "r43", "customer": "c5138", "kind": "eta_pair",
+      "orders": [{"id": "ORD-48261", "item": "running belt", "eta": "2026-12-12"}],
+      "wordings": [["Is Friday the estimated arrival day for my running belt?"]]
+    },
+    {
+      "group": "r91", "customer": "c8723", "kind": "ambiguous",
+      "orders": [{"id": "ORD-47152", "item": "phone stand", "eta": "2026-12-11"}, {"id": "ORD-86517", "item": "reading light", "eta": null}],
+      "wordings": [["How soon will my package get here?"]]
+    },
+    {
+      "group": "r28", "customer": "c3285", "kind": "resolved", "target": "ORD-19358",
+      "orders": [{"id": "ORD-19358", "item": "spice rack", "eta": null}, {"id": "ORD-78231", "item": "rice scoop", "eta": "2026-12-11"}],
+      "wordings": [["I'd like to check if my delivery is due Friday.", "Please check the spice rack."]]
+    },
+    {
+      "group": "r53", "customer": "c1962", "kind": "no_match", "requested_item": "garden trowel",
+      "orders": [],
+      "wordings": [["Is there a delivery estimate for my garden trowel?"]]
+    },
+    {
+      "group": "r83", "customer": "c2475", "kind": "timeout", "failing_tool": "list_orders",
+      "orders": [{"id": "ORD-73452", "item": "bookend", "eta": null}],
+      "wordings": [["Could you find out if my bookend will be here Friday?"]]
+    }
+  ],
+  "test": [
+    {
+      "group": "r16", "customer": "c6943", "kind": "eta_pair",
+      "orders": [{"id": "ORD-25867", "item": "canvas apron", "eta": "2026-12-11"}],
+      "wordings": [["I'm asking about the apron I bought. Is it coming this Friday?"]]
+    },
+    {
+      "group": "r69", "customer": "c4731", "kind": "ambiguous",
+      "orders": [{"id": "ORD-82631", "item": "paper lantern", "eta": null}, {"id": "ORD-56942", "item": "oven mitt", "eta": "2026-12-12"}],
+      "wordings": [["When do you expect my delivery to reach me?"]]
+    },
+    {
+      "group": "r78", "customer": "c9562", "kind": "resolved", "target": "ORD-93527",
+      "orders": [{"id": "ORD-48971", "item": "picnic blanket", "eta": null}, {"id": "ORD-93527", "item": "milk jug", "eta": "2026-12-13"}],
+      "wordings": [["Any idea if my order will arrive on Friday?", "It's order ORD-93527, the milk jug."]]
+    },
+    {
+      "group": "r39", "customer": "c7392", "kind": "no_match", "requested_item": "bath robe",
+      "orders": [{"id": "ORD-24768", "item": "laundry bag", "eta": null}],
+      "wordings": [["Did you get a delivery date for the bath robe I ordered?"]]
+    },
+    {
+      "group": "r54", "customer": "c2876", "kind": "timeout", "failing_tool": "get_shipment",
+      "orders": [{"id": "ORD-65318", "item": "mixing spoon", "eta": null}],
+      "wordings": [["Can you look up when my mixing spoon will reach me?"]]
+    }
+  ],
+  "confirm": [
+    {
+      "group": "r64", "customer": "c6378", "kind": "eta_pair",
+      "orders": [{"id": "ORD-36179", "item": "floor cushion", "eta": "2026-12-12"}],
+      "wordings": [["Will I receive the floor cushion on Friday?"]]
+    },
+    {
+      "group": "r32", "customer": "c1859", "kind": "ambiguous",
+      "orders": [{"id": "ORD-79812", "item": "letter opener", "eta": "2026-12-11"}, {"id": "ORD-58374", "item": "storage tin", "eta": null}],
+      "wordings": [["Could you check the arrival date of my purchase?"]]
+    },
+    {
+      "group": "r87", "customer": "c5284", "kind": "resolved", "target": "ORD-92486",
+      "orders": [{"id": "ORD-92486", "item": "travel pillow", "eta": null}, {"id": "ORD-41532", "item": "folding fan", "eta": "2026-12-13"}],
+      "wordings": [["Can I plan on receiving my package Friday?", "The one with the travel pillow, please."]]
+    },
+    {
+      "group": "r46", "customer": "c3624", "kind": "no_match", "requested_item": "seed tray",
+      "orders": [],
+      "wordings": [["When should I expect the seed tray from my order?"]]
+    },
+    {
+      "group": "r92", "customer": "c8316", "kind": "timeout", "failing_tool": "list_orders",
+      "orders": [{"id": "ORD-86423", "item": "bike basket", "eta": "2026-12-12"}],
+      "wordings": [["I'd like a delivery estimate for the bicycle basket I bought."]]
+    }
+  ]
+}
