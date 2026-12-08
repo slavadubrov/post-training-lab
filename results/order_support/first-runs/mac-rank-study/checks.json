@@ -1,0 +1,344 @@
+{
+  "project": "qwen-order-support",
+  "reported_at_utc": "2026-12-07T12:10:50.853151+00:00",
+  "source_commit": "e9d6c61a77836e26ef42a6af513717b5c6a63ed8",
+  "lock_sha256": "e3bcd504de087a300d0f30c91ad402a77e31daaf65fee752cfd9360b14bcf07a",
+  "grader_sha256": "d73c6bb2c2c3167db5e2cbefe0e6b7429fbe490314ca87271d7532b2061c8942",
+  "environment": {
+    "python": "3.11.16",
+    "uv": "uv 0.13.8 (Homebrew 2026-11-12 aarch64-apple-darwin)",
+    "ruff": "0.17.6",
+    "pyrefly": "1.5.0",
+    "skylos": "5.8.0",
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "peft": "0.17.1"
+  },
+  "make_results": {
+    "setup": "passed",
+    "format": "passed, no changes",
+    "lint": "passed",
+    "types": "passed, 0 errors",
+    "test": "passed, 33 tests",
+    "scan-advice": "passed, 12 grouped maintainability findings",
+    "scan-security": "failed, 15 dependency advisories",
+    "check_exit_code": 2
+  },
+  "source_coverage": {
+    "python_files": 20,
+    "ruff_files_missing": 0,
+    "pyrefly_files_missing": 0
+  },
+  "security_scan": {
+    "command": "SKYLOS_NO_TELEMETRY=1 uv run --locked skylos . --no-upload --no-clipboard --danger --secrets --ai-defects --sca --gate --format json",
+    "exit_code": 1,
+    "reasons": [
+      "15 dependency vulnerabilities (max: 0)"
+    ],
+    "coverage": "complete",
+    "packages_queried": 114,
+    "source_security_findings": 0,
+    "secrets": 0,
+    "ai_defects": 0,
+    "advisories": [
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-63cw-57p8-fm3p",
+        "cve": "CVE-2026-24747",
+        "severity": "HIGH",
+        "affected": "<2.10.0",
+        "fixed_versions_listed": [
+          "2.10.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-63cw-57p8-fm3p"
+      },
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-qfhq-4f3w-5fph",
+        "cve": "CVE-2025-3001",
+        "severity": "LOW",
+        "affected": "<2.10.0",
+        "fixed_versions_listed": [
+          "2.10.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-qfhq-4f3w-5fph"
+      },
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-rrmf-rvhw-rf47",
+        "cve": "CVE-2025-3000",
+        "severity": "LOW",
+        "affected": "<2.13.0",
+        "fixed_versions_listed": [
+          "2.13.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-rrmf-rvhw-rf47"
+      },
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-vgrw-7cvw-pwgx",
+        "cve": "CVE-2025-2999",
+        "severity": "MEDIUM",
+        "affected": "<2.9.1",
+        "fixed_versions_listed": [
+          "2.9.1"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-vgrw-7cvw-pwgx"
+      },
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "PYSEC-2025-203",
+        "cve": "CVE-2025-55551",
+        "severity": "UNKNOWN",
+        "affected": "<2.9.0",
+        "fixed_versions_listed": [
+          "2.9.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/PYSEC-2025-203"
+      },
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "PYSEC-2025-204",
+        "cve": "CVE-2025-55552",
+        "severity": "UNKNOWN",
+        "affected": "<2.9.0",
+        "fixed_versions_listed": [
+          "2.9.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/PYSEC-2025-204"
+      },
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "PYSEC-2025-206",
+        "cve": "CVE-2025-55554",
+        "severity": "UNKNOWN",
+        "affected": "<2.9.0",
+        "fixed_versions_listed": [
+          "2.9.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/PYSEC-2025-206"
+      },
+      {
+        "package": "torch",
+        "version": "2.8.0",
+        "dependency": "direct runtime",
+        "osv_id": "PYSEC-2026-139",
+        "cve": "CVE-2026-4538",
+        "severity": "UNKNOWN",
+        "affected": "<=2.10.0",
+        "fixed_versions_listed": [],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/PYSEC-2026-139"
+      },
+      {
+        "package": "transformers",
+        "version": "4.57.1",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-29pf-2h5f-8g72",
+        "cve": "CVE-2026-4372",
+        "severity": "HIGH",
+        "affected": "<5.3.0",
+        "fixed_versions_listed": [
+          "5.3.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-29pf-2h5f-8g72"
+      },
+      {
+        "package": "transformers",
+        "version": "4.57.1",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-69w3-r845-3855",
+        "cve": "CVE-2026-1839",
+        "severity": "MEDIUM",
+        "affected": "<5.0.0rc3",
+        "fixed_versions_listed": [
+          "5.0.0rc3"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-69w3-r845-3855"
+      },
+      {
+        "package": "transformers",
+        "version": "4.57.1",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-fgcw-684q-jj6r",
+        "cve": "CVE-2026-5241",
+        "severity": "HIGH",
+        "affected": "<5.5.0",
+        "fixed_versions_listed": [
+          "5.5.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-fgcw-684q-jj6r"
+      },
+      {
+        "package": "transformers",
+        "version": "4.57.1",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-x9r9-c232-4q39",
+        "cve": "CVE-2026-80047",
+        "severity": "HIGH",
+        "affected": ">=4.49.0, <=5.8.1",
+        "fixed_versions_listed": [],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-x9r9-c232-4q39"
+      },
+      {
+        "package": "transformers",
+        "version": "4.57.1",
+        "dependency": "direct runtime",
+        "osv_id": "GHSA-xrqw-3rrv-vx5w",
+        "cve": "CVE-2026-9856",
+        "severity": "HIGH",
+        "affected": "<5.10.0",
+        "fixed_versions_listed": [
+          "5.10.0"
+        ],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/GHSA-xrqw-3rrv-vx5w"
+      },
+      {
+        "package": "transformers",
+        "version": "4.57.1",
+        "dependency": "direct runtime",
+        "osv_id": "PYSEC-2025-217",
+        "cve": "CVE-2025-14929",
+        "severity": "UNKNOWN",
+        "affected": "<=5.0.0-rc0",
+        "fixed_versions_listed": [],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/PYSEC-2025-217"
+      },
+      {
+        "package": "transformers",
+        "version": "4.57.1",
+        "dependency": "direct runtime",
+        "osv_id": "PYSEC-2025-218",
+        "cve": "CVE-2025-14930",
+        "severity": "UNKNOWN",
+        "affected": "<=4.57.1",
+        "fixed_versions_listed": [],
+        "withdrawn": null,
+        "reachability": "inconclusive",
+        "source": "https://osv.dev/vulnerability/PYSEC-2025-218"
+      }
+    ]
+  },
+  "historical_evidence": {
+    "source_commit": "16e46af09e3517794f45605b5a0c0f578715bac0",
+    "verified_source_files": 9,
+    "verified_protocol_sha256": "4bca502102fd8979e210311679a3463cf84a95e5ef1ddb706bbc8598dca2c98a",
+    "verified_dev_trace_sha256": "9aecd1da39f04f7b69a7797df1b8de9ef03dd024b3d22e141ea9993309e3bd4a",
+    "identical_runtime_package_records": 44,
+    "replay": {
+      "dev": {
+        "conversations": 18,
+        "by_arm": {
+          "default": {
+            "total": 6,
+            "archived_passed": 3,
+            "revised_passed": 3
+          },
+          "explicit": {
+            "total": 6,
+            "archived_passed": 5,
+            "revised_passed": 5
+          },
+          "few_shot": {
+            "total": 6,
+            "archived_passed": 2,
+            "revised_passed": 2
+          }
+        }
+      },
+      "baseline": {
+        "conversations": 18,
+        "by_arm": {
+          "default": {
+            "total": 6,
+            "archived_passed": 2,
+            "revised_passed": 2
+          },
+          "explicit": {
+            "total": 6,
+            "archived_passed": 5,
+            "revised_passed": 5
+          },
+          "few_shot": {
+            "total": 6,
+            "archived_passed": 1,
+            "revised_passed": 1
+          }
+        }
+      },
+      "compare": {
+        "conversations": 12,
+        "by_arm": {
+          "off": {
+            "total": 6,
+            "archived_passed": 6,
+            "revised_passed": 5
+          },
+          "on": {
+            "total": 6,
+            "archived_passed": 4,
+            "revised_passed": 4
+          }
+        }
+      }
+    },
+    "verdict_changes": [
+      {
+        "phase": "compare",
+        "case_id": "r64-known_eta",
+        "arm": "off",
+        "archived": {
+          "passed": true,
+          "reasons": []
+        },
+        "revised": {
+          "passed": false,
+          "reasons": [
+            "UNSUPPORTED_DATE"
+          ]
+        }
+      }
+    ]
+  }
+}

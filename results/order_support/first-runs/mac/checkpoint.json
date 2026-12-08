@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "hub_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "source": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554",
+  "checked": "2026-12-05",
+  "weights_matched_hub_lfs_sha256": {
+    "model-00001-of-00003.safetensors": {
+      "sha256": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+      "bytes": 3957900840
+    },
+    "model-00002-of-00003.safetensors": {
+      "sha256": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+      "bytes": 3987450520
+    },
+    "model-00003-of-00003.safetensors": {
+      "sha256": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+      "bytes": 99630640
+    }
+  },
+  "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "hardware": {
+    "chip": "Apple M5 Max",
+    "metal_gpu_cores": 40,
+    "unified_memory_gb": 64,
+    "macos": "27.2.1",
+    "free_disk_before_download": "1.2 TiB (df -h)"
+  }
+}

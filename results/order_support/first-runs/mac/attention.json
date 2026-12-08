@@ -1,0 +1,80 @@
+{
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "split": "dev",
+  "case": "r43-missing_eta",
+  "prompt": "explicit",
+  "results": [
+    {
+      "device": "cpu",
+      "attention": "eager",
+      "dtype": "torch.float32",
+      "top5_next_ids": [
+        151657,
+        151658,
+        151644,
+        151645,
+        66549
+      ],
+      "top5_next_logits": [
+        33.00822448730469,
+        24.465747833251953,
+        20.97459602355957,
+        20.376121520996094,
+        20.246780395507812
+      ],
+      "generated": "<tool_call>\n{\"name\": \"list_orders\", \"arguments\": {}}\n</tool_call><|im_end|>",
+      "elapsed_seconds": 24.541688541998155
+    },
+    {
+      "device": "mps",
+      "attention": "eager",
+      "dtype": "torch.bfloat16",
+      "top5_next_ids": [
+        151657,
+        151658,
+        151644,
+        151645,
+        66549
+      ],
+      "top5_next_logits": [
+        33.0,
+        24.375,
+        21.0,
+        20.25,
+        20.125
+      ],
+      "generated": "<tool_call>\n{\"name\": \"list_orders\", \"arguments\": {}}\n</tool_call><|im_end|>",
+      "elapsed_seconds": 10.70916374999797
+    },
+    {
+      "device": "mps",
+      "attention": "sdpa",
+      "dtype": "torch.bfloat16",
+      "top5_next_ids": [
+        40,
+        785,
+        9454,
+        2753,
+        1249
+      ],
+      "top5_next_logits": [
+        30.375,
+        27.75,
+        27.5,
+        27.0,
+        25.0
+      ],
+      "generated": "I don't have access to your order details or shipment information. You haven't provided any order or shipment data for me to check",
+      "elapsed_seconds": 2.9141144999885
+    }
+  ],
+  "method": {
+    "user": "Is Friday the estimated arrival day for my running belt?",
+    "messages": "explicit system prompt, the user question and both unchanged tool schemas; native tokenizer generation prefix",
+    "greedy": true,
+    "max_new_tokens": 26,
+    "use_model_defaults": false,
+    "first_token_scores": "Final-position logits with cache disabled before a separate greedy generation.",
+    "purpose": "Development diagnostic. Timing includes loading and was not a latency benchmark."
+  }
+}

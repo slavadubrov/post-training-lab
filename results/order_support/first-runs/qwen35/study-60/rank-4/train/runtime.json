@@ -1,0 +1,39 @@
+{
+  "runtime": {
+    "checkpoint": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "tokenizer": "Qwen3_5Tokenizer",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "precision": "bf16",
+    "device": "mps",
+    "device_name": "Apple M5 Max",
+    "attention": "eager",
+    "python": "3.11.16",
+    "platform": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.5.0"
+    },
+    "cuda_version": null,
+    "load_seconds": 4.372530207969248,
+    "base_parameters": 4205751296,
+    "memory_after_load": {
+      "process_peak_rss_bytes": 1703854080,
+      "mps_current_bytes": 8415182336,
+      "mps_driver_current_bytes": 18362269696
+    },
+    "source_git_commit": "d14fc61c657c15e17092d0b0f6b1cc48deeb0f6f"
+  },
+  "protocol_sha256": "7a30bd3a463d80e9136c1f479b00ef83e066d059e7bc173b44bb7492308ece83",
+  "selected": "explicit",
+  "train_rows_sha256": "afe7b1a3a11341ffd9d8c9077a7b6cb048d50e0e1d58604473867f64462df072",
+  "training_script_sha256": "c168cfe38e155667801aa42f3176ec98e9ea68447584d7ad50aa9b7863fae198",
+  "seconds_including_audit_and_save": 201.79753820796032,
+  "adapter_sha256": "892dd935ec6f42c9991ed8373781146ccea3b687568b455e93a3dfd265ef0194",
+  "adapter_config_sha256": "be53900cd3992b4379bac840c4b5f4c2784d4c9a6f5b830ad55379b6d08e50ea"
+}

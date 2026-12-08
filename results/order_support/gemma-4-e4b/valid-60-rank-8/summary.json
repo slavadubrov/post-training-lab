@@ -1,0 +1,34 @@
+{
+  "cases": 72,
+  "groups": 70,
+  "passed": 72,
+  "cases_with_critical_error": 0,
+  "mean_reward": 1.0,
+  "failure_reasons": {},
+  "seconds_p50": 1.927559999981895,
+  "seconds_p95": 2.92999387497548,
+  "runtime": {
+    "model": "google/gemma-4-E4B-it",
+    "revision": null,
+    "adapter": "results/order_support/gemma-4-e4b/sft-60-rank-8/adapter",
+    "chat_template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "f25028aa1aab9a5389894d244c4dda9bda0e1c06",
+    "code_has_uncommitted_changes": false
+  },
+  "data_file": "data/order_support/valid.jsonl",
+  "data_sha256": "574759ff9cba8fa8e9ac44b6b30fb06b804ba19b74e3565967204b96d2cc3545",
+  "task": "tasks.order_support",
+  "variant": null,
+  "template_args": {},
+  "max_new_tokens": 192,
+  "decoding": "greedy"
+}

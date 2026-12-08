@@ -1,0 +1,64 @@
+{
+  "mode": "preflight",
+  "device": "mps",
+  "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "config": {
+    "seed": 42,
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "base_precision": "bfloat16",
+    "adapter_dtype": "float32",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_dropout": 0.0,
+    "trainable_parameters": 2949120,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "grad_norm_clip": 1.0,
+    "microbatch": 1,
+    "gradient_accumulation": 1,
+    "gradient_checkpointing": "non-reentrant",
+    "max_length": 2048,
+    "epochs": null
+  },
+  "training_split_examples": 12,
+  "examples": 1,
+  "steps": 1,
+  "nonpadding_tokens_processed": 584,
+  "supervised_tokens_processed": 83,
+  "longest_case_id": "r24-resolved-p1",
+  "longest_input_tokens": 584,
+  "truncated_rows": 0,
+  "tracked_parameter": "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+  "step_log": [
+    {
+      "step": 1,
+      "case_id": "r24-resolved-p1",
+      "loss": 1.6995106935501099,
+      "gradient_norm_before_clip": 4.92730188369751,
+      "max_abs_update": 9.999974281527102e-05,
+      "seconds": 1.581043749989476
+    }
+  ],
+  "loss_probe_case_id": null,
+  "probe_loss_before": null,
+  "probe_loss_after": null,
+  "overfit_minimum_relative_drop": null,
+  "overfit_passed": null,
+  "adapter": null,
+  "memory": {
+    "method": "Maximum of synchronized MPS samples before adapter creation, after each forward, backward and optimizer update, and after save. Samples can miss transient allocations.",
+    "max_sampled_allocated_bytes": 8605267200,
+    "max_sampled_driver_bytes": 11249549312,
+    "process_peak_rss_bytes": 599736320,
+    "rss_method": "getrusage(RUSAGE_SELF).ru_maxrss for the process lifetime, converted to bytes"
+  },
+  "optimizer_loop_seconds": 1.581043749989476,
+  "nonpadding_tokens_per_optimizer_second": 369.37624275348946,
+  "elapsed_seconds_excluding_base_load": 1.6994201670167968
+}

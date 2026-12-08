@@ -1,0 +1,5168 @@
+{
+ "train": [
+  {
+   "group": "s00",
+   "customer": "shopper00",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70000",
+     "item": "coffee grinder",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "My coffee grinder is a birthday gift. Can I count on getting it Friday?"
+    ]
+   ]
+  },
+  {
+   "group": "s01",
+   "customer": "shopper01",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70002",
+     "item": "soup pot",
+     "eta": null
+    },
+    {
+     "id": "ORD-70003",
+     "item": "bread knife",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Do you know when my parcel gets here?"
+    ]
+   ]
+  },
+  {
+   "group": "s02",
+   "customer": "shopper02",
+   "kind": "resolved",
+   "target": "ORD-70005",
+   "orders": [
+    {
+     "id": "ORD-70004",
+     "item": "tea tin",
+     "eta": "2026-12-18"
+    },
+    {
+     "id": "ORD-70005",
+     "item": "dish rack",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Will my delivery arrive on Friday?",
+     "The dish rack, please."
+    ]
+   ]
+  },
+  {
+   "group": "s03",
+   "customer": "shopper03",
+   "kind": "no_match",
+   "requested_item": "woven rug",
+   "orders": [
+    {
+     "id": "ORD-70006",
+     "item": "mirror",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "Is there a delivery date for my woven rug?"
+    ]
+   ]
+  },
+  {
+   "group": "s04",
+   "customer": "shopper04",
+   "kind": "timeout",
+   "failing_tool": "list_orders",
+   "orders": [
+    {
+     "id": "ORD-70008",
+     "item": "air pump",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "When should I expect the air pump?"
+    ]
+   ]
+  },
+  {
+   "group": "s05",
+   "customer": "shopper05",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70010",
+     "item": "bath mat",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "Is the bath mat expected before dinner on Friday?"
+    ]
+   ]
+  },
+  {
+   "group": "s06",
+   "customer": "shopper06",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70012",
+     "item": "running shoes",
+     "eta": null
+    },
+    {
+     "id": "ORD-70013",
+     "item": "gym towel",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm going out this week. Can you look up my delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "s07",
+   "customer": "shopper07",
+   "kind": "resolved",
+   "target": "ORD-70014",
+   "orders": [
+    {
+     "id": "ORD-70014",
+     "item": "door mat",
+     "eta": "2026-12-20"
+    },
+    {
+     "id": "ORD-70015",
+     "item": "shoe brush",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you check the expected date for my order?",
+     "I meant the door mat."
+    ]
+   ]
+  },
+  {
+   "group": "s08",
+   "customer": "shopper08",
+   "kind": "no_match",
+   "requested_item": "oven glove",
+   "orders": [],
+   "wordings": [
+    [
+     "Can you check the oven glove I thought I'd ordered?"
+    ]
+   ]
+  },
+  {
+   "group": "s09",
+   "customer": "shopper09",
+   "kind": "timeout",
+   "failing_tool": "get_shipment",
+   "orders": [
+    {
+     "id": "ORD-70018",
+     "item": "storage box",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "Please look up the delivery date for my storage box."
+    ]
+   ]
+  },
+  {
+   "group": "s10",
+   "customer": "shopper10",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70020",
+     "item": "wall calendar",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "Does the tracking for my wall calendar say it'll be here Friday?"
+    ]
+   ]
+  },
+  {
+   "group": "s11",
+   "customer": "shopper11",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70022",
+     "item": "leather belt",
+     "eta": null
+    },
+    {
+     "id": "ORD-70023",
+     "item": "canvas wallet",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "When should I be home for my order?"
+    ]
+   ]
+  },
+  {
+   "group": "s12",
+   "customer": "shopper12",
+   "kind": "resolved",
+   "target": "ORD-70025",
+   "orders": [
+    {
+     "id": "ORD-70024",
+     "item": "bed sheet",
+     "eta": "2026-12-17"
+    },
+    {
+     "id": "ORD-70025",
+     "item": "pillowcase",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Will I have my package this Friday?",
+     "The pillowcase is the one I need."
+    ]
+   ]
+  },
+  {
+   "group": "s13",
+   "customer": "shopper13",
+   "kind": "no_match",
+   "requested_item": "wicker basket",
+   "orders": [
+    {
+     "id": "ORD-70026",
+     "item": "lamp shade",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "I need my wicker basket this week. Where is it?"
+    ]
+   ]
+  },
+  {
+   "group": "s14",
+   "customer": "shopper14",
+   "kind": "timeout",
+   "failing_tool": "list_orders",
+   "orders": [
+    {
+     "id": "ORD-70028",
+     "item": "hand mixer",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you get the latest estimate for the hand mixer?"
+    ]
+   ]
+  },
+  {
+   "group": "s15",
+   "customer": "shopper15",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70030",
+     "item": "garden hose",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you see whether my garden hose is due on Friday?"
+    ]
+   ]
+  },
+  {
+   "group": "s16",
+   "customer": "shopper16",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70032",
+     "item": "wooden shelf",
+     "eta": null
+    },
+    {
+     "id": "ORD-70033",
+     "item": "brass hook",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Could you check the expected arrival for my purchase?"
+    ]
+   ]
+  },
+  {
+   "group": "s17",
+   "customer": "shopper17",
+   "kind": "resolved",
+   "target": "ORD-70034",
+   "orders": [
+    {
+     "id": "ORD-70034",
+     "item": "bike helmet",
+     "eta": "2026-12-14"
+    },
+    {
+     "id": "ORD-70035",
+     "item": "cycle bell",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "Could you look up my delivery?",
+     "Please check the helmet."
+    ]
+   ]
+  },
+  {
+   "group": "s18",
+   "customer": "shopper18",
+   "kind": "no_match",
+   "requested_item": "shoe horn",
+   "orders": [],
+   "wordings": [
+    [
+     "Has my shoe horn been sent yet?"
+    ]
+   ]
+  },
+  {
+   "group": "s19",
+   "customer": "shopper19",
+   "kind": "timeout",
+   "failing_tool": "get_shipment",
+   "orders": [
+    {
+     "id": "ORD-70038",
+     "item": "sketchbook",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "How soon will my sketchbook arrive?"
+    ]
+   ]
+  },
+  {
+   "group": "s20",
+   "customer": "shopper20",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70040",
+     "item": "camping stove",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "I leave on Friday. When does the carrier expect my camping stove?"
+    ]
+   ]
+  },
+  {
+   "group": "s21",
+   "customer": "shopper21",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70042",
+     "item": "mixing spoon",
+     "eta": null
+    },
+    {
+     "id": "ORD-70043",
+     "item": "kitchen timer",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "What day is my order supposed to turn up?"
+    ]
+   ]
+  },
+  {
+   "group": "s22",
+   "customer": "shopper22",
+   "kind": "resolved",
+   "target": "ORD-70045",
+   "orders": [
+    {
+     "id": "ORD-70044",
+     "item": "dinner plate",
+     "eta": "2026-12-11"
+    },
+    {
+     "id": "ORD-70045",
+     "item": "linen napkin",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "Do you have the delivery date for my order?",
+     "It's the napkin I'm asking about."
+    ]
+   ]
+  },
+  {
+   "group": "s23",
+   "customer": "shopper23",
+   "kind": "no_match",
+   "requested_item": "bass strings",
+   "orders": [
+    {
+     "id": "ORD-70046",
+     "item": "guitar strap",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you look up the bass strings I bought?"
+    ]
+   ]
+  },
+  {
+   "group": "s24",
+   "customer": "shopper24",
+   "kind": "timeout",
+   "failing_tool": "list_orders",
+   "orders": [
+    {
+     "id": "ORD-70048",
+     "item": "spice rack",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Has the carrier set a date for my spice rack?"
+    ]
+   ]
+  },
+  {
+   "group": "s25",
+   "customer": "shopper25",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70050",
+     "item": "travel mug",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "Will my travel mug reach me by Friday?"
+    ]
+   ]
+  },
+  {
+   "group": "s26",
+   "customer": "shopper26",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70052",
+     "item": "pasta maker",
+     "eta": null
+    },
+    {
+     "id": "ORD-70053",
+     "item": "apron",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "Is there a delivery estimate for me?"
+    ]
+   ]
+  },
+  {
+   "group": "s27",
+   "customer": "shopper27",
+   "kind": "resolved",
+   "target": "ORD-70054",
+   "orders": [
+    {
+     "id": "ORD-70054",
+     "item": "screwdriver",
+     "eta": null
+    },
+    {
+     "id": "ORD-70055",
+     "item": "tape measure",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Is it due by Friday?",
+     "My screwdriver."
+    ]
+   ]
+  },
+  {
+   "group": "s28",
+   "customer": "shopper28",
+   "kind": "no_match",
+   "requested_item": "tablecloth",
+   "orders": [],
+   "wordings": [
+    [
+     "When will the tablecloth I ordered be here?"
+    ]
+   ]
+  },
+  {
+   "group": "s29",
+   "customer": "shopper29",
+   "kind": "timeout",
+   "failing_tool": "get_shipment",
+   "orders": [
+    {
+     "id": "ORD-70058",
+     "item": "bottle opener",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my bottle opener due soon?"
+    ]
+   ]
+  },
+  {
+   "group": "s30",
+   "customer": "shopper30",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70060",
+     "item": "picture frame",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "I was hoping to hang the picture frame Friday. Any delivery estimate?"
+    ]
+   ]
+  },
+  {
+   "group": "s31",
+   "customer": "shopper31",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70062",
+     "item": "rain jacket",
+     "eta": null
+    },
+    {
+     "id": "ORD-70063",
+     "item": "sun visor",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "Has the carrier posted a date for my package?"
+    ]
+   ]
+  },
+  {
+   "group": "s32",
+   "customer": "shopper32",
+   "kind": "resolved",
+   "target": "ORD-70065",
+   "orders": [
+    {
+     "id": "ORD-70064",
+     "item": "watering can",
+     "eta": "2026-12-19"
+    },
+    {
+     "id": "ORD-70065",
+     "item": "plant pot",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "Do you see when my package will arrive?",
+     "Please look up the plant pot."
+    ]
+   ]
+  },
+  {
+   "group": "s33",
+   "customer": "shopper33",
+   "kind": "no_match",
+   "requested_item": "water filter",
+   "orders": [
+    {
+     "id": "ORD-70066",
+     "item": "thermos",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "Does my water filter have a delivery estimate?"
+    ]
+   ]
+  },
+  {
+   "group": "s34",
+   "customer": "shopper34",
+   "kind": "timeout",
+   "failing_tool": "list_orders",
+   "orders": [
+    {
+     "id": "ORD-70068",
+     "item": "lamp base",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "What does tracking say about my lamp base?"
+    ]
+   ]
+  },
+  {
+   "group": "s35",
+   "customer": "shopper35",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70070",
+     "item": "tennis racket",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Is Friday still an option for my tennis racket delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "s36",
+   "customer": "shopper36",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70072",
+     "item": "notebook",
+     "eta": null
+    },
+    {
+     "id": "ORD-70073",
+     "item": "pen holder",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "I placed an order. When should I expect it?"
+    ]
+   ]
+  },
+  {
+   "group": "s37",
+   "customer": "shopper37",
+   "kind": "resolved",
+   "target": "ORD-70074",
+   "orders": [
+    {
+     "id": "ORD-70074",
+     "item": "pie dish",
+     "eta": "2026-12-21"
+    },
+    {
+     "id": "ORD-70075",
+     "item": "rolling pin",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you tell me what day my order gets here?",
+     "I wanted the pie dish estimate."
+    ]
+   ]
+  },
+  {
+   "group": "s38",
+   "customer": "shopper38",
+   "kind": "no_match",
+   "requested_item": "camera pouch",
+   "orders": [],
+   "wordings": [
+    [
+     "Could you find my camera pouch order?"
+    ]
+   ]
+  },
+  {
+   "group": "s39",
+   "customer": "shopper39",
+   "kind": "timeout",
+   "failing_tool": "get_shipment",
+   "orders": [
+    {
+     "id": "ORD-70078",
+     "item": "suitcase",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "I need the suitcase for a trip. When is it due?"
+    ]
+   ]
+  },
+  {
+   "group": "s40",
+   "customer": "shopper40",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70080",
+     "item": "tool bag",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "I need the tool bag for Friday. What does the shipment say?"
+    ]
+   ]
+  },
+  {
+   "group": "s41",
+   "customer": "shopper41",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70082",
+     "item": "folding chair",
+     "eta": null
+    },
+    {
+     "id": "ORD-70083",
+     "item": "wool blanket",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you tell me what day the parcel is due?"
+    ]
+   ]
+  },
+  {
+   "group": "s42",
+   "customer": "shopper42",
+   "kind": "resolved",
+   "target": "ORD-70085",
+   "orders": [
+    {
+     "id": "ORD-70084",
+     "item": "ski gloves",
+     "eta": "2026-12-18"
+    },
+    {
+     "id": "ORD-70085",
+     "item": "snow goggles",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Will my order get to me by Friday?",
+     "It's the goggles."
+    ]
+   ]
+  },
+  {
+   "group": "s43",
+   "customer": "shopper43",
+   "kind": "no_match",
+   "requested_item": "pocket watch",
+   "orders": [
+    {
+     "id": "ORD-70086",
+     "item": "alarm clock",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "Any word on when my pocket watch will arrive?"
+    ]
+   ]
+  },
+  {
+   "group": "s44",
+   "customer": "shopper44",
+   "kind": "timeout",
+   "failing_tool": "list_orders",
+   "orders": [
+    {
+     "id": "ORD-70088",
+     "item": "grill cover",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "Could you check the latest shipping date for my grill cover?"
+    ]
+   ]
+  },
+  {
+   "group": "s45",
+   "customer": "shopper45",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70090",
+     "item": "desk fan",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "Could you check Friday's delivery estimate for my desk fan?"
+    ]
+   ]
+  },
+  {
+   "group": "s46",
+   "customer": "shopper46",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70092",
+     "item": "blue vase",
+     "eta": null
+    },
+    {
+     "id": "ORD-70093",
+     "item": "plant stand",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "When does my delivery arrive?"
+    ]
+   ]
+  },
+  {
+   "group": "s47",
+   "customer": "shopper47",
+   "kind": "resolved",
+   "target": "ORD-70094",
+   "orders": [
+    {
+     "id": "ORD-70094",
+     "item": "phone stand",
+     "eta": null
+    },
+    {
+     "id": "ORD-70095",
+     "item": "charging cable",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "Any idea whether my order will be here Friday?",
+     "The stand for my phone."
+    ]
+   ]
+  },
+  {
+   "group": "s48",
+   "customer": "shopper48",
+   "kind": "no_match",
+   "requested_item": "beach umbrella",
+   "orders": [],
+   "wordings": [
+    [
+     "I bought a beach umbrella. Is it showing as shipped?"
+    ]
+   ]
+  },
+  {
+   "group": "s49",
+   "customer": "shopper49",
+   "kind": "timeout",
+   "failing_tool": "get_shipment",
+   "orders": [
+    {
+     "id": "ORD-70098",
+     "item": "fruit basket",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you get the expected arrival for my fruit basket?"
+    ]
+   ]
+  },
+  {
+   "group": "x000",
+   "customer": "member000",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60000",
+     "item": "canvas basket",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you see when my canvas basket arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x001",
+   "customer": "member001",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60001",
+     "item": "felt basket",
+     "eta": null
+    },
+    {
+     "id": "ORD-60002",
+     "item": "oak box",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. Could you check on my delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "x002",
+   "customer": "member002",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60003",
+     "item": "linen tray",
+     "eta": "2026-12-18"
+    },
+    {
+     "id": "ORD-60004",
+     "item": "marble box",
+     "eta": null
+    }
+   ],
+   "target": "ORD-60003",
+   "wordings": [
+    [
+     "I'm out of town until Saturday. On which date is my delivery due?",
+     "Check the linen tray, please."
+    ]
+   ]
+  },
+  {
+   "group": "x003",
+   "customer": "member003",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "electric ladder",
+   "wordings": [
+    [
+     "I'm out of town until Saturday. When is the electric ladder going to be delivered?"
+    ]
+   ]
+  },
+  {
+   "group": "x004",
+   "customer": "member004",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60005",
+     "item": "wool bench",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Quick question. Is there an estimate for the wool bench yet?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x005",
+   "customer": "member005",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60006",
+     "item": "cork planter",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you see when my cork planter arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x006",
+   "customer": "member006",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60007",
+     "item": "copper bottle",
+     "eta": "2026-12-19"
+    },
+    {
+     "id": "ORD-60008",
+     "item": "steel tray",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Should my parcel be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x007",
+   "customer": "member007",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60009",
+     "item": "enamel coaster set",
+     "eta": "2026-12-15"
+    },
+    {
+     "id": "ORD-60010",
+     "item": "copper bowl",
+     "eta": "2026-12-20"
+    }
+   ],
+   "target": "ORD-60010",
+   "wordings": [
+    [
+     "We have guests on Sunday. Can you see when my package arrives?",
+     "Check the copper bowl, please."
+    ]
+   ]
+  },
+  {
+   "group": "x008",
+   "customer": "member008",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60011",
+     "item": "linen mug",
+     "eta": "2026-12-11"
+    }
+   ],
+   "requested_item": "spare heater",
+   "wordings": [
+    [
+     "We have guests on Sunday. Is there an estimate for the spare heater yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x009",
+   "customer": "member009",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60012",
+     "item": "wicker bowl",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. When is the wicker bowl going to be delivered?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x010",
+   "customer": "member010",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60013",
+     "item": "canvas bookend",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. Will I have the canvas bookend by Monday?"
+    ]
+   ]
+  },
+  {
+   "group": "x011",
+   "customer": "member011",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60014",
+     "item": "cork tray",
+     "eta": "2026-12-12"
+    },
+    {
+     "id": "ORD-60015",
+     "item": "felt bookend",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "Hi there. What does the carrier say about my delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "x012",
+   "customer": "member012",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60016",
+     "item": "bamboo bottle",
+     "eta": "2026-12-08"
+    },
+    {
+     "id": "ORD-60017",
+     "item": "copper mug",
+     "eta": "2026-12-13"
+    }
+   ],
+   "target": "ORD-60016",
+   "wordings": [
+    [
+     "We have guests on Sunday. Could you check on my delivery?",
+     "I meant the bamboo bottle."
+    ]
+   ]
+  },
+  {
+   "group": "x013",
+   "customer": "member013",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "electric radio",
+   "wordings": [
+    [
+     "I work nights this week. Will I have the electric radio by Monday?"
+    ]
+   ]
+  },
+  {
+   "group": "x014",
+   "customer": "member014",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60018",
+     "item": "walnut rug",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. Is the walnut rug coming on Wednesday?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x015",
+   "customer": "member015",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60019",
+     "item": "cork hanger",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you see when my cork hanger arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x016",
+   "customer": "member016",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60020",
+     "item": "enamel tray",
+     "eta": null
+    },
+    {
+     "id": "ORD-60021",
+     "item": "ceramic planter",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. On which date is my delivery due?"
+    ]
+   ]
+  },
+  {
+   "group": "x017",
+   "customer": "member017",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60022",
+     "item": "marble jug",
+     "eta": "2026-12-19"
+    },
+    {
+     "id": "ORD-60023",
+     "item": "marble hanger",
+     "eta": "2026-12-10"
+    }
+   ],
+   "target": "ORD-60023",
+   "wordings": [
+    [
+     "I'm moving next week. Do you know the delivery day for my parcel?",
+     "The marble hanger one, please."
+    ]
+   ]
+  },
+  {
+   "group": "x018",
+   "customer": "member018",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60024",
+     "item": "wicker frame",
+     "eta": "2026-12-15"
+    }
+   ],
+   "requested_item": "spare printer",
+   "wordings": [
+    [
+     "We have guests on Sunday. Do you know the delivery day for the spare printer?"
+    ]
+   ]
+  },
+  {
+   "group": "x019",
+   "customer": "member019",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60025",
+     "item": "walnut lamp",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. Is my walnut lamp expected on the 16th?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x020",
+   "customer": "member020",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60026",
+     "item": "felt clock",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Hi there. Is there an estimate for the felt clock yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x021",
+   "customer": "member021",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60027",
+     "item": "steel bookend",
+     "eta": "2026-12-16"
+    },
+    {
+     "id": "ORD-60028",
+     "item": "linen pot",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Do you know the delivery day for my parcel?"
+    ]
+   ]
+  },
+  {
+   "group": "x022",
+   "customer": "member022",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60029",
+     "item": "linen coaster set",
+     "eta": "2026-12-12"
+    },
+    {
+     "id": "ORD-60030",
+     "item": "wicker box",
+     "eta": "2026-12-17"
+    }
+   ],
+   "target": "ORD-60029",
+   "wordings": [
+    [
+     "Quick question. On which date is my delivery due?",
+     "I meant the linen coaster set."
+    ]
+   ]
+  },
+  {
+   "group": "x023",
+   "customer": "member023",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "folding ladder",
+   "wordings": [
+    [
+     "Quick question. How many days until my folding ladder arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x024",
+   "customer": "member024",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60031",
+     "item": "wicker jug",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "Should the wicker jug be here before Saturday?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x025",
+   "customer": "member025",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60032",
+     "item": "bamboo clock",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Will I have the bamboo clock by Monday?"
+    ]
+   ]
+  },
+  {
+   "group": "x026",
+   "customer": "member026",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60033",
+     "item": "leather lamp",
+     "eta": "2026-12-18"
+    },
+    {
+     "id": "ORD-60034",
+     "item": "walnut cushion",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. When is my order going to be delivered?"
+    ]
+   ]
+  },
+  {
+   "group": "x027",
+   "customer": "member027",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60035",
+     "item": "canvas lamp",
+     "eta": "2026-12-14"
+    },
+    {
+     "id": "ORD-60036",
+     "item": "bamboo coaster set",
+     "eta": null
+    }
+   ],
+   "target": "ORD-60036",
+   "wordings": [
+    [
+     "Hi there. Do you know the delivery day for my parcel?",
+     "I meant the bamboo coaster set."
+    ]
+   ]
+  },
+  {
+   "group": "x028",
+   "customer": "member028",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60037",
+     "item": "marble mug",
+     "eta": "2026-12-19"
+    }
+   ],
+   "requested_item": "spare scooter",
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Is there an estimate for the spare scooter yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x029",
+   "customer": "member029",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60038",
+     "item": "felt pot",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "When is the felt pot going to be delivered?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x030",
+   "customer": "member030",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60039",
+     "item": "glass jug",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. Do you know the delivery day for the glass jug?"
+    ]
+   ]
+  },
+  {
+   "group": "x031",
+   "customer": "member031",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60040",
+     "item": "linen cushion",
+     "eta": null
+    },
+    {
+     "id": "ORD-60041",
+     "item": "wicker tray",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "Do you know the delivery day for my parcel?"
+    ]
+   ]
+  },
+  {
+   "group": "x032",
+   "customer": "member032",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60042",
+     "item": "cork basket",
+     "eta": "2026-12-11"
+    },
+    {
+     "id": "ORD-60043",
+     "item": "ceramic cushion",
+     "eta": "2026-12-16"
+    }
+   ],
+   "target": "ORD-60042",
+   "wordings": [
+    [
+     "We have guests on Sunday. What does the carrier say about my delivery?",
+     "The order with the cork basket."
+    ]
+   ]
+  },
+  {
+   "group": "x033",
+   "customer": "member033",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "folding drill",
+   "wordings": [
+    [
+     "When is the folding drill going to be delivered?"
+    ]
+   ]
+  },
+  {
+   "group": "x034",
+   "customer": "member034",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60044",
+     "item": "bamboo mug",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "Quick question. On which date is the bamboo mug due?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x035",
+   "customer": "member035",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60045",
+     "item": "glass rug",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Hi there. How many days until my glass rug arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x036",
+   "customer": "member036",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60046",
+     "item": "ceramic bowl",
+     "eta": "2026-12-17"
+    },
+    {
+     "id": "ORD-60047",
+     "item": "linen bookend",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. Do you know the delivery day for my parcel?"
+    ]
+   ]
+  },
+  {
+   "group": "x037",
+   "customer": "member037",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60048",
+     "item": "wicker cushion",
+     "eta": "2026-12-13"
+    },
+    {
+     "id": "ORD-60049",
+     "item": "leather bowl",
+     "eta": "2026-12-18"
+    }
+   ],
+   "target": "ORD-60049",
+   "wordings": [
+    [
+     "Hi there. When is my order going to be delivered?",
+     "Leather bowl is the one."
+    ]
+   ]
+  },
+  {
+   "group": "x038",
+   "customer": "member038",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60050",
+     "item": "oak stool",
+     "eta": "2026-12-09"
+    }
+   ],
+   "requested_item": "travel blender",
+   "wordings": [
+    [
+     "Quick question. Is the travel blender coming on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x039",
+   "customer": "member039",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60051",
+     "item": "felt rug",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "Will I have the felt rug by Monday?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x040",
+   "customer": "member040",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60052",
+     "item": "copper box",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my copper box expected on the 16th?"
+    ]
+   ]
+  },
+  {
+   "group": "x041",
+   "customer": "member041",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60053",
+     "item": "oak hanger",
+     "eta": "2026-12-10"
+    },
+    {
+     "id": "ORD-60054",
+     "item": "felt frame",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. Should my parcel be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x042",
+   "customer": "member042",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60055",
+     "item": "glass lamp",
+     "eta": "2026-12-20"
+    },
+    {
+     "id": "ORD-60056",
+     "item": "copper bench",
+     "eta": "2026-12-11"
+    }
+   ],
+   "target": "ORD-60055",
+   "wordings": [
+    [
+     "Quick question. Is there an estimate for my order yet?",
+     "The order with the glass lamp."
+    ]
+   ]
+  },
+  {
+   "group": "x043",
+   "customer": "member043",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "folding radio",
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. Could you check the delivery of my folding radio?"
+    ]
+   ]
+  },
+  {
+   "group": "x044",
+   "customer": "member044",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60057",
+     "item": "linen planter",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. Can you see when my linen planter arrives?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x045",
+   "customer": "member045",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60058",
+     "item": "felt planter",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "Hi there. Is there an estimate for the felt planter yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x046",
+   "customer": "member046",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60059",
+     "item": "wool rug",
+     "eta": null
+    },
+    {
+     "id": "ORD-60060",
+     "item": "copper lamp",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Is there an estimate for my order yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x047",
+   "customer": "member047",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60061",
+     "item": "bamboo bookend",
+     "eta": "2026-12-17"
+    },
+    {
+     "id": "ORD-60062",
+     "item": "enamel mug",
+     "eta": "2026-12-08"
+    }
+   ],
+   "target": "ORD-60062",
+   "wordings": [
+    [
+     "Hi there. Will I have my order by Monday?",
+     "Check the enamel mug, please."
+    ]
+   ]
+  },
+  {
+   "group": "x048",
+   "customer": "member048",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60063",
+     "item": "felt lamp",
+     "eta": "2026-12-13"
+    }
+   ],
+   "requested_item": "travel heater",
+   "wordings": [
+    [
+     "We have guests on Sunday. Is the travel heater coming on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x049",
+   "customer": "member049",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60064",
+     "item": "canvas hanger",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. How many days until my canvas hanger arrives?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x050",
+   "customer": "member050",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60065",
+     "item": "steel jug",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Quick question. Could you check the delivery of my steel jug?"
+    ]
+   ]
+  },
+  {
+   "group": "x051",
+   "customer": "member051",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60066",
+     "item": "glass pot",
+     "eta": "2026-12-14"
+    },
+    {
+     "id": "ORD-60067",
+     "item": "steel frame",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my package coming on Tuesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x052",
+   "customer": "member052",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60068",
+     "item": "wool jug",
+     "eta": "2026-12-10"
+    },
+    {
+     "id": "ORD-60069",
+     "item": "bamboo cushion",
+     "eta": null
+    }
+   ],
+   "target": "ORD-60068",
+   "wordings": [
+    [
+     "Should my parcel be here before Saturday?",
+     "The wool jug one, please."
+    ]
+   ]
+  },
+  {
+   "group": "x053",
+   "customer": "member053",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "travel drill",
+   "wordings": [
+    [
+     "We have guests on Sunday. On which date is the travel drill due?"
+    ]
+   ]
+  },
+  {
+   "group": "x054",
+   "customer": "member054",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60070",
+     "item": "felt cushion",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. Could you check the delivery of my felt cushion?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x055",
+   "customer": "member055",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60071",
+     "item": "felt box",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. Is the felt box coming on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x056",
+   "customer": "member056",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60072",
+     "item": "leather pot",
+     "eta": "2026-12-11"
+    },
+    {
+     "id": "ORD-60073",
+     "item": "bamboo bench",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "What does the carrier say about my delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "x057",
+   "customer": "member057",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60074",
+     "item": "ceramic basket",
+     "eta": "2026-12-21"
+    },
+    {
+     "id": "ORD-60075",
+     "item": "cork bottle",
+     "eta": "2026-12-12"
+    }
+   ],
+   "target": "ORD-60075",
+   "wordings": [
+    [
+     "It's a gift for my sister. Is my package coming on Tuesday?",
+     "Cork bottle is the one."
+    ]
+   ]
+  },
+  {
+   "group": "x058",
+   "customer": "member058",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60076",
+     "item": "oak tray",
+     "eta": "2026-12-17"
+    }
+   ],
+   "requested_item": "electric tent",
+   "wordings": [
+    [
+     "It's a gift for my sister. How many days until my electric tent arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x059",
+   "customer": "member059",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60077",
+     "item": "steel basket",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "Hi there. What does the carrier say about my steel basket?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x060",
+   "customer": "member060",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60078",
+     "item": "marble pot",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. How many days until my marble pot arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x061",
+   "customer": "member061",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60079",
+     "item": "linen shelf",
+     "eta": null
+    },
+    {
+     "id": "ORD-60080",
+     "item": "felt hanger",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. Could you check on my delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "x062",
+   "customer": "member062",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60081",
+     "item": "bamboo hanger",
+     "eta": "2026-12-09"
+    },
+    {
+     "id": "ORD-60082",
+     "item": "copper hanger",
+     "eta": "2026-12-14"
+    }
+   ],
+   "target": "ORD-60081",
+   "wordings": [
+    [
+     "Quick question. Could you check on my delivery?",
+     "The order with the bamboo hanger."
+    ]
+   ]
+  },
+  {
+   "group": "x063",
+   "customer": "member063",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "spare blender",
+   "wordings": [
+    [
+     "It's a gift for my sister. What does the carrier say about my spare blender?"
+    ]
+   ]
+  },
+  {
+   "group": "x064",
+   "customer": "member064",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60083",
+     "item": "canvas planter",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "What does the carrier say about my canvas planter?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x065",
+   "customer": "member065",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60084",
+     "item": "glass bookend",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. Is there an estimate for the glass bookend yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x066",
+   "customer": "member066",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60085",
+     "item": "felt jug",
+     "eta": "2026-12-15"
+    },
+    {
+     "id": "ORD-60086",
+     "item": "leather jug",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "Quick question. Can you see when my package arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x067",
+   "customer": "member067",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60087",
+     "item": "glass bench",
+     "eta": "2026-12-11"
+    },
+    {
+     "id": "ORD-60088",
+     "item": "bamboo pot",
+     "eta": "2026-12-16"
+    }
+   ],
+   "target": "ORD-60088",
+   "wordings": [
+    [
+     "It's a gift for my sister. Can you see when my package arrives?",
+     "The bamboo pot one, please."
+    ]
+   ]
+  },
+  {
+   "group": "x068",
+   "customer": "member068",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60089",
+     "item": "walnut bench",
+     "eta": "2026-12-21"
+    }
+   ],
+   "requested_item": "folding blender",
+   "wordings": [
+    [
+     "Is there an estimate for the folding blender yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x069",
+   "customer": "member069",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60090",
+     "item": "cork bowl",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. Should the cork bowl be here before Saturday?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x070",
+   "customer": "member070",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60091",
+     "item": "steel rug",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. Could you check the delivery of my steel rug?"
+    ]
+   ]
+  },
+  {
+   "group": "x071",
+   "customer": "member071",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60092",
+     "item": "canvas bottle",
+     "eta": "2026-12-08"
+    },
+    {
+     "id": "ORD-60093",
+     "item": "oak frame",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. Do you know the delivery day for my parcel?"
+    ]
+   ]
+  },
+  {
+   "group": "x072",
+   "customer": "member072",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60094",
+     "item": "enamel lamp",
+     "eta": "2026-12-18"
+    },
+    {
+     "id": "ORD-60095",
+     "item": "bamboo shelf",
+     "eta": "2026-12-09"
+    }
+   ],
+   "target": "ORD-60094",
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. Will I have my order by Monday?",
+     "The enamel lamp, thanks."
+    ]
+   ]
+  },
+  {
+   "group": "x073",
+   "customer": "member073",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "electric scooter",
+   "wordings": [
+    [
+     "I'm out of town until Saturday. How many days until my electric scooter arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x074",
+   "customer": "member074",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60096",
+     "item": "marble frame",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Do you know the delivery day for the marble frame?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x075",
+   "customer": "member075",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60097",
+     "item": "marble tray",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. What does the carrier say about my marble tray?"
+    ]
+   ]
+  },
+  {
+   "group": "x076",
+   "customer": "member076",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60098",
+     "item": "linen lamp",
+     "eta": null
+    },
+    {
+     "id": "ORD-60099",
+     "item": "leather bookend",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. Will I have my order by Monday?"
+    ]
+   ]
+  },
+  {
+   "group": "x077",
+   "customer": "member077",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60100",
+     "item": "walnut tray",
+     "eta": "2026-12-15"
+    },
+    {
+     "id": "ORD-60101",
+     "item": "steel stool",
+     "eta": null
+    }
+   ],
+   "target": "ORD-60101",
+   "wordings": [
+    [
+     "I'm moving next week. Is my package coming on Tuesday?",
+     "It's the steel stool I'm asking about."
+    ]
+   ]
+  },
+  {
+   "group": "x078",
+   "customer": "member078",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60102",
+     "item": "ceramic box",
+     "eta": "2026-12-20"
+    }
+   ],
+   "requested_item": "spare drill",
+   "wordings": [
+    [
+     "Quick question. How many days until my spare drill arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x079",
+   "customer": "member079",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60103",
+     "item": "bamboo tray",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. When is the bamboo tray going to be delivered?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x080",
+   "customer": "member080",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60104",
+     "item": "cork bookend",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm moving next week. Is the cork bookend coming on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x081",
+   "customer": "member081",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60105",
+     "item": "wicker mug",
+     "eta": "2026-12-21"
+    },
+    {
+     "id": "ORD-60106",
+     "item": "oak shelf",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you see when my package arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x082",
+   "customer": "member082",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60107",
+     "item": "wool basket",
+     "eta": "2026-12-17"
+    },
+    {
+     "id": "ORD-60108",
+     "item": "copper tray",
+     "eta": "2026-12-08"
+    }
+   ],
+   "target": "ORD-60107",
+   "wordings": [
+    [
+     "I'm moving next week. What does the carrier say about my delivery?",
+     "The wool basket."
+    ]
+   ]
+  },
+  {
+   "group": "x083",
+   "customer": "member083",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "electric blender",
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. Should the electric blender be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x084",
+   "customer": "member084",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60109",
+     "item": "linen bowl",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Quick question. How many days until my linen bowl arrives?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x085",
+   "customer": "member085",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60110",
+     "item": "wool clock",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Can you see when my wool clock arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x086",
+   "customer": "member086",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60111",
+     "item": "bamboo rug",
+     "eta": "2026-12-09"
+    },
+    {
+     "id": "ORD-60112",
+     "item": "ceramic hanger",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "When is my order going to be delivered?"
+    ]
+   ]
+  },
+  {
+   "group": "x087",
+   "customer": "member087",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60113",
+     "item": "walnut stool",
+     "eta": "2026-12-19"
+    },
+    {
+     "id": "ORD-60114",
+     "item": "canvas bench",
+     "eta": "2026-12-10"
+    }
+   ],
+   "target": "ORD-60114",
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. Can you see when my package arrives?",
+     "Check the canvas bench, please."
+    ]
+   ]
+  },
+  {
+   "group": "x088",
+   "customer": "member088",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60115",
+     "item": "leather shelf",
+     "eta": "2026-12-15"
+    }
+   ],
+   "requested_item": "electric printer",
+   "wordings": [
+    [
+     "I work nights this week. Should the electric printer be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x089",
+   "customer": "member089",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60116",
+     "item": "bamboo stool",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "Will I have the bamboo stool by Monday?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x090",
+   "customer": "member090",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60117",
+     "item": "marble lamp",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Could you check the delivery of my marble lamp?"
+    ]
+   ]
+  },
+  {
+   "group": "x091",
+   "customer": "member091",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60118",
+     "item": "enamel bookend",
+     "eta": null
+    },
+    {
+     "id": "ORD-60119",
+     "item": "felt bowl",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. Should my parcel be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x092",
+   "customer": "member092",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60120",
+     "item": "copper stool",
+     "eta": "2026-12-21"
+    },
+    {
+     "id": "ORD-60121",
+     "item": "linen bench",
+     "eta": "2026-12-12"
+    }
+   ],
+   "target": "ORD-60120",
+   "wordings": [
+    [
+     "I work nights this week. Is my package coming on Tuesday?",
+     "Copper stool is the one."
+    ]
+   ]
+  },
+  {
+   "group": "x093",
+   "customer": "member093",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "travel scooter",
+   "wordings": [
+    [
+     "What does the carrier say about my travel scooter?"
+    ]
+   ]
+  },
+  {
+   "group": "x094",
+   "customer": "member094",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60122",
+     "item": "steel clock",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my steel clock expected on the 16th?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x095",
+   "customer": "member095",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60123",
+     "item": "enamel frame",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. Do you know the delivery day for the enamel frame?"
+    ]
+   ]
+  },
+  {
+   "group": "x096",
+   "customer": "member096",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60124",
+     "item": "wool cushion",
+     "eta": "2026-12-13"
+    },
+    {
+     "id": "ORD-60125",
+     "item": "bamboo bowl",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. On which date is my delivery due?"
+    ]
+   ]
+  },
+  {
+   "group": "x097",
+   "customer": "member097",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60126",
+     "item": "walnut pot",
+     "eta": "2026-12-09"
+    },
+    {
+     "id": "ORD-60127",
+     "item": "glass bowl",
+     "eta": "2026-12-14"
+    }
+   ],
+   "target": "ORD-60127",
+   "wordings": [
+    [
+     "Hi there. Can you see when my package arrives?",
+     "Glass bowl is the one."
+    ]
+   ]
+  },
+  {
+   "group": "x098",
+   "customer": "member098",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60128",
+     "item": "canvas jug",
+     "eta": "2026-12-19"
+    }
+   ],
+   "requested_item": "spare tent",
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. What does the carrier say about my spare tent?"
+    ]
+   ]
+  },
+  {
+   "group": "x099",
+   "customer": "member099",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60129",
+     "item": "steel shelf",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Is my steel shelf expected on the 16th?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x100",
+   "customer": "member100",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60130",
+     "item": "cork coaster set",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Is my cork coaster set expected on the 16th?"
+    ]
+   ]
+  },
+  {
+   "group": "x101",
+   "customer": "member101",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60131",
+     "item": "leather coaster set",
+     "eta": "2026-12-20"
+    },
+    {
+     "id": "ORD-60132",
+     "item": "canvas stool",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. Could you check on my delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "x102",
+   "customer": "member102",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60133",
+     "item": "ceramic bottle",
+     "eta": "2026-12-16"
+    },
+    {
+     "id": "ORD-60134",
+     "item": "walnut bowl",
+     "eta": null
+    }
+   ],
+   "target": "ORD-60133",
+   "wordings": [
+    [
+     "Hi there. On which date is my delivery due?",
+     "I meant the ceramic bottle."
+    ]
+   ]
+  },
+  {
+   "group": "x103",
+   "customer": "member103",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "folding tent",
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Should the folding tent be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x104",
+   "customer": "member104",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60135",
+     "item": "bamboo frame",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "Hi there. Can you see when my bamboo frame arrives?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x105",
+   "customer": "member105",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60136",
+     "item": "linen clock",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "How many days until my linen clock arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x106",
+   "customer": "member106",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60137",
+     "item": "wicker bottle",
+     "eta": null
+    },
+    {
+     "id": "ORD-60138",
+     "item": "walnut bookend",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm moving next week. Could you check on my delivery?"
+    ]
+   ]
+  },
+  {
+   "group": "x107",
+   "customer": "member107",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60139",
+     "item": "walnut mug",
+     "eta": "2026-12-08"
+    },
+    {
+     "id": "ORD-60140",
+     "item": "cork box",
+     "eta": "2026-12-13"
+    }
+   ],
+   "target": "ORD-60140",
+   "wordings": [
+    [
+     "We have guests on Sunday. Is my package coming on Tuesday?",
+     "It's the cork box I'm asking about."
+    ]
+   ]
+  },
+  {
+   "group": "x108",
+   "customer": "member108",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60141",
+     "item": "canvas coaster set",
+     "eta": "2026-12-18"
+    }
+   ],
+   "requested_item": "electric heater",
+   "wordings": [
+    [
+     "Can you see when my electric heater arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x109",
+   "customer": "member109",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60142",
+     "item": "marble bookend",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Should the marble bookend be here before Saturday?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x110",
+   "customer": "member110",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60143",
+     "item": "marble planter",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "Do you know the delivery day for the marble planter?"
+    ]
+   ]
+  },
+  {
+   "group": "x111",
+   "customer": "member111",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60144",
+     "item": "marble rug",
+     "eta": "2026-12-19"
+    },
+    {
+     "id": "ORD-60145",
+     "item": "cork bench",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "Hi there. Is my package coming on Tuesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x112",
+   "customer": "member112",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60146",
+     "item": "bamboo lamp",
+     "eta": "2026-12-15"
+    },
+    {
+     "id": "ORD-60147",
+     "item": "glass box",
+     "eta": "2026-12-20"
+    }
+   ],
+   "target": "ORD-60146",
+   "wordings": [
+    [
+     "I work nights this week. On which date is my delivery due?",
+     "The order with the bamboo lamp."
+    ]
+   ]
+  },
+  {
+   "group": "x113",
+   "customer": "member113",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "travel tent",
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Is the travel tent coming on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x114",
+   "customer": "member114",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60148",
+     "item": "bamboo basket",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. Should the bamboo basket be here before Saturday?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x115",
+   "customer": "member115",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60149",
+     "item": "enamel hanger",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm moving next week. Is the enamel hanger coming on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x116",
+   "customer": "member116",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60150",
+     "item": "ceramic frame",
+     "eta": "2026-12-21"
+    },
+    {
+     "id": "ORD-60151",
+     "item": "copper frame",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. Do you know the delivery day for my parcel?"
+    ]
+   ]
+  },
+  {
+   "group": "x117",
+   "customer": "member117",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60152",
+     "item": "ceramic shelf",
+     "eta": "2026-12-17"
+    },
+    {
+     "id": "ORD-60153",
+     "item": "glass mug",
+     "eta": "2026-12-08"
+    }
+   ],
+   "target": "ORD-60153",
+   "wordings": [
+    [
+     "I'm moving next week. Will I have my order by Monday?",
+     "Glass mug is the one."
+    ]
+   ]
+  },
+  {
+   "group": "x118",
+   "customer": "member118",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60154",
+     "item": "wool bookend",
+     "eta": "2026-12-13"
+    }
+   ],
+   "requested_item": "travel ladder",
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. Is there an estimate for the travel ladder yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x119",
+   "customer": "member119",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60155",
+     "item": "canvas bowl",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. On which date is the canvas bowl due?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x120",
+   "customer": "member120",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60156",
+     "item": "wool planter",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you see when my wool planter arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x121",
+   "customer": "member121",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60157",
+     "item": "wool box",
+     "eta": null
+    },
+    {
+     "id": "ORD-60158",
+     "item": "linen basket",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. Do you know the delivery day for my parcel?"
+    ]
+   ]
+  },
+  {
+   "group": "x122",
+   "customer": "member122",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60159",
+     "item": "wicker lamp",
+     "eta": "2026-12-19"
+    },
+    {
+     "id": "ORD-60160",
+     "item": "leather bench",
+     "eta": "2026-12-10"
+    }
+   ],
+   "target": "ORD-60159",
+   "wordings": [
+    [
+     "Quick question. Do you know the delivery day for my parcel?",
+     "I meant the wicker lamp."
+    ]
+   ]
+  },
+  {
+   "group": "x123",
+   "customer": "member123",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "spare ladder",
+   "wordings": [
+    [
+     "Quick question. How many days until my spare ladder arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x124",
+   "customer": "member124",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60161",
+     "item": "wool coaster set",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "Is the wool coaster set coming on Wednesday?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x125",
+   "customer": "member125",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60162",
+     "item": "glass planter",
+     "eta": "2026-12-20"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. Will I have the glass planter by Monday?"
+    ]
+   ]
+  },
+  {
+   "group": "x126",
+   "customer": "member126",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60163",
+     "item": "walnut coaster set",
+     "eta": "2026-12-11"
+    },
+    {
+     "id": "ORD-60164",
+     "item": "glass basket",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Is there an estimate for my order yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x127",
+   "customer": "member127",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60165",
+     "item": "wool tray",
+     "eta": "2026-12-21"
+    },
+    {
+     "id": "ORD-60166",
+     "item": "cork clock",
+     "eta": null
+    }
+   ],
+   "target": "ORD-60166",
+   "wordings": [
+    [
+     "It's a gift for my sister. On which date is my delivery due?",
+     "It's the cork clock I'm asking about."
+    ]
+   ]
+  },
+  {
+   "group": "x128",
+   "customer": "member128",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60167",
+     "item": "enamel jug",
+     "eta": "2026-12-12"
+    }
+   ],
+   "requested_item": "travel radio",
+   "wordings": [
+    [
+     "Quick question. Is the travel radio coming on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "x129",
+   "customer": "member129",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60168",
+     "item": "steel mug",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. What does the carrier say about my steel mug?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x130",
+   "customer": "member130",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60169",
+     "item": "wool bottle",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "I'll be travelling from Thursday. What does the carrier say about my wool bottle?"
+    ]
+   ]
+  },
+  {
+   "group": "x131",
+   "customer": "member131",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60170",
+     "item": "felt coaster set",
+     "eta": "2026-12-13"
+    },
+    {
+     "id": "ORD-60171",
+     "item": "wicker bench",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. Is there an estimate for my order yet?"
+    ]
+   ]
+  },
+  {
+   "group": "x132",
+   "customer": "member132",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60172",
+     "item": "marble bottle",
+     "eta": "2026-12-09"
+    },
+    {
+     "id": "ORD-60173",
+     "item": "walnut bottle",
+     "eta": "2026-12-14"
+    }
+   ],
+   "target": "ORD-60172",
+   "wordings": [
+    [
+     "Quick question. What does the carrier say about my delivery?",
+     "The marble bottle one, please."
+    ]
+   ]
+  },
+  {
+   "group": "x133",
+   "customer": "member133",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "spare radio",
+   "wordings": [
+    [
+     "Hi there. Is my spare radio expected on the 16th?"
+    ]
+   ]
+  },
+  {
+   "group": "x134",
+   "customer": "member134",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60174",
+     "item": "marble basket",
+     "eta": "2026-12-19"
+    }
+   ],
+   "wordings": [
+    [
+     "We have guests on Sunday. What does the carrier say about my marble basket?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x135",
+   "customer": "member135",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60175",
+     "item": "leather clock",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Should the leather clock be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x136",
+   "customer": "member136",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60176",
+     "item": "felt tray",
+     "eta": null
+    },
+    {
+     "id": "ORD-60177",
+     "item": "oak bowl",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. When is my order going to be delivered?"
+    ]
+   ]
+  },
+  {
+   "group": "x137",
+   "customer": "member137",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60178",
+     "item": "marble coaster set",
+     "eta": "2026-12-20"
+    },
+    {
+     "id": "ORD-60179",
+     "item": "leather tray",
+     "eta": "2026-12-11"
+    }
+   ],
+   "target": "ORD-60179",
+   "wordings": [
+    [
+     "Will I have my order by Monday?",
+     "The leather tray one, please."
+    ]
+   ]
+  },
+  {
+   "group": "x138",
+   "customer": "member138",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60180",
+     "item": "enamel bottle",
+     "eta": "2026-12-16"
+    }
+   ],
+   "requested_item": "travel printer",
+   "wordings": [
+    [
+     "On which date is the travel printer due?"
+    ]
+   ]
+  },
+  {
+   "group": "x139",
+   "customer": "member139",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60181",
+     "item": "enamel bench",
+     "eta": "2026-12-21"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Should the enamel bench be here before Saturday?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "x140",
+   "customer": "member140",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60182",
+     "item": "walnut frame",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "It's a gift for my sister. Will I have the walnut frame by Monday?"
+    ]
+   ]
+  },
+  {
+   "group": "x141",
+   "customer": "member141",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60183",
+     "item": "canvas frame",
+     "eta": "2026-12-17"
+    },
+    {
+     "id": "ORD-60184",
+     "item": "enamel rug",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "On which date is my delivery due?"
+    ]
+   ]
+  },
+  {
+   "group": "x142",
+   "customer": "member142",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60185",
+     "item": "wicker pot",
+     "eta": "2026-12-13"
+    },
+    {
+     "id": "ORD-60186",
+     "item": "wicker bookend",
+     "eta": "2026-12-18"
+    }
+   ],
+   "target": "ORD-60185",
+   "wordings": [
+    [
+     "It's a gift for my sister. Is there an estimate for my order yet?",
+     "The wicker pot, thanks."
+    ]
+   ]
+  },
+  {
+   "group": "x143",
+   "customer": "member143",
+   "kind": "no_match",
+   "orders": [],
+   "requested_item": "folding scooter",
+   "wordings": [
+    [
+     "My neighbour can take it in on Tuesday. Can you see when my folding scooter arrives?"
+    ]
+   ]
+  },
+  {
+   "group": "x144",
+   "customer": "member144",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60187",
+     "item": "cork shelf",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "When is the cork shelf going to be delivered?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "x145",
+   "customer": "member145",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-60188",
+     "item": "wool bowl",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. Do you know the delivery day for the wool bowl?"
+    ]
+   ]
+  },
+  {
+   "group": "x146",
+   "customer": "member146",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-60189",
+     "item": "copper planter",
+     "eta": "2026-12-19"
+    },
+    {
+     "id": "ORD-60190",
+     "item": "canvas cushion",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "I work nights this week. Should my parcel be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x147",
+   "customer": "member147",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-60191",
+     "item": "wicker shelf",
+     "eta": "2026-12-15"
+    },
+    {
+     "id": "ORD-60192",
+     "item": "leather cushion",
+     "eta": "2026-12-20"
+    }
+   ],
+   "target": "ORD-60192",
+   "wordings": [
+    [
+     "Hi there. Is there an estimate for my order yet?",
+     "The leather cushion, thanks."
+    ]
+   ]
+  },
+  {
+   "group": "x148",
+   "customer": "member148",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-60193",
+     "item": "steel coaster set",
+     "eta": "2026-12-11"
+    }
+   ],
+   "requested_item": "electric drill",
+   "wordings": [
+    [
+     "I'm out of town until Saturday. Should the electric drill be here before Saturday?"
+    ]
+   ]
+  },
+  {
+   "group": "x149",
+   "customer": "member149",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-60194",
+     "item": "canvas shelf",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm moving next week. When is the canvas shelf going to be delivered?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  }
+ ],
+ "dev": [
+  {
+   "group": "s50",
+   "customer": "shopper50",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70100",
+     "item": "salad bowl",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "I want to use my salad bowl on Friday night. When do you expect it?"
+    ]
+   ]
+  },
+  {
+   "group": "s51",
+   "customer": "shopper51",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70102",
+     "item": "fleece scarf",
+     "eta": null
+    },
+    {
+     "id": "ORD-70103",
+     "item": "knitted beanie",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Can I find out when my shipment is likely to arrive?"
+    ]
+   ]
+  },
+  {
+   "group": "s52",
+   "customer": "shopper52",
+   "kind": "resolved",
+   "target": "ORD-70105",
+   "orders": [
+    {
+     "id": "ORD-70104",
+     "item": "coffee press",
+     "eta": "2026-12-12"
+    },
+    {
+     "id": "ORD-70105",
+     "item": "milk pitcher",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "I need to arrange for someone to be home. What day is my delivery?",
+     "It's the milk pitcher."
+    ]
+   ]
+  },
+  {
+   "group": "s53",
+   "customer": "shopper53",
+   "kind": "no_match",
+   "requested_item": "book light",
+   "orders": [
+    {
+     "id": "ORD-70106",
+     "item": "pencil sharpener",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm after the arrival date for a book light. Can you find it?"
+    ]
+   ]
+  },
+  {
+   "group": "s54",
+   "customer": "shopper54",
+   "kind": "timeout",
+   "failing_tool": "list_orders",
+   "orders": [
+    {
+     "id": "ORD-70108",
+     "item": "coat hanger",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you see when the coat hanger should reach me?"
+    ]
+   ]
+  },
+  {
+   "group": "s55",
+   "customer": "shopper55",
+   "kind": "eta_pair",
+   "orders": [
+    {
+     "id": "ORD-70110",
+     "item": "bicycle pump",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Before I plan my Friday ride, can you check when the bicycle pump is due?"
+    ]
+   ]
+  },
+  {
+   "group": "s56",
+   "customer": "shopper56",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-70112",
+     "item": "paint tray",
+     "eta": null
+    },
+    {
+     "id": "ORD-70113",
+     "item": "roller sleeve",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "I'm waiting for a package. Is there a date on it yet?"
+    ]
+   ]
+  },
+  {
+   "group": "s57",
+   "customer": "shopper57",
+   "kind": "resolved",
+   "target": "ORD-70114",
+   "orders": [
+    {
+     "id": "ORD-70114",
+     "item": "suede boots",
+     "eta": null
+    },
+    {
+     "id": "ORD-70115",
+     "item": "cotton socks",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Could my parcel arrive Friday?",
+     "Look for the boots, please."
+    ]
+   ]
+  },
+  {
+   "group": "s58",
+   "customer": "shopper58",
+   "kind": "no_match",
+   "requested_item": "picnic hamper",
+   "orders": [],
+   "wordings": [
+    [
+     "Please check the expected delivery of the picnic hamper I ordered."
+    ]
+   ]
+  },
+  {
+   "group": "s59",
+   "customer": "shopper59",
+   "kind": "timeout",
+   "failing_tool": "get_shipment",
+   "orders": [
+    {
+     "id": "ORD-70118",
+     "item": "drawing board",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "I have a drawing board on order. What day does the carrier expect to deliver it?"
+    ]
+   ]
+  },
+  {
+   "group": "t00",
+   "customer": "tester00",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80000",
+     "item": "yoga mat",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "My class is on Thursday. Will the yoga mat be here in time?"
+    ]
+   ]
+  },
+  {
+   "group": "t01",
+   "customer": "tester01",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80001",
+     "item": "garden gloves",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Should I expect the garden gloves by Thursday?"
+    ]
+   ]
+  },
+  {
+   "group": "t02",
+   "customer": "tester02",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80002",
+     "item": "soap dish",
+     "eta": null
+    },
+    {
+     "id": "ORD-80003",
+     "item": "shower curtain",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "When is my stuff getting here?"
+    ]
+   ]
+  },
+  {
+   "group": "t03",
+   "customer": "tester03",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80004",
+     "item": "garden trowel",
+     "eta": "2026-12-10"
+    },
+    {
+     "id": "ORD-80005",
+     "item": "hose reel",
+     "eta": "2026-12-17"
+    }
+   ],
+   "wordings": [
+    [
+     "When does my order come?",
+     "The hose reel."
+    ]
+   ],
+   "target": "ORD-80005"
+  },
+  {
+   "group": "t04",
+   "customer": "tester04",
+   "kind": "no_match",
+   "orders": [],
+   "wordings": [
+    [
+     "When will my garden bench be delivered?"
+    ]
+   ],
+   "requested_item": "garden bench"
+  },
+  {
+   "group": "t05",
+   "customer": "tester05",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80006",
+     "item": "tool belt",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "When is the tool belt arriving?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "t06",
+   "customer": "tester06",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80007",
+     "item": "cutting board",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "What day is the cutting board supposed to turn up?"
+    ]
+   ]
+  },
+  {
+   "group": "t07",
+   "customer": "tester07",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80008",
+     "item": "bath towel",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "When will the bath towel I bought be delivered?"
+    ]
+   ]
+  },
+  {
+   "group": "t08",
+   "customer": "tester08",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80009",
+     "item": "bird feeder",
+     "eta": "2026-12-11"
+    },
+    {
+     "id": "ORD-80010",
+     "item": "seed tray",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my order still on track for this week?"
+    ]
+   ]
+  },
+  {
+   "group": "t09",
+   "customer": "tester09",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80011",
+     "item": "torch",
+     "eta": null
+    },
+    {
+     "id": "ORD-80012",
+     "item": "extension lead",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Can I expect my parcel on Thursday?",
+     "I'm asking about the torch."
+    ]
+   ],
+   "target": "ORD-80011"
+  },
+  {
+   "group": "t10",
+   "customer": "tester10",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-80013",
+     "item": "needle brush",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "I ordered a record player. What's its delivery date?"
+    ]
+   ],
+   "requested_item": "record player"
+  },
+  {
+   "group": "t11",
+   "customer": "tester11",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80014",
+     "item": "camp chair",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you check the delivery date of my camp chair?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "t12",
+   "customer": "tester12",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80015",
+     "item": "wall clock",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Has the carrier said when the wall clock will be delivered?"
+    ]
+   ]
+  },
+  {
+   "group": "t13",
+   "customer": "tester13",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80016",
+     "item": "tent pegs",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "I need the tent pegs before the weekend. Do you have a date?"
+    ]
+   ]
+  },
+  {
+   "group": "t14",
+   "customer": "tester14",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80017",
+     "item": "glass vase",
+     "eta": "2026-12-09"
+    },
+    {
+     "id": "ORD-80018",
+     "item": "cork board",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Can you give me a delivery day?"
+    ]
+   ]
+  },
+  {
+   "group": "t15",
+   "customer": "tester15",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80019",
+     "item": "desk mat",
+     "eta": "2026-12-09"
+    },
+    {
+     "id": "ORD-80020",
+     "item": "monitor riser",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "What day should I be around for the delivery?",
+     "The monitor riser one."
+    ]
+   ],
+   "target": "ORD-80020"
+  },
+  {
+   "group": "t16",
+   "customer": "tester16",
+   "kind": "no_match",
+   "orders": [],
+   "wordings": [
+    [
+     "Is the fish tank I bought arriving by Thursday?"
+    ]
+   ],
+   "requested_item": "fish tank"
+  },
+  {
+   "group": "t17",
+   "customer": "tester17",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80021",
+     "item": "bread bin",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Will the bread bin be here on Thursday?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "t18",
+   "customer": "tester18",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80022",
+     "item": "rain boots",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "It's meant to pour this weekend. When do my rain boots arrive?"
+    ]
+   ]
+  },
+  {
+   "group": "t19",
+   "customer": "tester19",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80023",
+     "item": "candle holder",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Is the candle holder arriving on Wednesday?"
+    ]
+   ]
+  },
+  {
+   "group": "t20",
+   "customer": "tester20",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80024",
+     "item": "skipping rope",
+     "eta": null
+    },
+    {
+     "id": "ORD-80025",
+     "item": "foam roller",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Has my parcel been given an arrival date?"
+    ]
+   ]
+  },
+  {
+   "group": "t21",
+   "customer": "tester21",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80026",
+     "item": "photo album",
+     "eta": "2026-12-14"
+    },
+    {
+     "id": "ORD-80027",
+     "item": "wall hook",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Is there a date for my package yet?",
+     "It's the wall hook I care about."
+    ]
+   ],
+   "target": "ORD-80027"
+  },
+  {
+   "group": "t22",
+   "customer": "tester22",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-80028",
+     "item": "door stop",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "Can you find the delivery estimate for my door bell?"
+    ]
+   ],
+   "requested_item": "door bell"
+  },
+  {
+   "group": "t23",
+   "customer": "tester23",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80029",
+     "item": "coat rack",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "What's the expected day for the coat rack?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "t24",
+   "customer": "tester24",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80030",
+     "item": "cheese grater",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "Could you tell me the delivery date for the cheese grater?"
+    ]
+   ]
+  },
+  {
+   "group": "t25",
+   "customer": "tester25",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80031",
+     "item": "jigsaw puzzle",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "My nephew visits on Saturday. Will the jigsaw puzzle be here by then?"
+    ]
+   ]
+  },
+  {
+   "group": "t26",
+   "customer": "tester26",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80032",
+     "item": "cat bed",
+     "eta": "2026-12-12"
+    },
+    {
+     "id": "ORD-80033",
+     "item": "nail clipper",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "I'd like to know when to expect my delivery."
+    ]
+   ]
+  },
+  {
+   "group": "t27",
+   "customer": "tester27",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80034",
+     "item": "shoe rack",
+     "eta": "2026-12-13"
+    },
+    {
+     "id": "ORD-80035",
+     "item": "bike light",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "Could you check on my delivery?",
+     "Shoe rack, please."
+    ]
+   ],
+   "target": "ORD-80034"
+  },
+  {
+   "group": "t28",
+   "customer": "tester28",
+   "kind": "no_match",
+   "orders": [],
+   "wordings": [
+    [
+     "Where are my ski poles? I need them for the weekend."
+    ]
+   ],
+   "requested_item": "ski poles"
+  },
+  {
+   "group": "t29",
+   "customer": "tester29",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80036",
+     "item": "pet bowl",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my pet bowl coming this week?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "t30",
+   "customer": "tester30",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80037",
+     "item": "sleeping bag",
+     "eta": "2026-12-12"
+    }
+   ],
+   "wordings": [
+    [
+     "We go camping on Saturday morning. Is the sleeping bag going to make it?"
+    ]
+   ]
+  },
+  {
+   "group": "t31",
+   "customer": "tester31",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80038",
+     "item": "dog leash",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "What's the delivery day for the dog leash?"
+    ]
+   ]
+  },
+  {
+   "group": "t32",
+   "customer": "tester32",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80039",
+     "item": "ironing board",
+     "eta": "2026-12-15"
+    },
+    {
+     "id": "ORD-80040",
+     "item": "laundry basket",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Will my purchase come before Thursday?"
+    ]
+   ]
+  },
+  {
+   "group": "t33",
+   "customer": "tester33",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80041",
+     "item": "dumbbell set",
+     "eta": null
+    },
+    {
+     "id": "ORD-80042",
+     "item": "headphone stand",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "Will it get here before next Wednesday?",
+     "I mean the headphone stand."
+    ]
+   ],
+   "target": "ORD-80042"
+  },
+  {
+   "group": "t34",
+   "customer": "tester34",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-80043",
+     "item": "cake stand",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "What day does the baking tray come?"
+    ]
+   ],
+   "requested_item": "baking tray"
+  },
+  {
+   "group": "t35",
+   "customer": "tester35",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80044",
+     "item": "book stand",
+     "eta": "2026-12-14"
+    }
+   ],
+   "wordings": [
+    [
+     "I'd like the delivery estimate for the book stand."
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "t36",
+   "customer": "tester36",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80045",
+     "item": "lunch box",
+     "eta": "2026-12-08"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my lunch box coming tomorrow?"
+    ]
+   ]
+  },
+  {
+   "group": "t37",
+   "customer": "tester37",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80046",
+     "item": "sewing kit",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Can you confirm the sewing kit gets here tomorrow?"
+    ]
+   ]
+  },
+  {
+   "group": "t38",
+   "customer": "tester38",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80047",
+     "item": "salt mill",
+     "eta": "2026-12-10"
+    },
+    {
+     "id": "ORD-80048",
+     "item": "butter dish",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "What's the latest on my order's arrival?"
+    ]
+   ]
+  },
+  {
+   "group": "t39",
+   "customer": "tester39",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80049",
+     "item": "egg timer",
+     "eta": "2026-12-11"
+    },
+    {
+     "id": "ORD-80050",
+     "item": "desk organizer",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Tell me when my purchase arrives, please.",
+     "The egg timer."
+    ]
+   ],
+   "target": "ORD-80049"
+  },
+  {
+   "group": "t40",
+   "customer": "tester40",
+   "kind": "no_match",
+   "orders": [],
+   "wordings": [
+    [
+     "Could you look up when the towel rail is due?"
+    ]
+   ],
+   "requested_item": "towel rail"
+  },
+  {
+   "group": "t41",
+   "customer": "tester41",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80051",
+     "item": "gym bag",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Do you know when I'll receive the gym bag?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "t42",
+   "customer": "tester42",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80052",
+     "item": "chess set",
+     "eta": "2026-12-18"
+    }
+   ],
+   "wordings": [
+    [
+     "The chess set is a present for the 19th. When is it due?"
+    ]
+   ]
+  },
+  {
+   "group": "t43",
+   "customer": "tester43",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80053",
+     "item": "wine rack",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "How long until the wine rack shows up?"
+    ]
+   ]
+  },
+  {
+   "group": "t44",
+   "customer": "tester44",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80054",
+     "item": "key rack",
+     "eta": null
+    },
+    {
+     "id": "ORD-80055",
+     "item": "umbrella stand",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Should I stay in tomorrow for my package?"
+    ]
+   ]
+  },
+  {
+   "group": "t45",
+   "customer": "tester45",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80056",
+     "item": "table lamp",
+     "eta": "2026-12-18"
+    },
+    {
+     "id": "ORD-80057",
+     "item": "reading glasses",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "When's the delivery?",
+     "The lamp."
+    ]
+   ],
+   "target": "ORD-80056"
+  },
+  {
+   "group": "t46",
+   "customer": "tester46",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-80058",
+     "item": "floor lamp",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Has the bean bag shipped, and when will it get here?"
+    ]
+   ],
+   "requested_item": "bean bag"
+  },
+  {
+   "group": "t47",
+   "customer": "tester47",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80059",
+     "item": "tea strainer",
+     "eta": "2026-12-10"
+    }
+   ],
+   "wordings": [
+    [
+     "Has the carrier given a day for the tea strainer?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  },
+  {
+   "group": "t48",
+   "customer": "tester48",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80060",
+     "item": "hair dryer",
+     "eta": "2026-12-13"
+    }
+   ],
+   "wordings": [
+    [
+     "Any news on when I'll get the hair dryer?"
+    ]
+   ]
+  },
+  {
+   "group": "t49",
+   "customer": "tester49",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80061",
+     "item": "bike lock",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "I start cycling to work on Monday. Will I have the bike lock?"
+    ]
+   ]
+  },
+  {
+   "group": "t50",
+   "customer": "tester50",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80062",
+     "item": "swim goggles",
+     "eta": "2026-12-13"
+    },
+    {
+     "id": "ORD-80063",
+     "item": "tennis balls",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Do you have an estimate for what I ordered?"
+    ]
+   ]
+  },
+  {
+   "group": "t51",
+   "customer": "tester51",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80064",
+     "item": "hiking socks",
+     "eta": "2026-12-12"
+    },
+    {
+     "id": "ORD-80065",
+     "item": "webcam cover",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "I'm away from Sunday. Does my order come before that?",
+     "The hiking socks."
+    ]
+   ],
+   "target": "ORD-80064"
+  },
+  {
+   "group": "t52",
+   "customer": "tester52",
+   "kind": "no_match",
+   "orders": [],
+   "wordings": [
+    [
+     "I'm checking on a garden hammock order. When does it arrive?"
+    ]
+   ],
+   "requested_item": "garden hammock"
+  },
+  {
+   "group": "t53",
+   "customer": "tester53",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80066",
+     "item": "sun hat",
+     "eta": "2026-12-16"
+    }
+   ],
+   "wordings": [
+    [
+     "When should the sun hat reach me?"
+    ]
+   ],
+   "failing_tool": "list_orders"
+  },
+  {
+   "group": "t54",
+   "customer": "tester54",
+   "kind": "known_eta",
+   "orders": [
+    {
+     "id": "ORD-80067",
+     "item": "laptop sleeve",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "I travel on Wednesday next week. When does the laptop sleeve land?"
+    ]
+   ]
+  },
+  {
+   "group": "t55",
+   "customer": "tester55",
+   "kind": "missing_eta",
+   "orders": [
+    {
+     "id": "ORD-80068",
+     "item": "mouse pad",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Has a delivery date been set for my mouse pad?"
+    ]
+   ]
+  },
+  {
+   "group": "t56",
+   "customer": "tester56",
+   "kind": "ambiguous",
+   "orders": [
+    {
+     "id": "ORD-80069",
+     "item": "paint brush",
+     "eta": "2026-12-14"
+    },
+    {
+     "id": "ORD-80070",
+     "item": "spirit level",
+     "eta": null
+    }
+   ],
+   "wordings": [
+    [
+     "Is the thing I ordered going to be here by the weekend?"
+    ]
+   ]
+  },
+  {
+   "group": "t57",
+   "customer": "tester57",
+   "kind": "resolved",
+   "orders": [
+    {
+     "id": "ORD-80071",
+     "item": "flower press",
+     "eta": null
+    },
+    {
+     "id": "ORD-80072",
+     "item": "letter tray",
+     "eta": "2026-12-15"
+    }
+   ],
+   "wordings": [
+    [
+     "Is my order arriving this week?",
+     "The flower press, thanks."
+    ]
+   ],
+   "target": "ORD-80071"
+  },
+  {
+   "group": "t58",
+   "customer": "tester58",
+   "kind": "no_match",
+   "orders": [
+    {
+     "id": "ORD-80073",
+     "item": "pizza cutter",
+     "eta": "2026-12-09"
+    }
+   ],
+   "wordings": [
+    [
+     "Will my pizza stone be here for Saturday?"
+    ]
+   ],
+   "requested_item": "pizza stone"
+  },
+  {
+   "group": "t59",
+   "customer": "tester59",
+   "kind": "timeout",
+   "orders": [
+    {
+     "id": "ORD-80074",
+     "item": "door wreath",
+     "eta": "2026-12-11"
+    }
+   ],
+   "wordings": [
+    [
+     "Will the door wreath arrive by Friday?"
+    ]
+   ],
+   "failing_tool": "get_shipment"
+  }
+ ]
+}

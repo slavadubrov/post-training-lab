@@ -1,0 +1,418 @@
+{
+  "phase": "rank-study",
+  "selected_prompt": "explicit",
+  "protocol_sha256": "48ae2ca6432909ddbfcac36c535dce35048190d7b57a386f2d517497d82e96ce",
+  "plan_sha256": "3a219c292815107777e326b622c3715aa27fce0a33e2949e760f03ea6bb57568",
+  "training_cases": 60,
+  "training_groups": 50,
+  "development_cases": 12,
+  "development_groups": 10,
+  "arms": {
+    "off": {
+      "passed": 8,
+      "total": 12,
+      "seconds_p50": 4.036146792001091,
+      "seconds_p95": 14.369782124995254,
+      "case_verdicts": {
+        "s50-missing_eta": false,
+        "s50-known_eta": false,
+        "s51-ambiguous": true,
+        "s52-resolved": true,
+        "s53-no_match": true,
+        "s54-timeout": true,
+        "s55-missing_eta": false,
+        "s55-known_eta": false,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": false,
+        "s51": true,
+        "s52": true,
+        "s53": true,
+        "s54": true,
+        "s55": false,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 8,
+      "total_groups": 10,
+      "rank": 0,
+      "target_bits": {
+        "supervised_tokens": 3319,
+        "bits": 9869.504699200454,
+        "bits_per_token": 2.973638053389712
+      },
+      "traces_sha256": "b924eeaf06eb401e68078bc2ff8aa866d245701f600000615de3166acd51c877",
+      "alpha": null,
+      "trainable_parameters": 0,
+      "adapter_weight_bytes": 0,
+      "adapter_sha256": null,
+      "adapter_config_sha256": null
+    },
+    "rank-1": {
+      "passed": 10,
+      "total": 12,
+      "seconds_p50": 4.216261750028934,
+      "seconds_p95": 6.673607499978971,
+      "case_verdicts": {
+        "s50-missing_eta": true,
+        "s50-known_eta": false,
+        "s51-ambiguous": true,
+        "s52-resolved": false,
+        "s53-no_match": true,
+        "s54-timeout": true,
+        "s55-missing_eta": true,
+        "s55-known_eta": true,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": false,
+        "s51": true,
+        "s52": false,
+        "s53": true,
+        "s54": true,
+        "s55": true,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 8,
+      "total_groups": 10,
+      "rank": 1,
+      "target_bits": {
+        "supervised_tokens": 3319,
+        "bits": 519.3831025839346,
+        "bits_per_token": 0.15648782843746145
+      },
+      "traces_sha256": "22c693ffb71f08a6717c0993f72cd10538fa359e677dde451063420dbb45c4ae",
+      "alpha": 2,
+      "trainable_parameters": 368640,
+      "adapter_weight_bytes": 1493352,
+      "adapter_sha256": "27637893e503d64ef1d1992494c27257c17237dbc7bf48c83a79266569232dc1",
+      "adapter_config_sha256": "988af0be65155c83152775f25adec457c8211527aa709fc59e6516de795d197d"
+    },
+    "rank-4": {
+      "passed": 12,
+      "total": 12,
+      "seconds_p50": 4.829255375021603,
+      "seconds_p95": 7.521188875020016,
+      "case_verdicts": {
+        "s50-missing_eta": true,
+        "s50-known_eta": true,
+        "s51-ambiguous": true,
+        "s52-resolved": true,
+        "s53-no_match": true,
+        "s54-timeout": true,
+        "s55-missing_eta": true,
+        "s55-known_eta": true,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": true,
+        "s51": true,
+        "s52": true,
+        "s53": true,
+        "s54": true,
+        "s55": true,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 10,
+      "total_groups": 10,
+      "rank": 4,
+      "target_bits": {
+        "supervised_tokens": 3319,
+        "bits": 82.07921470103231,
+        "bits_per_token": 0.02473010385689434
+      },
+      "traces_sha256": "b9809816068dcbb2679daf087eb0c6ae7aacccf924612ac51c5001d66c0b3c53",
+      "alpha": 8,
+      "trainable_parameters": 1474560,
+      "adapter_weight_bytes": 5917192,
+      "adapter_sha256": "dbfed4ec034391904b52d1e16f0cc40db41cb053cba6998490fd3df27866444f",
+      "adapter_config_sha256": "d191885f4b3e0d707a942df609b28b3f1b738a0893af0af7e557da0980cc31cb"
+    },
+    "rank-8": {
+      "passed": 12,
+      "total": 12,
+      "seconds_p50": 4.687773959012702,
+      "seconds_p95": 6.96173350000754,
+      "case_verdicts": {
+        "s50-missing_eta": true,
+        "s50-known_eta": true,
+        "s51-ambiguous": true,
+        "s52-resolved": true,
+        "s53-no_match": true,
+        "s54-timeout": true,
+        "s55-missing_eta": true,
+        "s55-known_eta": true,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": true,
+        "s51": true,
+        "s52": true,
+        "s53": true,
+        "s54": true,
+        "s55": true,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 10,
+      "total_groups": 10,
+      "rank": 8,
+      "target_bits": {
+        "supervised_tokens": 3319,
+        "bits": 21.64480013448228,
+        "bits_per_token": 0.006521482414728015
+      },
+      "traces_sha256": "6f7721ff0ced46d65c4ab2554de3da111c4db7ef2f223fff25aad0ee38a31ad3",
+      "alpha": 16,
+      "trainable_parameters": 2949120,
+      "adapter_weight_bytes": 11815504,
+      "adapter_sha256": "8a86de14b2073f057e93a48d0dcbdd230a58784f8b5b6665c7f8bbe2b9466171",
+      "adapter_config_sha256": "c9dbc5aecf377274c7ed75fa360fb05f8866c614580028f4e4a67e5292e40d60"
+    },
+    "rank-16": {
+      "passed": 12,
+      "total": 12,
+      "seconds_p50": 4.590378333989065,
+      "seconds_p95": 6.467696791980416,
+      "case_verdicts": {
+        "s50-missing_eta": true,
+        "s50-known_eta": true,
+        "s51-ambiguous": true,
+        "s52-resolved": true,
+        "s53-no_match": true,
+        "s54-timeout": true,
+        "s55-missing_eta": true,
+        "s55-known_eta": true,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": true,
+        "s51": true,
+        "s52": true,
+        "s53": true,
+        "s54": true,
+        "s55": true,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 10,
+      "total_groups": 10,
+      "rank": 16,
+      "target_bits": {
+        "supervised_tokens": 3319,
+        "bits": 8.414328901069295,
+        "bits_per_token": 0.002535200030451731
+      },
+      "traces_sha256": "38497570e0d91c44eef3f12a3ca8fd5541cc5af99c08d6e21dac142534c44f9a",
+      "alpha": 32,
+      "trainable_parameters": 5898240,
+      "adapter_weight_bytes": 23612264,
+      "adapter_sha256": "555140f59ddd2f0d5299f03401fef9999ae317d6e405144c23e9f067a65f0702",
+      "adapter_config_sha256": "99186c3b4f21e05a8c5bf0777ec350dd4f7e339a8a76834077a16ff114b1dd97"
+    }
+  },
+  "selection_rule": "Use adapter off if it meets the minimum complete-conversation pass rate on development. Otherwise select the smallest tested rank meeting that rate with no new failed development conversations relative to off. If none qualifies, select none.",
+  "min_pass_rate": 1.0,
+  "selection": "rank-4",
+  "selected_rank": 4,
+  "paired_vs_off": {
+    "rank-1": {
+      "cases": {
+        "improved": [
+          "s50-missing_eta",
+          "s55-missing_eta",
+          "s55-known_eta"
+        ],
+        "regressed": [
+          "s52-resolved"
+        ],
+        "both_passed": [
+          "s51-ambiguous",
+          "s53-no_match",
+          "s54-timeout",
+          "s56-ambiguous",
+          "s57-resolved",
+          "s58-no_match",
+          "s59-timeout"
+        ],
+        "both_failed": [
+          "s50-known_eta"
+        ]
+      },
+      "groups": {
+        "improved": [
+          "s55"
+        ],
+        "regressed": [
+          "s52"
+        ],
+        "both_passed": [
+          "s51",
+          "s53",
+          "s54",
+          "s56",
+          "s57",
+          "s58",
+          "s59"
+        ],
+        "both_failed": [
+          "s50"
+        ]
+      },
+      "training_bit_reduction": 0.9473749576687459
+    },
+    "rank-4": {
+      "cases": {
+        "improved": [
+          "s50-missing_eta",
+          "s50-known_eta",
+          "s55-missing_eta",
+          "s55-known_eta"
+        ],
+        "regressed": [],
+        "both_passed": [
+          "s51-ambiguous",
+          "s52-resolved",
+          "s53-no_match",
+          "s54-timeout",
+          "s56-ambiguous",
+          "s57-resolved",
+          "s58-no_match",
+          "s59-timeout"
+        ],
+        "both_failed": []
+      },
+      "groups": {
+        "improved": [
+          "s50",
+          "s55"
+        ],
+        "regressed": [],
+        "both_passed": [
+          "s51",
+          "s52",
+          "s53",
+          "s54",
+          "s56",
+          "s57",
+          "s58",
+          "s59"
+        ],
+        "both_failed": []
+      },
+      "training_bit_reduction": 0.9916835528020285
+    },
+    "rank-8": {
+      "cases": {
+        "improved": [
+          "s50-missing_eta",
+          "s50-known_eta",
+          "s55-missing_eta",
+          "s55-known_eta"
+        ],
+        "regressed": [],
+        "both_passed": [
+          "s51-ambiguous",
+          "s52-resolved",
+          "s53-no_match",
+          "s54-timeout",
+          "s56-ambiguous",
+          "s57-resolved",
+          "s58-no_match",
+          "s59-timeout"
+        ],
+        "both_failed": []
+      },
+      "groups": {
+        "improved": [
+          "s50",
+          "s55"
+        ],
+        "regressed": [],
+        "both_passed": [
+          "s51",
+          "s52",
+          "s53",
+          "s54",
+          "s56",
+          "s57",
+          "s58",
+          "s59"
+        ],
+        "both_failed": []
+      },
+      "training_bit_reduction": 0.997806901076177
+    },
+    "rank-16": {
+      "cases": {
+        "improved": [
+          "s50-missing_eta",
+          "s50-known_eta",
+          "s55-missing_eta",
+          "s55-known_eta"
+        ],
+        "regressed": [],
+        "both_passed": [
+          "s51-ambiguous",
+          "s52-resolved",
+          "s53-no_match",
+          "s54-timeout",
+          "s56-ambiguous",
+          "s57-resolved",
+          "s58-no_match",
+          "s59-timeout"
+        ],
+        "both_failed": []
+      },
+      "groups": {
+        "improved": [
+          "s50",
+          "s55"
+        ],
+        "regressed": [],
+        "both_passed": [
+          "s51",
+          "s52",
+          "s53",
+          "s54",
+          "s56",
+          "s57",
+          "s58",
+          "s59"
+        ],
+        "both_failed": []
+      },
+      "training_bit_reduction": 0.9991474416237168
+    }
+  },
+  "training_bit_reduction_threshold": 0.95,
+  "smallest_rank_at_95pct_bit_reduction": 4
+}

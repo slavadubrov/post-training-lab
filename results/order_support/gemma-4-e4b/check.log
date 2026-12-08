@@ -1,0 +1,6 @@
+1. Scored text of s00-missing_eta (61 of 445 tokens):
+   '<|tool_call>call:list_orders{}<tool_call|><|tool_response>'
+   '<|tool_call>call:get_shipment{order_id:<|"|>ORD-70000<|"|>}<tool_call|><|tool_response>'
+   "Your coffee grinder has shipped. The carrier hasn't given a delivery estimate yet, so I can't confirm a delivery day.<turn|>"
+2. One training step on the longest example, s22-resolved (501 tokens), ran on mps. Loss 1.011.
+3. Eight steps on s00-missing_eta alone: loss 0.896 -> 0.000 (ok).

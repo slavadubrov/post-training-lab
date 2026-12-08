@@ -1,0 +1,41 @@
+{
+  "cases": 6,
+  "groups": 5,
+  "passed": 4,
+  "cases_with_critical_error": 2,
+  "mean_reward": 0.6666666666666666,
+  "failure_reasons": {
+    "MISREPORTED_TOOL_FAILURE": 2,
+    "MISSED_CLARIFICATION": 2,
+    "MISSING_ORDER_LIST": 2,
+    "UNJUSTIFIED_ORDER_SELECTION": 2
+  },
+  "seconds_p50": 2.925562791991979,
+  "seconds_p95": 5.216182707983535,
+  "runtime": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "adapter": null,
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "73a5a0ca7c4d1dc3cee1655edb45683ab723b0eb",
+    "code_has_uncommitted_changes": false
+  },
+  "data_file": "data/order_support/prompt-check.jsonl",
+  "data_sha256": "dd22dcf2b9c2651d925402878bfc329c004a6bf26f6c91963865a0cf8ee8ffd8",
+  "task": "tasks.order_support",
+  "variant": "few_shot",
+  "template_args": {
+    "enable_thinking": false
+  },
+  "max_new_tokens": 192,
+  "decoding": "greedy"
+}

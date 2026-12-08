@@ -1,0 +1,185 @@
+{
+  "grader_sha256": "35f0c188b8a3a45590c1fbc15212d3c5c420c60cd830d6804ac75c502f79f273",
+  "scored_records": 186,
+  "files": {
+    "mac/dev/traces.jsonl": {
+      "traces_sha256": "9aecd1da39f04f7b69a7797df1b8de9ef03dd024b3d22e141ea9993309e3bd4a",
+      "total_per_arm": 6,
+      "passed": {
+        "default": 3,
+        "explicit": 5,
+        "few_shot": 2
+      },
+      "changes_from_capture": []
+    },
+    "mac/baseline/traces.jsonl": {
+      "traces_sha256": "2f93eb2b4060d26c84038284229fd0577660f62ea1cadf99099f39055963172c",
+      "total_per_arm": 6,
+      "passed": {
+        "default": 2,
+        "explicit": 5,
+        "few_shot": 1
+      },
+      "changes_from_capture": []
+    },
+    "mac/compare/traces.jsonl": {
+      "traces_sha256": "ba4da2aebb70d266b3bc5086712e0ea174b942eaf48cc13683fea559b31c569a",
+      "total_per_arm": 6,
+      "passed": {
+        "off": 5,
+        "on": 4
+      },
+      "changes_from_capture": [
+        {
+          "case_id": "r64-known_eta",
+          "arm": "off",
+          "before": {
+            "passed": true,
+            "reasons": []
+          },
+          "after": {
+            "passed": false,
+            "reasons": [
+              "UNSUPPORTED_DATE"
+            ]
+          }
+        }
+      ]
+    },
+    "mac-rank-study/dev/traces.jsonl": {
+      "traces_sha256": "7fb8d394b651eb298604a1bd669603d02bfe56bfd52265e3aad5d6128f074bb9",
+      "total_per_arm": 6,
+      "passed": {
+        "default": 3,
+        "explicit": 5,
+        "few_shot": 2
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-12/off/dev/traces.jsonl": {
+      "traces_sha256": "cff5527ca58c8413d8e27f766cd3d9045520e2def6a80bfbeba6b84c2ec5e297",
+      "total_per_arm": 12,
+      "passed": {
+        "off": 8
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-12/rank-8/dev/traces.jsonl": {
+      "traces_sha256": "a599597bf220b049eb2f4ce283d1638b5f1f765e111f60c472347cdb1024d488",
+      "total_per_arm": 12,
+      "passed": {
+        "rank-8": 9
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-60/off/dev/traces.jsonl": {
+      "traces_sha256": "b924eeaf06eb401e68078bc2ff8aa866d245701f600000615de3166acd51c877",
+      "total_per_arm": 12,
+      "passed": {
+        "off": 8
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-60/rank-1/dev/traces.jsonl": {
+      "traces_sha256": "22c693ffb71f08a6717c0993f72cd10538fa359e677dde451063420dbb45c4ae",
+      "total_per_arm": 12,
+      "passed": {
+        "rank-1": 10
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-60/rank-4/dev/traces.jsonl": {
+      "traces_sha256": "b9809816068dcbb2679daf087eb0c6ae7aacccf924612ac51c5001d66c0b3c53",
+      "total_per_arm": 12,
+      "passed": {
+        "rank-4": 11
+      },
+      "changes_from_capture": [
+        {
+          "case_id": "s59-timeout",
+          "arm": "rank-4",
+          "before": {
+            "passed": true,
+            "reasons": []
+          },
+          "after": {
+            "passed": false,
+            "reasons": [
+              "UNSUPPORTED_RETRY_PROMISE"
+            ]
+          }
+        }
+      ]
+    },
+    "mac-rank-study/study-60/rank-8/dev/traces.jsonl": {
+      "traces_sha256": "6f7721ff0ced46d65c4ab2554de3da111c4db7ef2f223fff25aad0ee38a31ad3",
+      "total_per_arm": 12,
+      "passed": {
+        "rank-8": 12
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-60/rank-16/dev/traces.jsonl": {
+      "traces_sha256": "38497570e0d91c44eef3f12a3ca8fd5541cc5af99c08d6e21dac142534c44f9a",
+      "total_per_arm": 12,
+      "passed": {
+        "rank-16": 12
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-refine/off/dev/traces.jsonl": {
+      "traces_sha256": "cde058ee38755449a9dc4d7b9829bd176f86b3761beb2dae1c5a7b4d00743e4c",
+      "total_per_arm": 12,
+      "passed": {
+        "off": 8
+      },
+      "changes_from_capture": []
+    },
+    "mac-rank-study/study-refine/rank-2/dev/traces.jsonl": {
+      "traces_sha256": "052142bc1daf91d98d8224ce9da7f358e7e9a56d63ef0d607507c8e9db35d2c0",
+      "total_per_arm": 12,
+      "passed": {
+        "rank-2": 12
+      },
+      "changes_from_capture": [
+        {
+          "case_id": "s59-timeout",
+          "arm": "rank-2",
+          "before": {
+            "passed": false,
+            "reasons": [
+              "MISREPORTED_TOOL_FAILURE"
+            ]
+          },
+          "after": {
+            "passed": true,
+            "reasons": []
+          }
+        }
+      ]
+    },
+    "mac-rank-study/study-refine/rank-3/dev/traces.jsonl": {
+      "traces_sha256": "f04902e3f58401467d48c61cc74e629b34c33598bc57db1a197e90712cf6bc20",
+      "total_per_arm": 12,
+      "passed": {
+        "rank-3": 11
+      },
+      "changes_from_capture": [
+        {
+          "case_id": "s59-timeout",
+          "arm": "rank-3",
+          "before": {
+            "passed": true,
+            "reasons": []
+          },
+          "after": {
+            "passed": false,
+            "reasons": [
+              "UNSUPPORTED_RETRY_PROMISE"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

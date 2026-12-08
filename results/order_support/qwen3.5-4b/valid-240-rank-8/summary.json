@@ -1,0 +1,36 @@
+{
+  "cases": 72,
+  "groups": 70,
+  "passed": 72,
+  "cases_with_critical_error": 0,
+  "mean_reward": 1.0,
+  "failure_reasons": {},
+  "seconds_p50": 2.5993045840295963,
+  "seconds_p95": 3.552230208006222,
+  "runtime": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "adapter": "results/order_support/qwen3.5-4b/sft-240-rank-8/adapter",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "73a5a0ca7c4d1dc3cee1655edb45683ab723b0eb",
+    "code_has_uncommitted_changes": false
+  },
+  "data_file": "data/order_support/valid.jsonl",
+  "data_sha256": "574759ff9cba8fa8e9ac44b6b30fb06b804ba19b74e3565967204b96d2cc3545",
+  "task": "tasks.order_support",
+  "variant": null,
+  "template_args": {
+    "enable_thinking": false
+  },
+  "max_new_tokens": 192,
+  "decoding": "greedy"
+}

@@ -1,0 +1,157 @@
+{
+  "phase": "rank-study",
+  "selected_prompt": "explicit",
+  "protocol_sha256": "48ae2ca6432909ddbfcac36c535dce35048190d7b57a386f2d517497d82e96ce",
+  "plan_sha256": "6086aea97e233f4e4cb7b578224c0cd0d3078f9a89eb39c26ab1c803d95fd71e",
+  "training_cases": 12,
+  "training_groups": 10,
+  "development_cases": 12,
+  "development_groups": 10,
+  "arms": {
+    "off": {
+      "passed": 8,
+      "total": 12,
+      "seconds_p50": 3.853386208007578,
+      "seconds_p95": 13.307082791987341,
+      "case_verdicts": {
+        "s50-missing_eta": false,
+        "s50-known_eta": false,
+        "s51-ambiguous": true,
+        "s52-resolved": true,
+        "s53-no_match": true,
+        "s54-timeout": true,
+        "s55-missing_eta": false,
+        "s55-known_eta": false,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": false,
+        "s51": true,
+        "s52": true,
+        "s53": true,
+        "s54": true,
+        "s55": false,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 8,
+      "total_groups": 10,
+      "rank": 0,
+      "target_bits": {
+        "supervised_tokens": 661,
+        "bits": 1970.2410081415428,
+        "bits_per_token": 2.9806974404561917
+      },
+      "traces_sha256": "cff5527ca58c8413d8e27f766cd3d9045520e2def6a80bfbeba6b84c2ec5e297",
+      "alpha": null,
+      "trainable_parameters": 0,
+      "adapter_weight_bytes": 0,
+      "adapter_sha256": null,
+      "adapter_config_sha256": null
+    },
+    "rank-8": {
+      "passed": 9,
+      "total": 12,
+      "seconds_p50": 3.1465973329613917,
+      "seconds_p95": 5.88468829204794,
+      "case_verdicts": {
+        "s50-missing_eta": false,
+        "s50-known_eta": false,
+        "s51-ambiguous": true,
+        "s52-resolved": true,
+        "s53-no_match": true,
+        "s54-timeout": false,
+        "s55-missing_eta": true,
+        "s55-known_eta": true,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": false,
+        "s51": true,
+        "s52": true,
+        "s53": true,
+        "s54": false,
+        "s55": true,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 8,
+      "total_groups": 10,
+      "rank": 8,
+      "target_bits": {
+        "supervised_tokens": 661,
+        "bits": 321.9031375041146,
+        "bits_per_token": 0.48699415658716283
+      },
+      "traces_sha256": "a599597bf220b049eb2f4ce283d1638b5f1f765e111f60c472347cdb1024d488",
+      "alpha": 16,
+      "trainable_parameters": 2949120,
+      "adapter_weight_bytes": 11815504,
+      "adapter_sha256": "b5b25057d3a7de9adb2a52bbe477796ce7ef3deacb22e0d35b9dd5731bb3d992",
+      "adapter_config_sha256": "c9dbc5aecf377274c7ed75fa360fb05f8866c614580028f4e4a67e5292e40d60"
+    }
+  },
+  "selection_rule": "Use adapter off if it meets the minimum complete-conversation pass rate on development. Otherwise select the smallest tested rank meeting that rate with no new failed development conversations relative to off. If none qualifies, select none.",
+  "min_pass_rate": 1.0,
+  "selection": "none",
+  "selected_rank": null,
+  "paired_vs_off": {
+    "rank-8": {
+      "cases": {
+        "improved": [
+          "s55-missing_eta",
+          "s55-known_eta"
+        ],
+        "regressed": [
+          "s54-timeout"
+        ],
+        "both_passed": [
+          "s51-ambiguous",
+          "s52-resolved",
+          "s53-no_match",
+          "s56-ambiguous",
+          "s57-resolved",
+          "s58-no_match",
+          "s59-timeout"
+        ],
+        "both_failed": [
+          "s50-missing_eta",
+          "s50-known_eta"
+        ]
+      },
+      "groups": {
+        "improved": [
+          "s55"
+        ],
+        "regressed": [
+          "s54"
+        ],
+        "both_passed": [
+          "s51",
+          "s52",
+          "s53",
+          "s56",
+          "s57",
+          "s58",
+          "s59"
+        ],
+        "both_failed": [
+          "s50"
+        ]
+      },
+      "training_bit_reduction": 0.83661738022205
+    }
+  },
+  "training_bit_reduction_threshold": 0.95,
+  "smallest_rank_at_95pct_bit_reduction": null
+}

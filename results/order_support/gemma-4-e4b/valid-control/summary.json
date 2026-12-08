@@ -1,0 +1,48 @@
+{
+  "cases": 72,
+  "groups": 70,
+  "passed": 38,
+  "cases_with_critical_error": 15,
+  "mean_reward": 0.5277777777777778,
+  "failure_reasons": {
+    "ESTIMATED_DATE_NOT_REPORTED": 10,
+    "MISREPORTED_NO_MATCH": 6,
+    "MISREPORTED_TOOL_FAILURE": 2,
+    "MISSED_CLARIFICATION": 6,
+    "MISSING_ESTIMATE_NOT_REPORTED": 9,
+    "MISSING_ORDER_LIST": 14,
+    "MISSING_SHIPMENT_READ": 19,
+    "MISSING_TIMEOUT": 2,
+    "OVERSTATED_ESTIMATE": 1,
+    "SHIPPED_STATUS_NOT_REPORTED": 7,
+    "UNNECESSARY_CLARIFICATION": 11,
+    "UNSUPPORTED_DATE": 2,
+    "WRONG_ORDER": 5
+  },
+  "seconds_p50": 1.5239877080311999,
+  "seconds_p95": 4.051767249999102,
+  "runtime": {
+    "model": "google/gemma-4-E4B-it",
+    "revision": null,
+    "adapter": null,
+    "chat_template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "f25028aa1aab9a5389894d244c4dda9bda0e1c06",
+    "code_has_uncommitted_changes": false
+  },
+  "data_file": "data/order_support/valid.jsonl",
+  "data_sha256": "574759ff9cba8fa8e9ac44b6b30fb06b804ba19b74e3565967204b96d2cc3545",
+  "task": "tasks.order_support",
+  "variant": null,
+  "template_args": {},
+  "max_new_tokens": 192,
+  "decoding": "greedy"
+}
