@@ -1,0 +1,34 @@
+{
+  "cases": 84,
+  "groups": 70,
+  "passed": 0,
+  "cases_with_critical_error": 0,
+  "mean_reward": 0.0,
+  "failure_reasons": {},
+  "seconds_p50": 1.1504707499989308,
+  "seconds_p95": 1.479286707995925,
+  "runtime": {
+    "model": "google/gemma-4-E4B-it",
+    "revision": null,
+    "adapter": null,
+    "chat_template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "f25028aa1aab9a5389894d244c4dda9bda0e1c06",
+    "code_has_uncommitted_changes": false
+  },
+  "data_file": "data/order_support/valid-chat.jsonl",
+  "data_sha256": "10a4123379708f206340e0e3d8a25cdbb20fe9b6cc79c41f9de3cf8d36968c0a",
+  "task": null,
+  "variant": null,
+  "template_args": {},
+  "max_new_tokens": 192,
+  "decoding": "greedy"
+}

@@ -1,0 +1,253 @@
+{
+  "mode": "pilot",
+  "device": "mps",
+  "template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+  "config": {
+    "seed": 42,
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "base_precision": "bfloat16",
+    "adapter_dtype": "float32",
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "lora_dropout": 0.0,
+    "trainable_parameters": 2949120,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "grad_norm_clip": 1.0,
+    "microbatch": 1,
+    "gradient_accumulation": 1,
+    "gradient_checkpointing": "non-reentrant",
+    "max_length": 2048,
+    "epochs": 2
+  },
+  "training_split_examples": 12,
+  "examples": 12,
+  "steps": 24,
+  "nonpadding_tokens_processed": 12150,
+  "supervised_tokens_processed": 1322,
+  "longest_case_id": "s07-resolved",
+  "longest_input_tokens": 589,
+  "truncated_rows": 0,
+  "tracked_parameter": "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+  "step_log": [
+    {
+      "step": 1,
+      "case_id": "s05-known_eta",
+      "loss": 1.945184588432312,
+      "gradient_norm_before_clip": 5.406202793121338,
+      "max_abs_update": 9.999964095186442e-05,
+      "seconds": 0.8790668749716133
+    },
+    {
+      "step": 2,
+      "case_id": "s04-timeout",
+      "loss": 3.546978712081909,
+      "gradient_norm_before_clip": 7.934405326843262,
+      "max_abs_update": 0.0001001339333015494,
+      "seconds": 0.6022054170025513
+    },
+    {
+      "step": 3,
+      "case_id": "s01-ambiguous",
+      "loss": 1.8160171508789062,
+      "gradient_norm_before_clip": 7.393275260925293,
+      "max_abs_update": 0.00010034696606453508,
+      "seconds": 0.6304691249970347
+    },
+    {
+      "step": 4,
+      "case_id": "s06-ambiguous",
+      "loss": 1.7847145795822144,
+      "gradient_norm_before_clip": 7.029413223266602,
+      "max_abs_update": 0.0001006455859169364,
+      "seconds": 0.6523374159587547
+    },
+    {
+      "step": 5,
+      "case_id": "s07-resolved",
+      "loss": 1.3593860864639282,
+      "gradient_norm_before_clip": 5.23163366317749,
+      "max_abs_update": 0.00010096482583321631,
+      "seconds": 1.4532074999879114
+    },
+    {
+      "step": 6,
+      "case_id": "s05-missing_eta",
+      "loss": 2.0281031131744385,
+      "gradient_norm_before_clip": 5.461668968200684,
+      "max_abs_update": 0.00010128109715878963,
+      "seconds": 0.7851125830202363
+    },
+    {
+      "step": 7,
+      "case_id": "s09-timeout",
+      "loss": 1.301690936088562,
+      "gradient_norm_before_clip": 6.323761463165283,
+      "max_abs_update": 9.984872303903103e-05,
+      "seconds": 0.7121272920048796
+    },
+    {
+      "step": 8,
+      "case_id": "s02-resolved",
+      "loss": 0.9740013480186462,
+      "gradient_norm_before_clip": 4.348417282104492,
+      "max_abs_update": 0.00010038650361821055,
+      "seconds": 0.8094179580220953
+    },
+    {
+      "step": 9,
+      "case_id": "s03-no_match",
+      "loss": 1.9888925552368164,
+      "gradient_norm_before_clip": 9.23054313659668,
+      "max_abs_update": 0.00010001088958233595,
+      "seconds": 0.6246967499610037
+    },
+    {
+      "step": 10,
+      "case_id": "s00-missing_eta",
+      "loss": 1.0838433504104614,
+      "gradient_norm_before_clip": 5.759190082550049,
+      "max_abs_update": 0.00010095647303387523,
+      "seconds": 0.6819997079437599
+    },
+    {
+      "step": 11,
+      "case_id": "s00-known_eta",
+      "loss": 0.38248559832572937,
+      "gradient_norm_before_clip": 3.3891565799713135,
+      "max_abs_update": 0.00010158104123547673,
+      "seconds": 0.8997985000023618
+    },
+    {
+      "step": 12,
+      "case_id": "s08-no_match",
+      "loss": 1.4523329734802246,
+      "gradient_norm_before_clip": 7.130873203277588,
+      "max_abs_update": 0.00010251160711050034,
+      "seconds": 0.6082989580463618
+    },
+    {
+      "step": 13,
+      "case_id": "s04-timeout",
+      "loss": 1.3519766330718994,
+      "gradient_norm_before_clip": 6.359146595001221,
+      "max_abs_update": 9.956385474652052e-05,
+      "seconds": 0.5438769169850275
+    },
+    {
+      "step": 14,
+      "case_id": "s05-known_eta",
+      "loss": 0.4451717436313629,
+      "gradient_norm_before_clip": 2.7805635929107666,
+      "max_abs_update": 0.00010072195436805487,
+      "seconds": 0.666045416961424
+    },
+    {
+      "step": 15,
+      "case_id": "s01-ambiguous",
+      "loss": 0.4713209569454193,
+      "gradient_norm_before_clip": 2.0559885501861572,
+      "max_abs_update": 9.461567969992757e-05,
+      "seconds": 0.5990292920032516
+    },
+    {
+      "step": 16,
+      "case_id": "s07-resolved",
+      "loss": 0.41133251786231995,
+      "gradient_norm_before_clip": 1.3676553964614868,
+      "max_abs_update": 9.389047045260668e-05,
+      "seconds": 0.7386684590019286
+    },
+    {
+      "step": 17,
+      "case_id": "s08-no_match",
+      "loss": 0.8264757990837097,
+      "gradient_norm_before_clip": 2.9039838314056396,
+      "max_abs_update": 9.677291382104158e-05,
+      "seconds": 0.5310109590063803
+    },
+    {
+      "step": 18,
+      "case_id": "s05-missing_eta",
+      "loss": 0.6886088848114014,
+      "gradient_norm_before_clip": 2.384239912033081,
+      "max_abs_update": 9.806425077840686e-05,
+      "seconds": 0.6705817920155823
+    },
+    {
+      "step": 19,
+      "case_id": "s03-no_match",
+      "loss": 0.8254832029342651,
+      "gradient_norm_before_clip": 7.922791004180908,
+      "max_abs_update": 9.594426956027746e-05,
+      "seconds": 0.5799875829834491
+    },
+    {
+      "step": 20,
+      "case_id": "s06-ambiguous",
+      "loss": 0.3699827194213867,
+      "gradient_norm_before_clip": 2.8143012523651123,
+      "max_abs_update": 9.812228381633759e-05,
+      "seconds": 0.6014805409940891
+    },
+    {
+      "step": 21,
+      "case_id": "s02-resolved",
+      "loss": 0.32294267416000366,
+      "gradient_norm_before_clip": 2.3643128871917725,
+      "max_abs_update": 0.00010254932567477226,
+      "seconds": 0.7532387500395998
+    },
+    {
+      "step": 22,
+      "case_id": "s00-known_eta",
+      "loss": 0.09286294132471085,
+      "gradient_norm_before_clip": 0.8485555648803711,
+      "max_abs_update": 0.00010136945638805628,
+      "seconds": 0.6832502909819596
+    },
+    {
+      "step": 23,
+      "case_id": "s09-timeout",
+      "loss": 0.4621947705745697,
+      "gradient_norm_before_clip": 1.6817556619644165,
+      "max_abs_update": 9.560934267938137e-05,
+      "seconds": 0.6749836250091903
+    },
+    {
+      "step": 24,
+      "case_id": "s00-missing_eta",
+      "loss": 0.3295139670372009,
+      "gradient_norm_before_clip": 1.2599483728408813,
+      "max_abs_update": 9.501096792519093e-05,
+      "seconds": 0.6717690419754945
+    }
+  ],
+  "loss_probe_case_id": null,
+  "probe_loss_before": null,
+  "probe_loss_after": null,
+  "overfit_minimum_relative_drop": null,
+  "overfit_passed": null,
+  "adapter": {
+    "path": "adapter",
+    "weight_bytes": 11815504,
+    "sha256": "b5b25057d3a7de9adb2a52bbe477796ce7ef3deacb22e0d35b9dd5731bb3d992",
+    "config_sha256": "c9dbc5aecf377274c7ed75fa360fb05f8866c614580028f4e4a67e5292e40d60"
+  },
+  "memory": {
+    "method": "Maximum of synchronized MPS samples before adapter creation, after each forward, backward and optimizer update, and after save. Samples can miss transient allocations.",
+    "max_sampled_allocated_bytes": 8907295232,
+    "max_sampled_driver_bytes": 28104966144,
+    "process_peak_rss_bytes": 2450145280,
+    "rss_method": "getrusage(RUSAGE_SELF).ru_maxrss for the process lifetime, converted to bytes"
+  },
+  "optimizer_loop_seconds": 17.05266074987594,
+  "nonpadding_tokens_per_optimizer_second": 712.498781170463,
+  "elapsed_seconds_excluding_base_load": 17.196390875033103
+}

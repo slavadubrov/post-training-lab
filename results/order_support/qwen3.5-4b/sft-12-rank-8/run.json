@@ -1,0 +1,82 @@
+{
+  "method": "sft",
+  "runtime": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "adapter": null,
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "73a5a0ca7c4d1dc3cee1655edb45683ab723b0eb",
+    "code_has_uncommitted_changes": false
+  },
+  "train_file": "data/order_support/train-12.jsonl",
+  "train_sha256": "14333c7787abd7a3e0236cb3b157afcc50e058c468ad2288548904b4aeb9d41b",
+  "valid_file": "data/order_support/valid-chat.jsonl",
+  "rows": 14,
+  "groups": 10,
+  "trained": "lora",
+  "rank": 8,
+  "target_modules": [
+    "all-linear"
+  ],
+  "trainable_weights": 16232448,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "template_args": {
+    "enable_thinking": false
+  },
+  "steps": 28,
+  "training_seconds": 76.41424995905254,
+  "epochs": [
+    {
+      "epoch": 1,
+      "training_loss": 0.370655322181327,
+      "validation_loss": 0.12803566074442296,
+      "step_losses": [
+        0.4641389548778534,
+        0.9432944655418396,
+        0.34541597962379456,
+        0.5961481332778931,
+        0.35051095485687256,
+        0.1583189219236374,
+        0.39446574449539185,
+        0.5342676639556885,
+        0.46544235944747925,
+        0.3505898714065552,
+        0.08449196815490723,
+        0.23851105570793152,
+        0.11458437889814377,
+        0.1489940583705902
+      ]
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.09767085372836196,
+      "validation_loss": 0.0401631034841384,
+      "step_losses": [
+        0.11703501641750336,
+        0.13466289639472961,
+        0.2539907991886139,
+        0.011022410355508327,
+        0.3176099359989166,
+        0.0013871892588213086,
+        0.0032991962507367134,
+        0.20105299353599548,
+        0.01568450964987278,
+        0.003577330382540822,
+        0.00411209324374795,
+        0.002063796389847994,
+        0.2940846085548401,
+        0.007809176575392485
+      ]
+    }
+  ]
+}

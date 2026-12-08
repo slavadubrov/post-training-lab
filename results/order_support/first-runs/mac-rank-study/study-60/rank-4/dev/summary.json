@@ -1,0 +1,82 @@
+{
+  "phase": "rank-study",
+  "split": "dev",
+  "cases": 12,
+  "groups": 10,
+  "protocol_sha256": "48ae2ca6432909ddbfcac36c535dce35048190d7b57a386f2d517497d82e96ce",
+  "runtime": {
+    "checkpoint": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "tokenizer": "Qwen2TokenizerFast",
+    "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "precision": "bf16",
+    "device": "mps",
+    "device_name": "Apple M5 Max",
+    "attention": "eager",
+    "python": "3.11.16",
+    "platform": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "versions": {
+      "torch": "2.8.0",
+      "transformers": "4.57.1",
+      "peft": "0.17.1",
+      "tokenizers": "0.22.2",
+      "huggingface-hub": "0.36.2"
+    },
+    "cuda_version": null,
+    "load_seconds": 3.769807500008028,
+    "base_parameters": 4022468096,
+    "memory_after_load": {
+      "process_peak_rss_bytes": 2315141120,
+      "mps_current_bytes": 8044936448,
+      "mps_driver_current_bytes": 40594964480
+    },
+    "source_git_commit": "e9d6c61a77836e26ef42a6af513717b5c6a63ed8",
+    "reloaded_adapter_sha256": "dbfed4ec034391904b52d1e16f0cc40db41cb053cba6998490fd3df27866444f"
+  },
+  "elapsed_seconds": 54.404394916957244,
+  "memory_after_run": {
+    "process_peak_rss_bytes": 2315141120,
+    "mps_current_bytes": 8152619264,
+    "mps_driver_current_bytes": 40236351488
+  },
+  "arms": {
+    "rank-4": {
+      "passed": 12,
+      "total": 12,
+      "seconds_p50": 4.829255375021603,
+      "seconds_p95": 7.521188875020016,
+      "case_verdicts": {
+        "s50-missing_eta": true,
+        "s50-known_eta": true,
+        "s51-ambiguous": true,
+        "s52-resolved": true,
+        "s53-no_match": true,
+        "s54-timeout": true,
+        "s55-missing_eta": true,
+        "s55-known_eta": true,
+        "s56-ambiguous": true,
+        "s57-resolved": true,
+        "s58-no_match": true,
+        "s59-timeout": true
+      },
+      "group_verdicts": {
+        "s50": true,
+        "s51": true,
+        "s52": true,
+        "s53": true,
+        "s54": true,
+        "s55": true,
+        "s56": true,
+        "s57": true,
+        "s58": true,
+        "s59": true
+      },
+      "passed_groups": 10,
+      "total_groups": 10
+    }
+  },
+  "selected": "explicit",
+  "paired_vs_rank-4": {}
+}

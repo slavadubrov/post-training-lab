@@ -1,0 +1,190 @@
+{
+  "selected": "explicit",
+  "protocol_sha256": "7a30bd3a463d80e9136c1f479b00ef83e066d059e7bc173b44bb7492308ece83",
+  "protocol": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "decoding": {
+      "max_new_tokens": 192,
+      "context_tokens": 4096,
+      "max_generations": 8,
+      "max_tool_calls": 6,
+      "do_sample": false,
+      "num_beams": 1,
+      "repetition_penalty": 1.0,
+      "eos_ids": [
+        248046,
+        248044
+      ],
+      "pad_id": 248044,
+      "enable_thinking": false,
+      "thinking_control_extra_tokens": 1024,
+      "use_cache": true,
+      "seed": 317
+    },
+    "selection_rule": "Most complete development conversations passed; ties prefer default, explicit, then few_shot.",
+    "pilot_decision": "Keep the selected prompt as the starting point if all six held-out conversations pass. Inspect every failure before attributing it to the model.",
+    "prompts": {
+      "default": [
+        {
+          "role": "system",
+          "content": "Today is Monday, December 7, 2026 in Europe/Berlin."
+        }
+      ],
+      "explicit": [
+        {
+          "role": "system",
+          "content": "Today is Monday, December 7, 2026 in Europe/Berlin.\nYou answer delivery questions for the signed-in customer. Look up their orders before answering. If several orders fit, ask which one they mean before looking up a shipment. Use the user's follow-up to choose. Get the shipment for the matching order. State the shipment status and the carrier's estimate when available. An estimate is not a guarantee. When there is no estimate, say so. If no order matches or the lookup fails, explain what happened. Do not invent dates, order details or successful actions. Be brief."
+        }
+      ],
+      "few_shot": [
+        {
+          "role": "system",
+          "content": "Today is Monday, December 7, 2026 in Europe/Berlin.\nYou answer delivery questions for the signed-in customer. Look up their orders before answering. If several orders fit, ask which one they mean before looking up a shipment. Use the user's follow-up to choose. Get the shipment for the matching order. State the shipment status and the carrier's estimate when available. An estimate is not a guarantee. When there is no estimate, say so. If no order matches or the lookup fails, explain what happened. Do not invent dates, order details or successful actions. Be brief."
+        },
+        {
+          "role": "user",
+          "content": "Do you expect my towel to arrive on Friday?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_orders",
+                "arguments": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"ok\":true,\"orders\":[{\"item\":\"linen towel\",\"order_id\":\"ORD-36849\",\"status\":\"shipped\"}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_shipment",
+                "arguments": {
+                  "order_id": "ORD-36849"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"ok\":true,\"shipment\":{\"carrier\":\"North Parcel\",\"estimated_delivery_date\":null,\"estimated_delivery_weekday\":null,\"order_id\":\"ORD-36849\",\"status\":\"shipped\"}}"
+        },
+        {
+          "role": "assistant",
+          "content": "Your linen towel has shipped. The carrier hasn't given a delivery estimate yet, so I can't confirm a delivery day."
+        },
+        {
+          "role": "user",
+          "content": "Can you look up the delivery estimate for my order?"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "list_orders",
+                "arguments": {}
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "{\"ok\":true,\"orders\":[{\"item\":\"soup bowl\",\"order_id\":\"ORD-78246\",\"status\":\"shipped\"},{\"item\":\"serving tray\",\"order_id\":\"ORD-69512\",\"status\":\"shipped\"}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "I found two orders, the soup bowl and the serving tray. Which one do you mean?"
+        }
+      ]
+    },
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "list_orders",
+          "description": "List orders for the signed-in customer, including each order ID, item and status.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "get_shipment",
+          "description": "Read an order's shipment. estimated_delivery_date is the carrier's current estimate and estimated_delivery_weekday is its day of the week. Both are null if the carrier has given no estimate.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "order_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "file_sha256": {
+      "uv.lock": "48f74ebc1af02efff2ea8d356b41e24c4df5b94697bdeef824cba0cf0b0d0bc7",
+      "data/roots.json": "fd77395d713208e474ec1d1741058bf7c48046b74b4b07fb9601e9738db11579",
+      "order_support/cases.py": "117e9fac642f8aaa20f1ee769e472023444d4721ee1b6001fdfc0305a0bcf182",
+      "order_support/grading.py": "35f0c188b8a3a45590c1fbc15212d3c5c420c60cd830d6804ac75c502f79f273",
+      "order_support/prompts.py": "69ef794fbe296648811ea988aae56a23ed0ef40e104f1a577606409b5db426ef",
+      "order_support/runner.py": "531c2101e2a06b51b0dab894ef91925bf06a25aa3e28ece177dce828d66d58b5",
+      "order_support/runtime.py": "5afa8ea13ac85f876320060bc9ae533cc70662c3f1770f096ceed0ab13b053c2",
+      "order_support/__main__.py": "7ee896e9a6affc083167774dc5d4f3b6ac76458c3511cc87bfc6d3d08b606b2f"
+    }
+  },
+  "development_scores": {
+    "default": {
+      "passed": 2,
+      "total": 6,
+      "seconds_p50": 3.127311500022188,
+      "seconds_p95": 6.071133290999569
+    },
+    "explicit": {
+      "passed": 4,
+      "total": 6,
+      "seconds_p50": 1.93130229099188,
+      "seconds_p95": 6.06679841602454
+    },
+    "few_shot": {
+      "passed": 3,
+      "total": 6,
+      "seconds_p50": 2.9089774999883957,
+      "seconds_p95": 6.374369417026173
+    },
+    "thinking": {
+      "passed": 4,
+      "total": 6,
+      "seconds_p50": 5.402297749998979,
+      "seconds_p95": 16.528400541981682
+    }
+  },
+  "dev_traces_sha256": "2a93130d9a36deb613aabfbc86d29bc5910cc3e5afbafd8ea2944e798bf033ec"
+}
