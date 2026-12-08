@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="628" viewBox="0 0 960 628" role="img" aria-labelledby="title desc">
+<title id="title">What one training step scores and changes</title>
+<desc id="desc">One row becomes one token sequence through the model&#x27;s chat template. The system prompt, the user message and the tool results are read and not scored. The assistant&#x27;s tool calls and reply after the last user message are scored: 74 of 697 tokens in the first order-support example. The loss is the mean negative log probability of those tokens. The gradient changes only the LoRA matrices A and B; the base weights stay frozen.</desc>
+<style>
+:root {
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --border: #d8dee4;
+  --hair: #eaeef2;
+  --dot: #d8dee4;
+  --t1: #1f2328;
+  --t2: #59636e;
+  --t3: #818b98;
+  --line: #9aa4af;
+  --code: #f3f5f8;
+  --shadow: 0.07;
+  --blue: #2f6fe4;
+  --blue-fill: #eaf1fe;
+  --blue-border: #b3cdfb;
+  --blue-text: #1f56c4;
+  --violet: #8250df;
+  --violet-fill: #f4effe;
+  --violet-border: #d3c1fa;
+  --violet-text: #6639ba;
+  --teal: #0e9384;
+  --teal-fill: #e4f6f3;
+  --teal-border: #97dbd1;
+  --teal-text: #0a6b61;
+  --green: #1f883d;
+  --green-fill: #e7f6eb;
+  --green-border: #a3dbb0;
+  --green-text: #116329;
+  --rose: #d1242f;
+  --rose-fill: #fdedef;
+  --rose-border: #f5b0b6;
+  --rose-text: #a40e26;
+  --amber: #b7791f;
+  --amber-fill: #fef6dc;
+  --amber-border: #f0d58a;
+  --amber-text: #7d4e00;
+  --slate: #59636e;
+  --slate-fill: #f0f2f5;
+  --slate-border: #d0d7de;
+  --slate-text: #424a53;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --hair: #21262d;
+  --dot: #21262d;
+  --t1: #e6edf3;
+  --t2: #9198a1;
+  --t3: #6e7681;
+  --line: #6e7681;
+  --code: #0d1117;
+  --shadow: 0;
+  --blue: #58a6ff;
+  --blue-fill: rgba(56,139,253,0.13);
+  --blue-border: rgba(56,139,253,0.45);
+  --blue-text: #9ecbff;
+  --violet: #bc8cff;
+  --violet-fill: rgba(163,113,247,0.14);
+  --violet-border: rgba(163,113,247,0.5);
+  --violet-text: #d2b8ff;
+  --teal: #2dd4bf;
+  --teal-fill: rgba(45,212,191,0.11);
+  --teal-border: rgba(45,212,191,0.42);
+  --teal-text: #86ecdd;
+  --green: #3fb950;
+  --green-fill: rgba(46,160,67,0.15);
+  --green-border: rgba(63,185,80,0.5);
+  --green-text: #7ee391;
+  --rose: #f85149;
+  --rose-fill: rgba(248,81,73,0.13);
+  --rose-border: rgba(248,81,73,0.5);
+  --rose-text: #ffa198;
+  --amber: #d29922;
+  --amber-fill: rgba(187,128,9,0.15);
+  --amber-border: rgba(210,153,34,0.5);
+  --amber-text: #f2cc60;
+  --slate: #8b949e;
+  --slate-fill: rgba(110,118,129,0.14);
+  --slate-border: rgba(110,118,129,0.45);
+  --slate-text: #c9d1d9;
+} }
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: var(--t2); }
+.bg { fill: var(--bg); stroke: var(--border); }
+.dots { fill: var(--dot); }
+.panel { fill: var(--panel); stroke: var(--border); }
+.code { fill: var(--code); stroke: var(--hair); }
+.hair { stroke: var(--hair); fill: none; }
+.line { stroke: var(--line); fill: none; }
+.mk { fill: var(--line); }
+.eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; }
+.h1 { font-size: 24px; font-weight: 700; fill: var(--t1); letter-spacing: -0.01em; }
+.sub { font-size: 14px; fill: var(--t2); }
+.h2 { font-size: 15px; font-weight: 650; fill: var(--t1); }
+.h3 { font-size: 13px; font-weight: 600; fill: var(--t1); }
+.b { font-size: 12.5px; fill: var(--t2); }
+.s { font-size: 11.5px; fill: var(--t3); }
+.cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; fill: var(--t3); }
+.m { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: var(--t1); }
+.ms { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 11px; fill: var(--t2); }
+.t1 { fill: var(--t1); } .t2 { fill: var(--t2); } .t3 { fill: var(--t3); }
+.bold { font-weight: 700; } .semi { font-weight: 600; }
+.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.halo-p { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.sh { filter: url(#sh); }
+.f-blue { fill: var(--blue-fill); stroke: var(--blue-border); }
+.x-blue { fill: var(--blue-text); }
+.k-blue { fill: var(--blue); }
+.s-blue { stroke: var(--blue); }
+.i-blue { color: var(--blue); }
+.f-violet { fill: var(--violet-fill); stroke: var(--violet-border); }
+.x-violet { fill: var(--violet-text); }
+.k-violet { fill: var(--violet); }
+.s-violet { stroke: var(--violet); }
+.i-violet { color: var(--violet); }
+.f-teal { fill: var(--teal-fill); stroke: var(--teal-border); }
+.x-teal { fill: var(--teal-text); }
+.k-teal { fill: var(--teal); }
+.s-teal { stroke: var(--teal); }
+.i-teal { color: var(--teal); }
+.f-green { fill: var(--green-fill); stroke: var(--green-border); }
+.x-green { fill: var(--green-text); }
+.k-green { fill: var(--green); }
+.s-green { stroke: var(--green); }
+.i-green { color: var(--green); }
+.f-rose { fill: var(--rose-fill); stroke: var(--rose-border); }
+.x-rose { fill: var(--rose-text); }
+.k-rose { fill: var(--rose); }
+.s-rose { stroke: var(--rose); }
+.i-rose { color: var(--rose); }
+.f-amber { fill: var(--amber-fill); stroke: var(--amber-border); }
+.x-amber { fill: var(--amber-text); }
+.k-amber { fill: var(--amber); }
+.s-amber { stroke: var(--amber); }
+.i-amber { color: var(--amber); }
+.f-slate { fill: var(--slate-fill); stroke: var(--slate-border); }
+.x-slate { fill: var(--slate-text); }
+.k-slate { fill: var(--slate); }
+.s-slate { stroke: var(--slate); }
+.i-slate { color: var(--slate); }
+</style>
+<defs>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%">
+  <feDropShadow dx="0" dy="1.5" stdDeviation="2" style="flood-color: #1f2328; flood-opacity: var(--shadow)"/>
+</filter>
+<pattern id="dotgrid" width="18" height="18" patternUnits="userSpaceOnUse">
+  <circle cx="1.5" cy="1.5" r="1.1" class="dots"/>
+</pattern>
+<linearGradient id="brand" x1="0" x2="1" y1="0" y2="0">
+  <stop offset="0" style="stop-color: var(--blue)"/>
+  <stop offset="0.5" style="stop-color: var(--violet)"/>
+  <stop offset="1" style="stop-color: var(--teal)"/>
+</linearGradient>
+<marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="mk"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-blue"/></marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-violet"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-teal"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-green"/></marker>
+<marker id="a-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-rose"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-amber"/></marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-slate"/></marker>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="627" rx="16" class="bg"/>
+<rect x="0.5" y="0.5" width="959" height="627" rx="16" fill="url(#dotgrid)" opacity="0.55"/>
+<clipPath id="card"><rect x="0.5" y="0.5" width="959" height="627" rx="16"/></clipPath>
+<rect x="0" y="0" width="960" height="4" fill="url(#brand)" clip-path="url(#card)"/>
+<text x="40" y="42" class="eyebrow x-teal">INSIDE SFT</text>
+<text x="40" y="72" class="h1">What one training step scores and changes</text>
+<text x="40" y="97" class="sub">The model reads the whole conversation. Only the assistant&#x27;s tokens count in the loss, and only the adapter changes.</text>
+<text x="40" y="136" class="cap x-violet">ONE ROW, AS THE MODEL SEES IT</text>
+<rect x="40" y="150" width="144" height="78" rx="8" class="f-slate" style="stroke-width:1"/>
+<text x="50" y="170" class="cap x-slate">system prompt</text>
+<text x="50" y="191" class="ms" style="font-size:10.5px">+ tool definitions</text>
+<rect x="190" y="150" width="144" height="78" rx="8" class="f-slate" style="stroke-width:1"/>
+<text x="200" y="170" class="cap x-slate">user</text>
+<text x="200" y="191" class="ms" style="font-size:10.5px">Will my order get</text>
+<text x="200" y="206" class="ms" style="font-size:10.5px">here on Friday?</text>
+<rect x="340" y="150" width="112" height="78" rx="8" class="f-green" style="stroke-width:1"/>
+<text x="350" y="170" class="cap x-green">assistant</text>
+<text x="350" y="191" class="ms" style="font-size:10.5px">list_orders()</text>
+<rect x="458" y="150" width="90" height="78" rx="8" class="f-slate" style="stroke-width:1"/>
+<text x="468" y="170" class="cap x-slate">tool result</text>
+<text x="468" y="191" class="ms" style="font-size:10.5px">2 orders</text>
+<rect x="554" y="150" width="128" height="78" rx="8" class="f-green" style="stroke-width:1"/>
+<text x="564" y="170" class="cap x-green">assistant</text>
+<text x="564" y="191" class="ms" style="font-size:10.5px">get_shipment(…)</text>
+<rect x="688" y="150" width="90" height="78" rx="8" class="f-slate" style="stroke-width:1"/>
+<text x="698" y="170" class="cap x-slate">tool result</text>
+<text x="698" y="191" class="ms" style="font-size:10.5px">no estimate</text>
+<rect x="784" y="150" width="130" height="78" rx="8" class="f-green" style="stroke-width:1"/>
+<text x="794" y="170" class="cap x-green">assistant</text>
+<text x="794" y="191" class="ms" style="font-size:10.5px">“…hasn’t given a</text>
+<text x="794" y="206" class="ms" style="font-size:10.5px">delivery estimate…”</text>
+<text x="40" y="262" class="cap">LABELS</text>
+<rect x="40" y="272" width="144" height="24" rx="6" class="code"/>
+<text x="112.0" y="288" class="ms t3" text-anchor="middle" style="font-size:10.5px">−100</text>
+<rect x="190" y="272" width="144" height="24" rx="6" class="code"/>
+<text x="262.0" y="288" class="ms t3" text-anchor="middle" style="font-size:10.5px">−100</text>
+<rect x="340" y="272" width="112" height="24" rx="6" class="f-green" style="stroke-width:1"/>
+<text x="396.0" y="288" class="ms x-green" text-anchor="middle" style="font-size:10.5px">token IDs</text>
+<path d="M396.0 232 V266" class="s-green" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="458" y="272" width="90" height="24" rx="6" class="code"/>
+<text x="503.0" y="288" class="ms t3" text-anchor="middle" style="font-size:10.5px">−100</text>
+<rect x="554" y="272" width="128" height="24" rx="6" class="f-green" style="stroke-width:1"/>
+<text x="618.0" y="288" class="ms x-green" text-anchor="middle" style="font-size:10.5px">token IDs</text>
+<path d="M618.0 232 V266" class="s-green" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="688" y="272" width="90" height="24" rx="6" class="code"/>
+<text x="733.0" y="288" class="ms t3" text-anchor="middle" style="font-size:10.5px">−100</text>
+<rect x="784" y="272" width="130" height="24" rx="6" class="f-green" style="stroke-width:1"/>
+<text x="849.0" y="288" class="ms x-green" text-anchor="middle" style="font-size:10.5px">token IDs</text>
+<path d="M849.0 232 V266" class="s-green" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="40" y="320" class="b">−100 means “read it, do not score it”. Scored here: 74 of 697 tokens.</text>
+<rect x="40" y="344" width="420" height="196" rx="12" class="panel sh"/>
+<rect x="56" y="360" width="30" height="30" rx="8.4" class="f-green"/><use href="#i-target" x="62.6" y="366.6" width="16.8" height="16.8" class="i-green"/>
+<text x="98" y="373" class="h2">The loss</text>
+<text x="98" y="390" class="s">cross-entropy on the scored tokens</text>
+<rect x="56" y="406" width="388" height="26" rx="6" class="code"/>
+<text x="66" y="423" class="m" xml:space="preserve"><tspan class="t1">loss = mean( −log p(</tspan><tspan class="x-green">correct token</tspan><tspan class="t1">) )</tspan></text>
+<text x="56" y="462" class="m" style="font-size:11.5px" xml:space="preserve"><tspan class="t1">p = 1.00</tspan><tspan class="t2">   loss 0</tspan></text>
+<text x="56" y="482" class="m" style="font-size:11.5px" xml:space="preserve"><tspan class="t1">p = 0.75</tspan><tspan class="t2">   loss 0.28   this example, before training</tspan></text>
+<text x="56" y="502" class="m" style="font-size:11.5px" xml:space="preserve"><tspan class="t1">p = 0.01</tspan><tspan class="t2">   loss 4.6</tspan></text>
+<text x="56" y="528" class="s"></text>
+<rect x="500" y="344" width="420" height="196" rx="12" class="panel sh"/>
+<rect x="516" y="360" width="30" height="30" rx="8.4" class="f-teal"/><use href="#i-swap" x="522.6" y="366.6" width="16.8" height="16.8" class="i-teal"/>
+<text x="558" y="373" class="h2">What the gradient changes</text>
+<text x="558" y="390" class="s">the adapter, nothing else</text>
+<rect x="516" y="408" width="150" height="62" rx="8" class="f-slate" style="stroke-width:1"/>
+<use href="#i-lock" x="528" y="420" width="14" height="14" class="i-slate"/>
+<text x="548" y="432" class="m bold" style="font-size:11.5px">W  frozen</text>
+<text x="528" y="456" class="ms">9,216 × 2,560</text>
+<text x="683" y="446" class="h1 t2" text-anchor="middle" style="font-size:20px">+</text>
+<rect x="700" y="408" width="204" height="62" rx="8" class="f-teal" style="stroke-width:1"/>
+<text x="712" y="432" class="m bold x-teal" style="font-size:11.5px">B · A  trained</text>
+<text x="712" y="456" class="ms">11,776 weights at rank 1</text>
+<text x="516" y="496" class="s">One layer of Qwen3.5-4B. Over the whole model, rank 1 trains</text>
+<text x="516" y="513" class="s">2,029,056 weights and saves an 8 MB file.</text>
+<rect x="40" y="560" width="880" height="44" rx="12" class="f-teal" style="stroke-width:1"/>
+<text x="64" y="587" class="cap x-teal">CHECK FIRST</text>
+<circle cx="178" cy="582" r="11" class="k-teal"/>
+<text x="178" y="586" class="bold" text-anchor="middle" style="font-size:11.5px; fill: var(--panel)">1</text>
+<text x="196" y="587" class="b t1">print the scored text</text>
+<circle cx="396" cy="582" r="11" class="k-teal"/>
+<text x="396" y="586" class="bold" text-anchor="middle" style="font-size:11.5px; fill: var(--panel)">2</text>
+<text x="414" y="587" class="b t1">one step on the longest example</text>
+<circle cx="660" cy="582" r="11" class="k-teal"/>
+<text x="660" y="586" class="bold" text-anchor="middle" style="font-size:11.5px; fill: var(--panel)">3</text>
+<text x="678" y="587" class="b t1">8 steps on one example: 0.280 → 0.000</text>
+</svg>
