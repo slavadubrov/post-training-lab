@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="622" viewBox="0 0 960 622" role="img" aria-labelledby="title desc">
+<title id="title">Four ways to train a released model further</title>
+<desc id="desc">Four post-training methods. SFT learns from reference answers and is implemented. Distillation learns from the answers of a larger model and works with the answers and sft commands. DPO learns from a preferred and a rejected answer, and GRPO learns from a numeric reward; both are planned, and the parts they reuse are already in the repository.</desc>
+<style>
+:root {
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --border: #d8dee4;
+  --hair: #eaeef2;
+  --dot: #d8dee4;
+  --t1: #1f2328;
+  --t2: #59636e;
+  --t3: #818b98;
+  --line: #9aa4af;
+  --code: #f3f5f8;
+  --shadow: 0.07;
+  --blue: #2f6fe4;
+  --blue-fill: #eaf1fe;
+  --blue-border: #b3cdfb;
+  --blue-text: #1f56c4;
+  --violet: #8250df;
+  --violet-fill: #f4effe;
+  --violet-border: #d3c1fa;
+  --violet-text: #6639ba;
+  --teal: #0e9384;
+  --teal-fill: #e4f6f3;
+  --teal-border: #97dbd1;
+  --teal-text: #0a6b61;
+  --green: #1f883d;
+  --green-fill: #e7f6eb;
+  --green-border: #a3dbb0;
+  --green-text: #116329;
+  --rose: #d1242f;
+  --rose-fill: #fdedef;
+  --rose-border: #f5b0b6;
+  --rose-text: #a40e26;
+  --amber: #b7791f;
+  --amber-fill: #fef6dc;
+  --amber-border: #f0d58a;
+  --amber-text: #7d4e00;
+  --slate: #59636e;
+  --slate-fill: #f0f2f5;
+  --slate-border: #d0d7de;
+  --slate-text: #424a53;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --hair: #21262d;
+  --dot: #21262d;
+  --t1: #e6edf3;
+  --t2: #9198a1;
+  --t3: #6e7681;
+  --line: #6e7681;
+  --code: #0d1117;
+  --shadow: 0;
+  --blue: #58a6ff;
+  --blue-fill: rgba(56,139,253,0.13);
+  --blue-border: rgba(56,139,253,0.45);
+  --blue-text: #9ecbff;
+  --violet: #bc8cff;
+  --violet-fill: rgba(163,113,247,0.14);
+  --violet-border: rgba(163,113,247,0.5);
+  --violet-text: #d2b8ff;
+  --teal: #2dd4bf;
+  --teal-fill: rgba(45,212,191,0.11);
+  --teal-border: rgba(45,212,191,0.42);
+  --teal-text: #86ecdd;
+  --green: #3fb950;
+  --green-fill: rgba(46,160,67,0.15);
+  --green-border: rgba(63,185,80,0.5);
+  --green-text: #7ee391;
+  --rose: #f85149;
+  --rose-fill: rgba(248,81,73,0.13);
+  --rose-border: rgba(248,81,73,0.5);
+  --rose-text: #ffa198;
+  --amber: #d29922;
+  --amber-fill: rgba(187,128,9,0.15);
+  --amber-border: rgba(210,153,34,0.5);
+  --amber-text: #f2cc60;
+  --slate: #8b949e;
+  --slate-fill: rgba(110,118,129,0.14);
+  --slate-border: rgba(110,118,129,0.45);
+  --slate-text: #c9d1d9;
+} }
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; fill: var(--t2); }
+.bg { fill: var(--bg); stroke: var(--border); }
+.dots { fill: var(--dot); }
+.panel { fill: var(--panel); stroke: var(--border); }
+.code { fill: var(--code); stroke: var(--hair); }
+.hair { stroke: var(--hair); fill: none; }
+.line { stroke: var(--line); fill: none; }
+.mk { fill: var(--line); }
+.eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; }
+.h1 { font-size: 24px; font-weight: 700; fill: var(--t1); letter-spacing: -0.01em; }
+.sub { font-size: 14px; fill: var(--t2); }
+.h2 { font-size: 15px; font-weight: 650; fill: var(--t1); }
+.h3 { font-size: 13px; font-weight: 600; fill: var(--t1); }
+.b { font-size: 12.5px; fill: var(--t2); }
+.s { font-size: 11.5px; fill: var(--t3); }
+.cap { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; fill: var(--t3); }
+.m { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; fill: var(--t1); }
+.ms { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 11px; fill: var(--t2); }
+.t1 { fill: var(--t1); } .t2 { fill: var(--t2); } .t3 { fill: var(--t3); }
+.bold { font-weight: 700; } .semi { font-weight: 600; }
+.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.halo-p { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.sh { filter: url(#sh); }
+.f-blue { fill: var(--blue-fill); stroke: var(--blue-border); }
+.x-blue { fill: var(--blue-text); }
+.k-blue { fill: var(--blue); }
+.s-blue { stroke: var(--blue); }
+.i-blue { color: var(--blue); }
+.f-violet { fill: var(--violet-fill); stroke: var(--violet-border); }
+.x-violet { fill: var(--violet-text); }
+.k-violet { fill: var(--violet); }
+.s-violet { stroke: var(--violet); }
+.i-violet { color: var(--violet); }
+.f-teal { fill: var(--teal-fill); stroke: var(--teal-border); }
+.x-teal { fill: var(--teal-text); }
+.k-teal { fill: var(--teal); }
+.s-teal { stroke: var(--teal); }
+.i-teal { color: var(--teal); }
+.f-green { fill: var(--green-fill); stroke: var(--green-border); }
+.x-green { fill: var(--green-text); }
+.k-green { fill: var(--green); }
+.s-green { stroke: var(--green); }
+.i-green { color: var(--green); }
+.f-rose { fill: var(--rose-fill); stroke: var(--rose-border); }
+.x-rose { fill: var(--rose-text); }
+.k-rose { fill: var(--rose); }
+.s-rose { stroke: var(--rose); }
+.i-rose { color: var(--rose); }
+.f-amber { fill: var(--amber-fill); stroke: var(--amber-border); }
+.x-amber { fill: var(--amber-text); }
+.k-amber { fill: var(--amber); }
+.s-amber { stroke: var(--amber); }
+.i-amber { color: var(--amber); }
+.f-slate { fill: var(--slate-fill); stroke: var(--slate-border); }
+.x-slate { fill: var(--slate-text); }
+.k-slate { fill: var(--slate); }
+.s-slate { stroke: var(--slate); }
+.i-slate { color: var(--slate); }
+</style>
+<defs>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%">
+  <feDropShadow dx="0" dy="1.5" stdDeviation="2" style="flood-color: #1f2328; flood-opacity: var(--shadow)"/>
+</filter>
+<pattern id="dotgrid" width="18" height="18" patternUnits="userSpaceOnUse">
+  <circle cx="1.5" cy="1.5" r="1.1" class="dots"/>
+</pattern>
+<linearGradient id="brand" x1="0" x2="1" y1="0" y2="0">
+  <stop offset="0" style="stop-color: var(--blue)"/>
+  <stop offset="0.5" style="stop-color: var(--violet)"/>
+  <stop offset="1" style="stop-color: var(--teal)"/>
+</linearGradient>
+<marker id="a-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="mk"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-blue"/></marker>
+<marker id="a-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-violet"/></marker>
+<marker id="a-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-teal"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-green"/></marker>
+<marker id="a-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-rose"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-amber"/></marker>
+<marker id="a-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="k-slate"/></marker>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="621" rx="16" class="bg"/>
+<rect x="0.5" y="0.5" width="959" height="621" rx="16" fill="url(#dotgrid)" opacity="0.55"/>
+<clipPath id="card"><rect x="0.5" y="0.5" width="959" height="621" rx="16"/></clipPath>
+<rect x="0" y="0" width="960" height="4" fill="url(#brand)" clip-path="url(#card)"/>
+<text x="40" y="42" class="eyebrow x-teal">THE SERIES · FOUR METHODS</text>
+<text x="40" y="72" class="h1">Four ways to train a released model further</text>
+<text x="40" y="97" class="sub">They differ in what the model learns from. Each one can train a LoRA adapter or all weights.</text>
+<rect x="40" y="128" width="205" height="344" rx="12" class="panel sh"/>
+<rect x="56" y="144" width="30" height="30" rx="8.4" class="f-green"/><use href="#i-target" x="62.6" y="150.6" width="16.8" height="16.8" class="i-green"/>
+<text x="98" y="158" class="h2">SFT</text>
+<text x="98" y="174" class="s" style="font-size:10.5px">supervised fine-tuning</text>
+<text x="56" y="206" class="cap x-green">LEARNS FROM</text>
+<text x="56" y="225" class="h3">reference answers</text>
+<rect x="56" y="238" width="173" height="44" rx="6" class="code"/>
+<text x="66" y="255" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t2">prompt</tspan><tspan class="t3"> → </tspan><tspan class="x-green">answer</tspan></text>
+<text x="66" y="273" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t1"></tspan></text>
+<text x="56" y="306" class="b">Raises the probability of</text>
+<text x="56" y="323" class="b">each token of the answer.</text>
+<path d="M56 342 H229" class="hair"/>
+<text x="56" y="364" class="cap">IN THIS REPOSITORY</text>
+<rect x="56" y="374" width="104.5" height="22" rx="11" class="f-green"/>
+<use href="#i-check" x="64" y="379" width="12" height="12" class="i-green"/>
+<text x="82" y="389" class="m x-green bold" style="font-size:10.5px">implemented</text>
+<text x="56" y="422" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain check</tspan></text>
+<text x="56" y="442" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain sft</tspan></text>
+<rect x="265" y="128" width="205" height="344" rx="12" class="panel sh"/>
+<rect x="281" y="144" width="30" height="30" rx="8.4" class="f-teal"/><use href="#i-users" x="287.6" y="150.6" width="16.8" height="16.8" class="i-teal"/>
+<text x="323" y="158" class="h2">Distillation</text>
+<text x="323" y="174" class="s" style="font-size:10.5px">a larger model teaches</text>
+<text x="281" y="206" class="cap x-teal">LEARNS FROM</text>
+<text x="281" y="225" class="h3">a teacher&#x27;s answers</text>
+<rect x="281" y="238" width="173" height="44" rx="6" class="code"/>
+<text x="291" y="255" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t2">prompt</tspan><tspan class="t3"> → </tspan><tspan class="x-teal">teacher answer</tspan></text>
+<text x="291" y="273" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t1"></tspan></text>
+<text x="281" y="306" class="b">The grader keeps the answers</text>
+<text x="281" y="323" class="b">that pass. Then it is SFT.</text>
+<path d="M281 342 H454" class="hair"/>
+<text x="281" y="364" class="cap">IN THIS REPOSITORY</text>
+<rect x="281" y="374" width="104.5" height="22" rx="11" class="f-green"/>
+<use href="#i-check" x="289" y="379" width="12" height="12" class="i-green"/>
+<text x="307" y="389" class="m x-green bold" style="font-size:10.5px">works today</text>
+<text x="281" y="422" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain answers</tspan></text>
+<text x="281" y="442" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain sft</tspan></text>
+<rect x="490" y="128" width="205" height="344" rx="12" class="panel sh"/>
+<rect x="506" y="144" width="30" height="30" rx="8.4" class="f-violet"/><use href="#i-compare" x="512.6" y="150.6" width="16.8" height="16.8" class="i-violet"/>
+<text x="548" y="158" class="h2">DPO</text>
+<text x="548" y="174" class="s" style="font-size:10.5px">learning from preferences</text>
+<text x="506" y="206" class="cap x-violet">LEARNS FROM</text>
+<text x="506" y="225" class="h3">a better and a worse answer</text>
+<rect x="506" y="238" width="173" height="44" rx="6" class="code"/>
+<text x="516" y="255" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t2">prompt</tspan><tspan class="t3"> → </tspan><tspan class="x-green">chosen</tspan></text>
+<text x="516" y="273" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t3">       → </tspan><tspan class="x-rose">rejected</tspan></text>
+<text x="506" y="306" class="b">Raises the chosen answer</text>
+<text x="506" y="323" class="b">over the rejected one.</text>
+<path d="M506 342 H679" class="hair"/>
+<text x="506" y="364" class="cap">IN THIS REPOSITORY</text>
+<rect x="506" y="374" width="79.2" height="22" rx="11" class="f-amber"/>
+<use href="#i-flag" x="514" y="379" width="12" height="12" class="i-amber"/>
+<text x="532" y="389" class="m x-amber bold" style="font-size:10.5px">planned</text>
+<text x="506" y="420" class="s" style="font-size:11px">here: traces with passing</text>
+<text x="506" y="437" class="s" style="font-size:11px">and failing answers</text>
+<text x="506" y="454" class="s" style="font-size:11px">to add: pair file, DPO loss</text>
+<rect x="715" y="128" width="205" height="344" rx="12" class="panel sh"/>
+<rect x="731" y="144" width="30" height="30" rx="8.4" class="f-amber"/><use href="#i-coins" x="737.6" y="150.6" width="16.8" height="16.8" class="i-amber"/>
+<text x="773" y="158" class="h2">GRPO</text>
+<text x="773" y="174" class="s" style="font-size:10.5px">reinforcement learning</text>
+<text x="731" y="206" class="cap x-amber">LEARNS FROM</text>
+<text x="731" y="225" class="h3">a reward per sample</text>
+<rect x="731" y="238" width="173" height="44" rx="6" class="code"/>
+<text x="741" y="255" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t2">prompt</tspan><tspan class="t3"> → </tspan><tspan class="x-amber">8 samples</tspan></text>
+<text x="741" y="273" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t3">       → </tspan><tspan class="x-amber">8 rewards</tspan></text>
+<text x="731" y="306" class="b">Reinforces the samples that</text>
+<text x="731" y="323" class="b">score above their group.</text>
+<path d="M731 342 H904" class="hair"/>
+<text x="731" y="364" class="cap">IN THIS REPOSITORY</text>
+<rect x="731" y="374" width="79.2" height="22" rx="11" class="f-amber"/>
+<use href="#i-flag" x="739" y="379" width="12" height="12" class="i-amber"/>
+<text x="757" y="389" class="m x-amber bold" style="font-size:10.5px">planned</text>
+<text x="731" y="420" class="s" style="font-size:11px">here: grade returns reward,</text>
+<text x="731" y="437" class="s" style="font-size:11px">sampling temperature</text>
+<text x="731" y="454" class="s" style="font-size:11px">to add: groups, policy step</text>
+<rect x="40" y="492" width="880" height="96" rx="12" class="f-teal" style="stroke-width:1"/>
+<text x="64" y="520" class="cap x-teal">THE OTHER CHOICE</text>
+<text x="64" y="544" class="h2">Which weights the method changes</text>
+<text x="64" y="564" class="s">It does not depend on the method above.</text>
+<rect x="356" y="508" width="268" height="64" rx="12" class="panel"/>
+<text x="372" y="532" class="h3">A LoRA adapter</text>
+<rect x="480" y="516" width="60.1" height="22" rx="11" class="f-green"/>
+<text x="489" y="531" class="m x-green" style="font-size:10px">default</text>
+<text x="372" y="556" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t1">--rank 8</tspan><tspan class="t3">  megabytes, base stays frozen</tspan></text>
+<rect x="636" y="508" width="268" height="64" rx="12" class="panel"/>
+<text x="652" y="532" class="h3">All weights</text>
+<text x="652" y="556" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t1">--full</tspan><tspan class="t3">  a whole new model, 32-bit</tspan></text>
+</svg>

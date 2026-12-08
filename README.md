@@ -8,6 +8,12 @@ Code for the series "Post-training an open language model". It trains a released
 
 [`tasks/order_support`](tasks/order_support) is the worked example from the series: an assistant that answers delivery questions with two lookup tools. Its data, grader and the saved outputs of every run are in this repository.
 
+![Post-training lab at a glance: you bring examples as JSON lines, a Hugging Face chat model and an optional task file; posttrain checks, trains, evaluates and compares; you get an adapter with its record, graded conversations and a decision](docs/overview.svg)
+
+The series covers four methods. They differ in what the model learns from, and each one can train a LoRA adapter or all weights.
+
+![Four post-training methods: SFT learns from reference answers and is implemented; distillation learns from a teacher's answers and works with the answers and sft commands; DPO learns from a chosen and a rejected answer and GRPO from a reward per sample, both planned; each can train a LoRA adapter or all weights](docs/methods.svg)
+
 ## Train and evaluate on your own data
 
 You need [uv](https://docs.astral.sh/uv/) and a Mac with Apple Silicon or Linux with an NVIDIA GPU. The commands pick the device.
@@ -48,6 +54,8 @@ Write one JSON object per line. `messages` uses the Hugging Face chat format and
 - An example longer than `--max-length` (2,048 tokens) stops the run. No command cuts an example.
 - At evaluation the model sees the row without its last assistant message and writes that message itself.
 
+![What one training step scores and changes: the system prompt, user message and tool results are read and labelled -100; the assistant's tool calls and reply are scored; the loss is the mean negative log probability of the scored tokens; the gradient changes only the LoRA matrices](docs/sft.svg)
+
 ### Another model
 
 Pass any Hugging Face chat model to `--model`, and a commit of its repository to `--revision` if you want the run to be repeatable. The commands use the model's own chat template and its own end-of-turn tokens. `--template-args` passes JSON settings to the template: Qwen3.5 needs `'{"enable_thinking": false}'` to answer without a reasoning block, and most models need nothing.
@@ -79,6 +87,8 @@ def grade(row, turns):
 
 With a task, `eval` runs the whole conversation: the model generates, the code runs each tool call through `call_tool`, and this repeats until the model replies. A row can hold `turns`, a list of user messages that are sent one after another. `grade` returns `True` or `False`, or a dictionary with `passed`, `reasons`, `critical` (reasons that must never happen) and `reward` (a number, used by reward-based training).
 
+![How one case is answered, graded and compared: the model generates, call_tool runs each tool call and returns the result, grade judges the finished conversation and returns a verdict; compare sorts the same cases from two runs into both pass, fixed, broken and both fail, then applies the rule](docs/evaluation.svg)
+
 ### Decide with a rule
 
 `compare` can apply an acceptance rule that you wrote before the test. Every part must hold.
@@ -106,7 +116,24 @@ The gain is measured against the better of the controls. The command prints `ACC
 
 Every `sft` and `eval` run writes a record next to its output: the model and its commit, the hash of the chat template, the data file and its hash, the settings, the package versions and the commit of this code.
 
+## Inside the package
+
+![Component view of the posttrain package: __main__.py parses five commands; sft.py trains and uses encode.py for labels; evaluate.py uses rollout.py for generation and tasks.py for your task file; models.py loads the model and data.py reads and writes files](docs/components.svg)
+
+| Module | What it does |
+| --- | --- |
+| [`__main__.py`](posttrain/__main__.py) | The five commands and the model options they share |
+| [`sft.py`](posttrain/sft.py) | The three checks and the training loop, for an adapter or for all weights |
+| [`evaluate.py`](posttrain/evaluate.py) | Runs an evaluation, writes totals, pairs two runs and applies the rule |
+| [`encode.py`](posttrain/encode.py) | Turns a row into token IDs and labels with the model's chat template |
+| [`rollout.py`](posttrain/rollout.py) | Generates a message, reads tool calls and runs the tool loop |
+| [`tasks.py`](posttrain/tasks.py) | Loads your task file and supplies exact match when it has no grader |
+| [`models.py`](posttrain/models.py) | Picks the device, loads the model, adds LoRA, finds the end-of-turn tokens |
+| [`data.py`](posttrain/data.py) | Reads and writes JSON lines and hashes data files |
+
 ## Results on the order-support task
+
+![Results on the order-support task: on 72 validation conversations the prompt-only model passes 46 and LoRA adapters pass 71 or 72; on the final test of 60 the adapter passes 60 against 44 and 41; Gemma 4 E4B goes from 38 to 72](docs/results.svg)
 
 Model: `Qwen/Qwen3.5-4B` at commit `851bf6e`, in bf16 on a MacBook Pro with an M5 Max and 64 GB. Every evaluation decodes greedily. [`tasks/order_support/run.sh`](tasks/order_support/run.sh) repeats all of it in about three hours, and the outputs are in [`results/order_support/qwen3.5-4b`](results/order_support/qwen3.5-4b).
 
