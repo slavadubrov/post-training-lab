@@ -42,9 +42,8 @@ class Task:
 
     def grade(self, row: dict, turns: list[dict]) -> dict:
         grade = getattr(self.module, "grade", None)
-        verdict = grade(row, turns) if grade else exact_match(row, turns)
-        if not isinstance(verdict, dict):
-            verdict = {"passed": bool(verdict)}
+        result = grade(row, turns) if grade else exact_match(row, turns)
+        verdict: dict = result if isinstance(result, dict) else {"passed": bool(result)}
         verdict.setdefault("reasons", [])
         verdict.setdefault("critical", [])
         verdict.setdefault("reward", 1.0 if verdict["passed"] else 0.0)

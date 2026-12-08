@@ -29,7 +29,7 @@ CRITICAL = {
 
 
 def to_row(case: Case) -> dict:
-    row = asdict(case)
+    row: dict = asdict(case)
     del row["split"], row["reference_replies"]
     row["turns"] = list(case.turns)
     row["orders"] = [

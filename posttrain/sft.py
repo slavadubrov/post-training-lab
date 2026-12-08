@@ -149,7 +149,7 @@ def train(args) -> None:
         epoch = examples.copy()
         order.shuffle(epoch)
         losses = fit(model, device, epoch, args.learning_rate)
-        record = {"epoch": number, "training_loss": sum(losses) / len(losses)}
+        record: dict = {"epoch": number, "training_loss": sum(losses) / len(losses)}
         line = f"epoch {number}: training loss {record['training_loss']:.4f}"
         if valid:
             record["validation_loss"] = mean_loss(model, device, valid)

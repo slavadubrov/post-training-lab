@@ -93,7 +93,7 @@ def load(
         "revision": getattr(model.config, "_commit_hash", None) or revision,
         "adapter": adapter,
         "chat_template_sha256": hashlib.sha256(
-            tokenizer.chat_template.encode()
+            str(tokenizer.chat_template).encode()
         ).hexdigest(),
         "device": device,
         "precision": "4-bit" if four_bit else "bf16" if half else "fp32",
