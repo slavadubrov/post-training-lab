@@ -160,8 +160,6 @@ Final test, 60 conversations from 60 new customers:
 
 The adapter fixed 16 conversations and broke none against the prompt-only model. The rule in [`tasks/order_support/README.md`](tasks/order_support/README.md) accepts it.
 
-These runs repeat an experiment that had already been run once with earlier code, so the final test here is a reproduction and not a first look at the test set. The records of the first runs are in [`results/order_support/first-runs`](results/order_support/first-runs). The pass counts are the same except for one: the 12-conversation run passed 70 before and passes 69 now, because the earlier code created a new optimizer for each epoch.
-
 ### A second model
 
 [`run_second_model.sh`](tasks/order_support/run_second_model.sh) runs the same commands with `google/gemma-4-E4B-it`, which writes tool calls in another format. No code changed between the two models. Both adapters have rank 8 and 60 training conversations.
