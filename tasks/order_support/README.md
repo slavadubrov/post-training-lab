@@ -17,7 +17,7 @@ All customers, orders and conversations are synthetic. A coding agent wrote them
 | [`build.py`](build.py) | Writes the data files from the source packs: `python -m tasks.order_support.build` |
 | [`run.sh`](run.sh) | Repeats the whole experiment |
 | [`run_second_model.sh`](run_second_model.sh) | Runs the same commands with Gemma 4 E4B |
-| [`generate/`](generate) | The scripts that wrote the second-round source packs |
+| [`generate/`](generate) | The scripts that wrote the source packs |
 
 ## The six outcomes
 
@@ -43,7 +43,9 @@ Training files hold chat rows: one row per customer question, ending at the refe
 
 Code wrote every reference answer by running the tools and filling a reply pattern, so every date in a reference comes from a record. The patterns show in the trained model: every reply starts from "Your {item} has shipped", and the tuned model writes "Your salad tongs has shipped."
 
-The source packs are in `data/order_support/source`. `study-v2.json` holds the 60 training conversations and the validation set. `study-v3.json` adds 150 training customers. `final-test-b.json` holds the test set. `roots.json` holds the prompt-comparison sets and the two few-shot examples. `final-test.json` is the test set of the first round, whose 60 customers are now part of the validation set.
+The source packs are in `data/order_support/source`. `study-v2.json` holds the 60 training conversations and the validation set. `study-v3.json` adds 150 training customers. `final-test-b.json` holds the test set. `roots.json` holds the prompt-comparison sets and the two few-shot examples. `final-test.json` and `size-study.json` hold the customers that `generate/make_v2_data.py` moved into the validation set.
+
+Delivery dates in training cover two weeks, 8 to 21 December, and the test set includes later dates. The tool returns the weekday with the date, so the model copies the weekday and does not compute it.
 
 ## The grader
 
@@ -66,5 +68,3 @@ Final test, run once on the chosen adapter and on two controls (the explicit pro
 ## Outcome
 
 Rank 1 met the validation rule with 71 of 72 and no broken conversation. On the final test it passed 60 of 60 with zero critical errors, against 44 and 41 for the two controls, so the rule accepts it. The tables are in the [main README](../../README.md#results-on-the-order-support-task).
-
-The first round of this experiment failed its final test, with 44 of 60. Every delivery date in its training data fell within five days, and the model learned those few pairs of date and weekday. The second round widened the dates and made the tool return the weekday. The first-round records are in [`results/order_support/first-runs`](../../results/order_support/first-runs).

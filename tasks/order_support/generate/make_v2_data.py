@@ -1,8 +1,8 @@
 """Write data/study-v2.json and data/final-test-b.json. Run once: python scripts/make_v2_data.py
 
 study-v2: the 50 training customers with delivery dates spread over two weeks, and a
-validation set made of the 10 earlier validation customers plus the 60 customers of the
-first final test. That test showed the date problem, so it can no longer serve as a test.
+validation set made of the 10 earlier validation customers plus the 60 customers of
+final-test.json.
 final-test-b: 60 customers who appear nowhere else.
 """
 

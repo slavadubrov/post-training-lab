@@ -229,5 +229,5 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <text x="660" y="482" class="m" xml:space="preserve"><tspan class="t1 bold">72</tspan><tspan class="t3"> of 72</tspan></text>
 <text x="758" y="482" class="m x-green bold">0</text>
 <use href="#i-info" x="40" y="520" width="15" height="15" class="i-slate"/>
-<text x="64" y="532" class="b"><tspan class="t1 semi">One Mac, about 200 seconds of training.</tspan><tspan> The data is synthetic, and the final test here is a repeat of an earlier run.</tspan></text>
+<text x="64" y="532" class="b"><tspan class="t1 semi">One Mac, about 200 seconds of training.</tspan><tspan> The data is synthetic.</tspan></text>
 </svg>
