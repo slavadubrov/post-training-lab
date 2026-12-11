@@ -116,6 +116,44 @@ def answers(args) -> None:
     print(f"\nkept {len(rows)} of {len(traces)} conversations as training rows")
 
 
+def candidates(args) -> None:
+    """Write several sampled replies to each row: the raw material for preference pairs.
+
+    A row holds `messages` that end before the reply. A sample that calls a tool or
+    reaches the token limit is dropped.
+    """
+    from transformers import set_seed
+
+    rows = read_rows(args.data)
+    task = load_task(args.task)
+    if Path(args.out).exists():
+        raise SystemExit(f"{args.out} already exists. Choose a new --out.")
+    tokenizer, model, info = load(
+        args.model, args.device, revision=args.revision, adapter=args.adapter
+    )
+    set_seed(args.seed)
+    written = []
+    for row in rows:
+        respond = responder(
+            tokenizer,
+            model,
+            info["device"],
+            tools=task.tools(row),
+            template_args=args.template_args,
+            max_new_tokens=args.max_new_tokens,
+            temperature=args.temperature,
+        )
+        replies = []
+        for _ in range(args.samples):
+            output = respond(row["messages"])
+            content, calls = output.get("parsed") or ("", [])
+            if content and not calls and not output["error"]:
+                replies.append(content)
+        written.append({**row, "candidates": replies})
+        print(f"{row['id']}: {len(replies)} replies", flush=True)
+    write_rows(args.out, written)
+
+
 def paired(
     control: dict[str, dict], candidate: dict[str, dict]
 ) -> dict[str, list[str]]:

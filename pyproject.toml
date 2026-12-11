@@ -28,6 +28,8 @@ extend-select = ["I"]
 
 [tool.pyrefly]
 project-includes = ["**/*.py"]
+# Each framework checks its trainer with its own interpreter.
+project-excludes = ["frameworks/trl/**", "frameworks/unsloth_mlx/train.py", "frameworks/unsloth_mlx/.venv/**"]
 
 [tool.skylos.gate]
 max_high = 0

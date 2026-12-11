@@ -6,6 +6,10 @@
     python -m posttrain eval     --model MODEL --adapter run/sft/adapter --data test.jsonl --out run/tuned
     python -m posttrain compare  --control run/control --candidate run/tuned
     python -m posttrain answers  --model TEACHER --data inputs.jsonl --task my_task.py --out run/teacher
+    python -m posttrain merge    --model MODEL --adapter run/sft/adapter --out run/sft-model
+    python -m posttrain sample   --model MODEL --data prompts.jsonl --samples 4 --temperature 0.8 --out replies.jsonl
+    python -m posttrain dpo      --model run/sft-model --pairs pairs.jsonl --valid valid-pairs.jsonl --out run/dpo
+    python -m posttrain margins  --model run/sft-model --adapter run/dpo/adapter --pairs valid-pairs.jsonl --out margins.json
 
 The README describes the data format, tasks and every setting.
 """
@@ -13,7 +17,7 @@ The README describes the data format, tasks and every setting.
 import argparse
 import json
 
-from . import evaluate, sft
+from . import dpo, evaluate, models, sft
 
 
 def main() -> None:
@@ -44,9 +48,30 @@ def main() -> None:
     for name, function, text in (
         ("check", sft.check, "three checks before a training run"),
         ("sft", sft.train, "supervised fine-tuning"),
+        ("dpo", dpo.train, "direct preference optimization on pairs of replies"),
     ):
         command = model_command(name, function, text)
-        command.add_argument("--train", required=True)
+        if name == "dpo":
+            command.add_argument("--pairs", required=True)
+            command.add_argument("--beta", type=float, default=0.1)
+            command.add_argument(
+                "--sft-weight",
+                type=float,
+                default=0.0,
+                help="add this weight times the SFT loss of the chosen reply",
+            )
+            command.add_argument(
+                "--replay",
+                help="SFT rows of the earlier stage, trained between the pairs",
+            )
+            command.add_argument(
+                "--valid-every",
+                type=int,
+                default=0,
+                help="also measure the validation pairs every N steps",
+            )
+        else:
+            command.add_argument("--train", required=True)
         command.add_argument("--rank", type=int, default=16)
         command.add_argument("--target-modules", nargs="+", default=["all-linear"])
         command.add_argument(
@@ -56,7 +81,7 @@ def main() -> None:
         )
         command.add_argument("--learning-rate", type=float, default=1e-4)
         command.add_argument("--max-length", type=int, default=2048)
-        if name == "sft":
+        if name != "check":
             command.add_argument("--valid")
             command.add_argument("--epochs", type=int, default=2)
             command.add_argument("--seed", type=int, default=42)
@@ -73,6 +98,27 @@ def main() -> None:
         command.add_argument("--variant", help="a prompt variant the task defines")
         command.add_argument("--max-new-tokens", type=int, default=192)
         command.add_argument("--out", required=True)
+
+    command = model_command("merge", models.merge, "save a model with an adapter added")
+    command.add_argument("--adapter", required=True)
+    command.add_argument("--out", required=True)
+
+    command = model_command("sample", evaluate.candidates, "sample several replies")
+    command.add_argument("--adapter", help="directory of a trained adapter")
+    command.add_argument("--data", required=True)
+    command.add_argument("--task", help="module or .py file that defines TOOLS")
+    command.add_argument("--samples", type=int, default=4)
+    command.add_argument("--temperature", type=float, default=0.8)
+    command.add_argument("--seed", type=int, default=42)
+    command.add_argument("--max-new-tokens", type=int, default=192)
+    command.add_argument("--out", required=True, help="a JSON lines file")
+
+    command = model_command("margins", dpo.score, "measure pairs with an adapter")
+    command.add_argument("--adapter", required=True)
+    command.add_argument("--pairs", required=True)
+    command.add_argument("--beta", type=float, default=0.1)
+    command.add_argument("--max-length", type=int, default=2048)
+    command.add_argument("--out", required=True, help="a JSON file")
 
     command = commands.add_parser("compare", help="count paired outcomes of two runs")
     command.set_defaults(run=evaluate.compare)

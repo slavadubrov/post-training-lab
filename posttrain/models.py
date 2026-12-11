@@ -133,3 +133,23 @@ def add_lora(model, rank: int, target_modules: list[str]):
 
 def trainable(model) -> list:
     return [p for p in model.parameters() if p.requires_grad]
+
+
+def merge(args) -> None:
+    """Add an adapter to the base weights and save the result as one model.
+
+    A later stage then starts from that directory as its `--model`, and the same
+    directory is the frozen reference of a DPO run.
+    """
+    from .data import save_json
+
+    out = Path(args.out)
+    if out.exists():
+        raise SystemExit(f"{out} already exists. Choose a new --out.")
+    tokenizer, model, info = load(
+        args.model, args.device, revision=args.revision, adapter=args.adapter
+    )
+    model.merge_and_unload().save_pretrained(str(out))
+    tokenizer.save_pretrained(str(out))
+    save_json(out / "merge.json", info)
+    print(f"Saved {out}")
