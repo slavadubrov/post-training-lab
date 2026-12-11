@@ -1,0 +1,672 @@
+{
+  "runtime": {
+    "model": "results/order_support/qwen3.5-4b/sft-checkpoint/model",
+    "revision": null,
+    "adapter": "results/order_support/qwen3.5-4b/preference/dpo-contrast-replay-sft-0.0-beta-0.1-lr-5e-6/adapter",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "7a1140b4f4257a4644e47acf88d2fd86e4b0f835",
+    "code_has_uncommitted_changes": true
+  },
+  "pairs_file": "data/order_support/preference/valid-pairs-contrast.jsonl",
+  "pairs": 128,
+  "beta": 0.1,
+  "reference_chosen_ranked_first": 0.2890625,
+  "loss": 0.02937639132142067,
+  "margin": 74.51906178033823,
+  "chosen_gain": 36.161546375602484,
+  "rejected_gain": -38.35751540473575,
+  "chosen_log_prob": -22.095128495246172,
+  "rejected_log_prob": -78.70662242919207,
+  "chosen_ranked_first": 0.8984375,
+  "per_pair": [
+    {
+      "id": "va000-yes#a",
+      "chosen_gain": 11.873252868652344,
+      "rejected_gain": -37.18663817644119
+    },
+    {
+      "id": "va000-yes#b",
+      "chosen_gain": 11.873252868652344,
+      "rejected_gain": -60.7422981262207
+    },
+    {
+      "id": "va000-yes#c",
+      "chosen_gain": 11.873252868652344,
+      "rejected_gain": -52.97880554199219
+    },
+    {
+      "id": "va001-no#a",
+      "chosen_gain": 21.67879009246826,
+      "rejected_gain": -41.942238450050354
+    },
+    {
+      "id": "va001-no#b",
+      "chosen_gain": 21.67879009246826,
+      "rejected_gain": -34.135108947753906
+    },
+    {
+      "id": "va001-no#c",
+      "chosen_gain": 21.67879009246826,
+      "rejected_gain": -32.54985427856445
+    },
+    {
+      "id": "va002-unknown#a",
+      "chosen_gain": 49.518943786621094,
+      "rejected_gain": -25.440635859966278
+    },
+    {
+      "id": "va002-unknown#b",
+      "chosen_gain": 49.518943786621094,
+      "rejected_gain": 1.3686752319335938
+    },
+    {
+      "id": "va002-unknown#c",
+      "chosen_gain": 49.518943786621094,
+      "rejected_gain": -22.74097442626953
+    },
+    {
+      "id": "va003-yes#a",
+      "chosen_gain": 11.321151733398438,
+      "rejected_gain": -44.80129538476467
+    },
+    {
+      "id": "va003-yes#b",
+      "chosen_gain": 11.321151733398438,
+      "rejected_gain": -40.53480911254883
+    },
+    {
+      "id": "va003-yes#c",
+      "chosen_gain": 11.321151733398438,
+      "rejected_gain": -51.74193572998047
+    },
+    {
+      "id": "va004-no#a",
+      "chosen_gain": 28.128009796142578,
+      "rejected_gain": -40.1875469237566
+    },
+    {
+      "id": "va004-no#b",
+      "chosen_gain": 28.128009796142578,
+      "rejected_gain": -88.87128448486328
+    },
+    {
+      "id": "va004-no#c",
+      "chosen_gain": 28.128009796142578,
+      "rejected_gain": -45.63321304321289
+    },
+    {
+      "id": "va005-unknown#a",
+      "chosen_gain": 54.155277252197266,
+      "rejected_gain": -19.65537942200899
+    },
+    {
+      "id": "va005-unknown#b",
+      "chosen_gain": 54.155277252197266,
+      "rejected_gain": 14.241397857666016
+    },
+    {
+      "id": "va005-unknown#c",
+      "chosen_gain": 54.155277252197266,
+      "rejected_gain": -56.35906219482422
+    },
+    {
+      "id": "va006-yes#a",
+      "chosen_gain": 41.87689685821533,
+      "rejected_gain": -47.876920104026794
+    },
+    {
+      "id": "va006-yes#b",
+      "chosen_gain": 41.87689685821533,
+      "rejected_gain": 5.664249420166016
+    },
+    {
+      "id": "va006-yes#c",
+      "chosen_gain": 41.87689685821533,
+      "rejected_gain": -49.58127975463867
+    },
+    {
+      "id": "va007-no#a",
+      "chosen_gain": 27.31166648864746,
+      "rejected_gain": -52.28699165582657
+    },
+    {
+      "id": "va007-no#b",
+      "chosen_gain": 27.31166648864746,
+      "rejected_gain": -83.52386474609375
+    },
+    {
+      "id": "va007-no#c",
+      "chosen_gain": 27.31166648864746,
+      "rejected_gain": -50.90049362182617
+    },
+    {
+      "id": "va008-unknown#a",
+      "chosen_gain": 38.65787696838379,
+      "rejected_gain": -14.8542409427464
+    },
+    {
+      "id": "va008-unknown#b",
+      "chosen_gain": 38.65787696838379,
+      "rejected_gain": -33.961483001708984
+    },
+    {
+      "id": "va008-unknown#c",
+      "chosen_gain": 38.65787696838379,
+      "rejected_gain": -42.69073486328125
+    },
+    {
+      "id": "va009-yes#a",
+      "chosen_gain": 47.111916065216064,
+      "rejected_gain": -46.17656674981117
+    },
+    {
+      "id": "va009-yes#b",
+      "chosen_gain": 47.111916065216064,
+      "rejected_gain": -18.773529052734375
+    },
+    {
+      "id": "va009-yes#c",
+      "chosen_gain": 47.111916065216064,
+      "rejected_gain": -53.77619171142578
+    },
+    {
+      "id": "va010-no#a",
+      "chosen_gain": 26.70663070678711,
+      "rejected_gain": -44.53396600484848
+    },
+    {
+      "id": "va010-no#b",
+      "chosen_gain": 26.70663070678711,
+      "rejected_gain": -78.26918029785156
+    },
+    {
+      "id": "va010-no#c",
+      "chosen_gain": 26.70663070678711,
+      "rejected_gain": -27.70528793334961
+    },
+    {
+      "id": "va011-unknown#a",
+      "chosen_gain": 39.67138671875,
+      "rejected_gain": -25.9981447160244
+    },
+    {
+      "id": "va011-unknown#b",
+      "chosen_gain": 39.67138671875,
+      "rejected_gain": -43.86427307128906
+    },
+    {
+      "id": "va011-unknown#c",
+      "chosen_gain": 39.67138671875,
+      "rejected_gain": -52.25651550292969
+    },
+    {
+      "id": "va012-yes#a",
+      "chosen_gain": 11.487689971923828,
+      "rejected_gain": -40.30909929797053
+    },
+    {
+      "id": "va012-yes#b",
+      "chosen_gain": 11.487689971923828,
+      "rejected_gain": 1.2371826171875
+    },
+    {
+      "id": "va012-yes#c",
+      "chosen_gain": 11.487689971923828,
+      "rejected_gain": -42.57013702392578
+    },
+    {
+      "id": "va013-no#a",
+      "chosen_gain": 41.603556632995605,
+      "rejected_gain": -61.99899101257324
+    },
+    {
+      "id": "va013-no#b",
+      "chosen_gain": 41.603556632995605,
+      "rejected_gain": -58.20128631591797
+    },
+    {
+      "id": "va013-no#c",
+      "chosen_gain": 41.603556632995605,
+      "rejected_gain": -33.589202880859375
+    },
+    {
+      "id": "va014-unknown#a",
+      "chosen_gain": 40.46277046203613,
+      "rejected_gain": -12.380912065505981
+    },
+    {
+      "id": "va014-unknown#b",
+      "chosen_gain": 40.46277046203613,
+      "rejected_gain": -12.055831909179688
+    },
+    {
+      "id": "va014-unknown#c",
+      "chosen_gain": 40.46277046203613,
+      "rejected_gain": -42.314109802246094
+    },
+    {
+      "id": "va015-yes#a",
+      "chosen_gain": 16.062000274658203,
+      "rejected_gain": -37.14175349287689
+    },
+    {
+      "id": "va015-yes#b",
+      "chosen_gain": 16.062000274658203,
+      "rejected_gain": -56.572357177734375
+    },
+    {
+      "id": "va015-yes#c",
+      "chosen_gain": 16.062000274658203,
+      "rejected_gain": -31.229061126708984
+    },
+    {
+      "id": "va016-no#a",
+      "chosen_gain": 24.566877365112305,
+      "rejected_gain": -46.14142798632383
+    },
+    {
+      "id": "va016-no#b",
+      "chosen_gain": 24.566877365112305,
+      "rejected_gain": -99.10774230957031
+    },
+    {
+      "id": "va016-no#c",
+      "chosen_gain": 24.566877365112305,
+      "rejected_gain": -35.76308822631836
+    },
+    {
+      "id": "va017-unknown#a",
+      "chosen_gain": 52.078887939453125,
+      "rejected_gain": -14.7210009470582
+    },
+    {
+      "id": "va017-unknown#b",
+      "chosen_gain": 52.078887939453125,
+      "rejected_gain": -55.87602233886719
+    },
+    {
+      "id": "va017-unknown#c",
+      "chosen_gain": 52.078887939453125,
+      "rejected_gain": -54.393089294433594
+    },
+    {
+      "id": "va018-yes#a",
+      "chosen_gain": 13.7415771484375,
+      "rejected_gain": -36.30011135339737
+    },
+    {
+      "id": "va018-yes#b",
+      "chosen_gain": 13.7415771484375,
+      "rejected_gain": 13.259830474853516
+    },
+    {
+      "id": "va018-yes#c",
+      "chosen_gain": 13.7415771484375,
+      "rejected_gain": -42.26194763183594
+    },
+    {
+      "id": "va020-unknown#a",
+      "chosen_gain": 58.06022834777832,
+      "rejected_gain": -8.87209665775299
+    },
+    {
+      "id": "va020-unknown#b",
+      "chosen_gain": 58.06022834777832,
+      "rejected_gain": 34.30108642578125
+    },
+    {
+      "id": "va020-unknown#c",
+      "chosen_gain": 58.06022834777832,
+      "rejected_gain": -51.89708709716797
+    },
+    {
+      "id": "va021-yes#a",
+      "chosen_gain": 17.571640014648438,
+      "rejected_gain": -43.11720786988735
+    },
+    {
+      "id": "va021-yes#b",
+      "chosen_gain": 17.571640014648438,
+      "rejected_gain": 12.366592407226562
+    },
+    {
+      "id": "va021-yes#c",
+      "chosen_gain": 17.571640014648438,
+      "rejected_gain": -67.15093994140625
+    },
+    {
+      "id": "va022-no#a",
+      "chosen_gain": 13.65384292602539,
+      "rejected_gain": -48.15484970808029
+    },
+    {
+      "id": "va022-no#b",
+      "chosen_gain": 13.65384292602539,
+      "rejected_gain": 23.323406219482422
+    },
+    {
+      "id": "va022-no#c",
+      "chosen_gain": 13.65384292602539,
+      "rejected_gain": -38.932308197021484
+    },
+    {
+      "id": "va023-unknown#a",
+      "chosen_gain": 39.943976402282715,
+      "rejected_gain": -19.453613191843033
+    },
+    {
+      "id": "va023-unknown#b",
+      "chosen_gain": 39.943976402282715,
+      "rejected_gain": -18.64800262451172
+    },
+    {
+      "id": "va023-unknown#c",
+      "chosen_gain": 39.943976402282715,
+      "rejected_gain": -38.877899169921875
+    },
+    {
+      "id": "va024-yes#a",
+      "chosen_gain": 41.07988166809082,
+      "rejected_gain": -44.036895994096994
+    },
+    {
+      "id": "va024-yes#b",
+      "chosen_gain": 41.07988166809082,
+      "rejected_gain": -61.73585510253906
+    },
+    {
+      "id": "va024-yes#c",
+      "chosen_gain": 41.07988166809082,
+      "rejected_gain": -50.178382873535156
+    },
+    {
+      "id": "va025-no#a",
+      "chosen_gain": 56.864675521850586,
+      "rejected_gain": -47.466575130820274
+    },
+    {
+      "id": "va025-no#b",
+      "chosen_gain": 56.864675521850586,
+      "rejected_gain": -76.70721435546875
+    },
+    {
+      "id": "va025-no#c",
+      "chosen_gain": 56.864675521850586,
+      "rejected_gain": -36.695289611816406
+    },
+    {
+      "id": "va026-unknown#a",
+      "chosen_gain": 46.219757080078125,
+      "rejected_gain": -7.587599515914917
+    },
+    {
+      "id": "va026-unknown#b",
+      "chosen_gain": 46.219757080078125,
+      "rejected_gain": 12.800361633300781
+    },
+    {
+      "id": "va026-unknown#c",
+      "chosen_gain": 46.219757080078125,
+      "rejected_gain": -49.005409240722656
+    },
+    {
+      "id": "va027-yes#a",
+      "chosen_gain": 26.855358123779297,
+      "rejected_gain": -45.3263353407383
+    },
+    {
+      "id": "va027-yes#b",
+      "chosen_gain": 26.855358123779297,
+      "rejected_gain": -50.70731735229492
+    },
+    {
+      "id": "va027-yes#c",
+      "chosen_gain": 26.855358123779297,
+      "rejected_gain": -35.640869140625
+    },
+    {
+      "id": "va028-no#a",
+      "chosen_gain": 51.440659523010254,
+      "rejected_gain": -36.11620684992522
+    },
+    {
+      "id": "va028-no#b",
+      "chosen_gain": 51.440659523010254,
+      "rejected_gain": -33.14601135253906
+    },
+    {
+      "id": "va028-no#c",
+      "chosen_gain": 51.440659523010254,
+      "rejected_gain": -15.330879211425781
+    },
+    {
+      "id": "va029-unknown#a",
+      "chosen_gain": 52.4575138092041,
+      "rejected_gain": -26.553761065006256
+    },
+    {
+      "id": "va029-unknown#b",
+      "chosen_gain": 52.4575138092041,
+      "rejected_gain": -32.29579162597656
+    },
+    {
+      "id": "va029-unknown#c",
+      "chosen_gain": 52.4575138092041,
+      "rejected_gain": -37.294471740722656
+    },
+    {
+      "id": "va030-yes#a",
+      "chosen_gain": 13.252801895141602,
+      "rejected_gain": -26.01647961884737
+    },
+    {
+      "id": "va030-yes#b",
+      "chosen_gain": 13.252801895141602,
+      "rejected_gain": 3.611438751220703
+    },
+    {
+      "id": "va030-yes#c",
+      "chosen_gain": 13.252801895141602,
+      "rejected_gain": 4.926494598388672
+    },
+    {
+      "id": "va031-no#a",
+      "chosen_gain": 35.29903793334961,
+      "rejected_gain": -44.32087022066116
+    },
+    {
+      "id": "va031-no#b",
+      "chosen_gain": 35.29903793334961,
+      "rejected_gain": -113.62799072265625
+    },
+    {
+      "id": "va031-no#c",
+      "chosen_gain": 35.29903793334961,
+      "rejected_gain": -32.24860763549805
+    },
+    {
+      "id": "va032-unknown#a",
+      "chosen_gain": 57.12730121612549,
+      "rejected_gain": -9.357168644666672
+    },
+    {
+      "id": "va032-unknown#b",
+      "chosen_gain": 57.12730121612549,
+      "rejected_gain": -62.35264587402344
+    },
+    {
+      "id": "va032-unknown#c",
+      "chosen_gain": 57.12730121612549,
+      "rejected_gain": -45.996822357177734
+    },
+    {
+      "id": "va033-yes#a",
+      "chosen_gain": 35.330989837646484,
+      "rejected_gain": -38.2594750970602
+    },
+    {
+      "id": "va033-yes#c",
+      "chosen_gain": 35.330989837646484,
+      "rejected_gain": -61.451072692871094
+    },
+    {
+      "id": "va035-unknown#a",
+      "chosen_gain": 57.30671310424805,
+      "rejected_gain": -10.667098939418793
+    },
+    {
+      "id": "va035-unknown#b",
+      "chosen_gain": 57.30671310424805,
+      "rejected_gain": -46.27760314941406
+    },
+    {
+      "id": "va035-unknown#c",
+      "chosen_gain": 57.30671310424805,
+      "rejected_gain": -53.972251892089844
+    },
+    {
+      "id": "va036-yes#a",
+      "chosen_gain": 16.894241333007812,
+      "rejected_gain": -39.431925252079964
+    },
+    {
+      "id": "va036-yes#b",
+      "chosen_gain": 16.894241333007812,
+      "rejected_gain": -47.83903503417969
+    },
+    {
+      "id": "va036-yes#c",
+      "chosen_gain": 16.894241333007812,
+      "rejected_gain": -50.2521858215332
+    },
+    {
+      "id": "va037-no#a",
+      "chosen_gain": 45.66797065734863,
+      "rejected_gain": -59.45053893327713
+    },
+    {
+      "id": "va037-no#b",
+      "chosen_gain": 45.66797065734863,
+      "rejected_gain": -60.183197021484375
+    },
+    {
+      "id": "va037-no#c",
+      "chosen_gain": 45.66797065734863,
+      "rejected_gain": -41.80739974975586
+    },
+    {
+      "id": "va038-unknown#a",
+      "chosen_gain": 61.81833267211914,
+      "rejected_gain": -21.067383408546448
+    },
+    {
+      "id": "va038-unknown#b",
+      "chosen_gain": 61.81833267211914,
+      "rejected_gain": 1.2205429077148438
+    },
+    {
+      "id": "va038-unknown#c",
+      "chosen_gain": 61.81833267211914,
+      "rejected_gain": -43.88813781738281
+    },
+    {
+      "id": "va039-yes#a",
+      "chosen_gain": 38.26028060913086,
+      "rejected_gain": -43.81191699951887
+    },
+    {
+      "id": "va039-yes#b",
+      "chosen_gain": 38.26028060913086,
+      "rejected_gain": -53.4638671875
+    },
+    {
+      "id": "va039-yes#c",
+      "chosen_gain": 38.26028060913086,
+      "rejected_gain": -53.15007400512695
+    },
+    {
+      "id": "va040-no#a",
+      "chosen_gain": 22.237443923950195,
+      "rejected_gain": -45.09207661449909
+    },
+    {
+      "id": "va040-no#b",
+      "chosen_gain": 22.237443923950195,
+      "rejected_gain": -59.19883728027344
+    },
+    {
+      "id": "va040-no#c",
+      "chosen_gain": 22.237443923950195,
+      "rejected_gain": -56.730682373046875
+    },
+    {
+      "id": "va041-unknown#a",
+      "chosen_gain": 58.349143981933594,
+      "rejected_gain": -18.29422026872635
+    },
+    {
+      "id": "va041-unknown#b",
+      "chosen_gain": 58.349143981933594,
+      "rejected_gain": -38.270851135253906
+    },
+    {
+      "id": "va041-unknown#c",
+      "chosen_gain": 58.349143981933594,
+      "rejected_gain": -53.68565368652344
+    },
+    {
+      "id": "va042-yes#a",
+      "chosen_gain": 29.70241355895996,
+      "rejected_gain": -39.715791672468185
+    },
+    {
+      "id": "va042-yes#b",
+      "chosen_gain": 29.70241355895996,
+      "rejected_gain": -56.50663757324219
+    },
+    {
+      "id": "va042-yes#c",
+      "chosen_gain": 29.70241355895996,
+      "rejected_gain": -49.13589096069336
+    },
+    {
+      "id": "va043-no#a",
+      "chosen_gain": 32.09439659118652,
+      "rejected_gain": -40.71051634848118
+    },
+    {
+      "id": "va043-no#b",
+      "chosen_gain": 32.09439659118652,
+      "rejected_gain": -61.115196228027344
+    },
+    {
+      "id": "va043-no#c",
+      "chosen_gain": 32.09439659118652,
+      "rejected_gain": -37.219444274902344
+    },
+    {
+      "id": "va044-unknown#a",
+      "chosen_gain": 49.1658821105957,
+      "rejected_gain": -17.841287672519684
+    },
+    {
+      "id": "va044-unknown#b",
+      "chosen_gain": 49.1658821105957,
+      "rejected_gain": -54.67430114746094
+    },
+    {
+      "id": "va044-unknown#c",
+      "chosen_gain": 49.1658821105957,
+      "rejected_gain": -54.61130905151367
+    }
+  ]
+}

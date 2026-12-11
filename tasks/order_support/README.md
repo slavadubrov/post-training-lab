@@ -68,3 +68,67 @@ Final test, run once on the chosen adapter and on two controls (the explicit pro
 ## Outcome
 
 Rank 1 met the validation rule with 71 of 72 and no broken conversation. On the final test it passed 60 of 60 with zero critical errors, against 44 and 41 for the two controls, so the rule accepts it. The tables are in the [main README](../../README.md#results-on-the-order-support-task).
+
+## Part 2: a preference between two accurate replies
+
+A customer asks whether an order arrives by a date: "The car vacuum is for a party on the 15th. Will it make it?" The adapter from part 1 answers "Your car vacuum has shipped. The carrier estimates delivery on Tuesday, December 22." Every fact is right, and the customer still has to work out the answer. Part 2 teaches the model to give the verdict first, and compares two ways to do it: further SFT on the preferred replies, and DPO on pairs of a preferred and a rejected reply.
+
+### The rubric
+
+[`preferences.py`](preferences.py) scores a reply to a deadline question. A reply with a factual error scores 0: the part 1 grader fails it, or it gives a verdict the records contradict. Any other reply scores 1, plus one point for each rule it follows:
+
+1. It starts with the verdict the records support: "Yes", "No" or "I can't confirm".
+2. It reports the carrier's estimate as an estimate and does not say that the order will or will not arrive.
+3. It has at most 30 words.
+
+A reply with 4 points is a preferred reply. A program applies the rubric so that the experiment can be repeated. In a real project people choose between replies, and the program stands in for them. It reads English phrases and can misjudge an unusual wording.
+
+### Data
+
+`python -m tasks.order_support.preferences build` writes the files in [`data/order_support/preference`](../../data/order_support/preference). Each customer has one order and asks one deadline question. A third of the questions have the answer yes, a third no, and a third cannot be answered because the carrier gave no estimate.
+
+| File | Rows | Use |
+| --- | ---: | --- |
+| `train.jsonl`, `valid.jsonl`, `test.jsonl` | 90, 45, 60 | Deadline questions, one customer each, for the tool loop and the grader |
+| `*-prompts*.jsonl` | | The conversation up to the reply, with the two correct tool calls made, for collecting replies |
+| `*-replies-*.jsonl` | | The collected replies: 1 from the starting model, 6 from the prompted base model, 4 from a second round |
+| `train-pairs.jsonl`, `valid-pairs.jsonl` | | Preference pairs for `posttrain dpo` |
+| `train-chosen.jsonl`, `valid-chosen.jsonl` | | The same prompts with only the chosen reply, for `posttrain sft` |
+| `train-pairs-contrast.jsonl`, `valid-pairs-contrast.jsonl` | 252, 128 | The pairs above plus one pair per prompt that rejects the chosen reply with the wrong verdict |
+| `train-chosen-replay.jsonl` | 238 | The chosen replies and the 70 part 1 training conversations, for SFT with replay |
+| `more*.jsonl` | 180 | 180 more training customers, with the same prompts, replies and pairs files |
+| `large-pairs-contrast.jsonl`, `large-chosen-replay.jsonl` | 766, 580 | The first and the additional training customers together |
+
+The test set uses 16 question wordings, and 6 of them do not occur in training. No customer, order or item is in two sets.
+
+For each prompt, the chosen reply is the shortest reply with 4 points. A prompt without such a reply gives no pair. The first rejected reply is the starting model's own reply, and the second is the lowest-scoring reply from the base model.
+
+### The rules, written before the training runs
+
+Both methods start from the part 1 model and train a rank-8 adapter on the same prompts for the same number of steps. Each method is run with two learning rates, and DPO with two values of β.
+
+Choice on validation, per method: the run with the most preferred replies on the 45 validation questions. Equal runs are separated by the lower learning rate, then by the higher β. The chosen run must also fail no part 1 validation conversation that the starting model passes, or the next run is taken.
+
+Final test, run once: the 60 test questions and the 60 conversations of the part 1 test, for the starting model, the starting model with the rubric in its prompt, and the chosen run of each method. DPO counts as better than further SFT only if all three hold:
+
+1. It writes at least 3 more preferred replies than further SFT on the 60 test questions.
+2. It makes no more factual errors than further SFT.
+3. It fails no part 1 test conversation that the starting model passes.
+
+[`run_dpo.sh`](run_dpo.sh) repeats all of it.
+
+### What changed after the rules were written
+
+The rules above planned one comparison. The runs did not stop there, and every later step was chosen on validation:
+
+1. Every DPO run at the two planned learning rates wrote fewer preferred replies than further SFT. Two lower rates were added: 5e-6 and 2e-6.
+2. The DPO replies opened with "Yes" for every verdict. `preferences pairs` now also writes `*-pairs-contrast.jsonl`, which adds one pair per prompt whose rejected reply is the chosen reply with the wrong verdict.
+3. The first test was run with further SFT and with DPO on the contrast pairs. By the rule above, DPO did not count as better: it wrote 52 preferred replies against 59.
+4. After that test, three additions were tried on validation, with a new target: at least 43 preferred replies of 45 and at least 70 part 1 conversations of 72, repeated with a second seed. The additions are an SFT term on the chosen reply (`--sft-weight`), replay of the 70 part 1 training conversations (`--replay`), and 180 more training customers (`preferences build --more`).
+5. The configuration that met the target, DPO on the contrast pairs with an SFT term of 0.2 and replay, went to a second test together with four reference runs.
+
+The second test is not a first look at the test data. The ideas in step 4 came from reading the replies of the first test.
+
+### Outcome
+
+The tables are in the [main README](../../README.md#results-of-part-2-a-preference-with-dpo). With replay, further SFT and DPO both reach 58 to 60 preferred replies of 60 and keep 59 or 60 part 1 conversations. DPO with wrong verdicts on the rejected side wrote no wrong verdict in any evaluation. SFT wrote one or two until it had three times the prompts.
