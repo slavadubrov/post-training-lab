@@ -283,7 +283,7 @@ The quality columns of the two lab rows come from the runs in the tables above, 
 
 - The three trainers agree on plain DPO within the noise of this test: validation differs by one reply, and each library wrote one wrong verdict on each set.
 - MLX is 2.3 times faster than the two PyTorch trainers, which take the same time.
-- TRL has the SFT term (`loss_type=["sigmoid", "sft"]`, here `--sft-weight 0.2`). Unsloth's MLX trainer does not. Neither library mixes replay rows into a DPO run, so neither keeps the part 1 conversations: 62 to 64 of 72 against 71 with replay.
+- TRL has the SFT term (`loss_type=["sigmoid", "sft"]`, here `--sft-weight 0.2`). Unsloth's MLX trainer does not, in `unsloth-zoo` 2026.11.13 (used here) or 2026.12.5. With the term TRL wrote 45 of 45 and 60 of 60 preferred replies, the best new-behavior result of the library runs. Neither library mixes replay rows into a DPO run, so neither keeps the part 1 conversations: 62 to 64 of 72 against 71 with replay.
 - TRL needs 54 to 58 GB here. With Docker holding memory on the same machine the first TRL run wrote memory to disk and took 8 hours for the same adapter; that record is `trl-dpo/time-with-docker-running.txt`. Close other large programs before a TRL run on a 64 GB Mac.
 
 Which one to use: on a Mac, Unsloth MLX for a plain DPO run. TRL when the run needs the SFT term, or will move to an NVIDIA GPU. A loop of your own, like [`posttrain/dpo.py`](posttrain/dpo.py), when the model must keep earlier behavior and you need replay rows inside the DPO run.
