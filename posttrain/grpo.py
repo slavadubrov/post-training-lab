@@ -130,7 +130,23 @@ def train(args) -> None:
                         ),
                     }
                 )
-                print(f"{len(groups)} {row['id']} {rewards} grad={norm}", flush=True)
+                memory = ""
+                if device == "mps":
+                    # Different tool histories need different tensor sizes. Returning
+                    # unused buffers limits pressure on the Mac's shared memory.
+                    allocated = torch.mps.driver_allocated_memory()
+                    torch.mps.empty_cache()
+                    retained = torch.mps.driver_allocated_memory()
+                    groups[-1].update(
+                        mps_driver_bytes=allocated, mps_retained_bytes=retained
+                    )
+                    memory = (
+                        f" MPS {allocated / 2**30:.1f} -> {retained / 2**30:.1f} GiB"
+                    )
+                print(
+                    f"{len(groups)} {row['id']} {rewards} grad={norm}{memory}",
+                    flush=True,
+                )
     elapsed = time.perf_counter() - started
     steps = sum(g["grad_norm"] is not None for g in groups)
     if steps:
