@@ -4,15 +4,15 @@ Code for the series "Post-training an open language model". It trains a released
 
 - It works with any Hugging Face chat model that has a chat template.
 - It works with any task. A task is your data in JSON lines, plus an optional Python file that runs your tools and grades answers.
-- Part 1 of the series, supervised fine-tuning (SFT), and part 2, direct preference optimization (DPO), are implemented. GRPO and distillation are the next parts, and [the last section](#what-the-next-parts-add) says where they attach.
+- Parts 1–3 cover supervised fine-tuning (SFT), direct preference optimization (DPO) and group relative policy optimization (GRPO). [Part 3](tasks/order_support/GRPO.md) compares GRPO with more demonstrations on repeat purchases.
 
 [`tasks/order_support`](tasks/order_support) is the worked example from the series: an assistant that answers delivery questions with two lookup tools. Its data, grader and the saved outputs of every run are in this repository.
 
 ![Post-training lab at a glance: you bring examples as JSON lines, a Hugging Face chat model and an optional task file; posttrain checks, trains, evaluates and compares; you get an adapter with its record, graded conversations and a decision](docs/overview.svg)
 
-The series covers four methods. They differ in what the model learns from, and each one can train a LoRA adapter or all weights.
+The series covers four methods. They differ in what the model learns from. All four support LoRA here. SFT and DPO also support full fine-tuning.
 
-![Four post-training methods: SFT learns from reference answers and is implemented; distillation learns from a teacher's answers and works with the answers and sft commands; DPO learns from a chosen and a rejected answer and is implemented; GRPO learns from a reward per sample and is planned; each can train a LoRA adapter or all weights](docs/methods.svg)
+![SFT learns from demonstrations, distillation from a teacher, DPO from pairs, and GRPO from rewards on a group of attempts.](docs/methods.svg)
 
 ## Train and evaluate on your own data
 
@@ -149,7 +149,20 @@ Two flags change what a DPO run learns:
 
 Replay without the SFT term kept the earlier behavior and lost a third of the new one in the task below. Use both together.
 
-### Settings
+### Train on tool results with GRPO
+
+Start with a task whose `grade` can verify each attempt. Use fresh state for each conversation. If a row has `messages`, leave out the target reply or put it last as an assistant message. The rollout omits that last reply. With tools, you can pass just `turns` and the fixture as in the [repeat purchase cases](data/order_support/repeat/dev-cutoff.jsonl).
+
+```sh
+uv run python -m posttrain grpo --model run/sft-model --task my_task.py \
+    --train development.jsonl --sample-only --out run/probe
+uv run python -m posttrain grpo --model run/sft-model --task my_task.py \
+    --train training.jsonl --samples 4 --out run/grpo
+```
+
+Look at the reward lists in `run/probe/run.json` before training. Equal rewards give no comparison. The trainer skips those groups and saves no adapter if every group ties. It samples four times per question by default and makes one update per mixed group, with no KL penalty or reuse of old samples. The defaults are rank 8, learning rate 1e-5, one epoch and 96 generated tokens per assistant message. Use `eval --adapter run/grpo/adapter` on new questions with the same model, task and generation limit. See the [experiment and saved traces](tasks/order_support/GRPO.md) for a complete example.
+
+### Settings for SFT and evaluation
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -166,13 +179,14 @@ Every `sft` and `eval` run writes a record next to its output: the model and its
 
 ## Inside the package
 
-![Component view of the posttrain package: __main__.py parses nine commands; sft.py trains and uses encode.py for labels; evaluate.py uses rollout.py for generation and tasks.py for your task file; models.py loads the model and data.py reads and writes files](docs/components.svg)
+![Three trainers share the model loader and data files. GRPO and evaluation also share the tool loop and the task interface.](docs/components.svg)
 
 | Module | What it does |
 | --- | --- |
 | [`__main__.py`](posttrain/__main__.py) | The commands and the model options they share |
 | [`sft.py`](posttrain/sft.py) | The three checks and the training loop, for an adapter or for all weights |
 | [`dpo.py`](posttrain/dpo.py) | The DPO loss, its training loop and the `margins` measurement |
+| [`grpo.py`](posttrain/grpo.py) | Samples groups of tool trajectories and updates the policy with their relative rewards |
 | [`evaluate.py`](posttrain/evaluate.py) | Runs an evaluation, writes totals, pairs two runs and applies the rule; samples replies |
 | [`encode.py`](posttrain/encode.py) | Turns a row into token IDs and labels with the model's chat template |
 | [`rollout.py`](posttrain/rollout.py) | Generates a message, reads tool calls and runs the tool loop |
@@ -288,21 +302,20 @@ The quality columns of the two lab rows come from the runs in the tables above, 
 
 Which one to use: on a Mac, Unsloth MLX for a plain DPO run. TRL when the run needs the SFT term, or will move to an NVIDIA GPU. A loop of your own, like [`posttrain/dpo.py`](posttrain/dpo.py), when the model must keep earlier behavior and you need replay rows inside the DPO run.
 
+## Results of part 3 on repeat purchases
+
+The same SFT checkpoint now has to select an order by purchase date, recognize an ambiguous request and distinguish a missing estimate from a missing lookup. [The comparison](tasks/order_support/GRPO.md) includes prompt changes, further SFT, GRPO, a repeat with another seed and a check on the earlier task.
+
 ## Limits
 
 - Tested on Apple Silicon only. The NVIDIA path uses the same code. `--four-bit` and `--full` have unit tests on a small random model and no run on a real one.
-- Training uses one example per step and a constant learning rate. That is enough for a few hundred examples and slow for many thousands.
+- The trainers use a constant learning rate. Each step uses one demonstration, one pair or one group of attempts. They run sequentially.
 - Part 2 used its test set in two rounds, and the differences between its final configurations are one or two replies out of 60.
-- The order-support data is synthetic, and no person has reviewed the full set. The adapters pass every validation and test conversation, so this task cannot show a gain from a later method. The next parts need harder cases.
+- The order-support data is synthetic. No person has reviewed the full set. Repeated question templates limit what these results say about real customers.
 
-## What the next parts add
+## What the next part adds
 
-SFT and DPO are implemented. The other two methods need the parts below, and each one reuses what is already here.
-
-| Method | Learns from | Already here | Still to add |
-| --- | --- | --- | --- |
-| Distillation | Answers of a larger model | `answers` runs any model on your cases and writes the conversations that pass the grader as training rows for `sft` | Nothing for answer-level distillation |
-| GRPO | A numeric reward for sampled answers | `grade` returns `reward`; `rollout.responder` takes a `temperature` and returns the generated token IDs | Sampling a group of answers per case and a policy-gradient training step |
+The lab already supports answer-level distillation. Use a larger model to answer your questions, keep the conversations that pass your grader and train the smaller model on them.
 
 ```sh
 # Distillation: a larger model answers your cases, and its passing answers train the small one

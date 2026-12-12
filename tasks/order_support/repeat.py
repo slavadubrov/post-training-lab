@@ -6,7 +6,6 @@ from copy import deepcopy
 from pathlib import Path
 
 from posttrain.data import write_rows
-from posttrain.rollout import parse
 
 from . import TOOLS as ORDER_TOOLS
 
@@ -34,6 +33,13 @@ def start(row: dict, variant: str = "explicit") -> list[dict]:
             "\nCount matching rows before choosing. If there are two or more and the customer "
             "did not specify which purchase, stop immediately after list_orders. Output CLARIFY. "
             "Never pick one just because it comes first in the list."
+        )
+    elif variant == "examples":
+        prompt += (
+            "\nExample only: a customer bought a lamp on May 1 and mugs on May 3 and May 8. "
+            "'My lamp' means May 1. 'My mug' needs CLARIFY. 'My first mug' means May 3. "
+            "'My latest mug' means May 8. 'My last mug before May 6' means May 3. "
+            "'My first mug after May 6' means May 8. Use the actual customer's list below."
         )
     elif variant != "explicit":
         raise ValueError(f"Unknown prompt: {variant}")
@@ -75,10 +81,10 @@ def grade(row: dict, turns: list[dict]) -> dict:
         "result": call_tool(row, "list_orders", {}),
     }:
         reasons.append("no_list")
-    elif any(
-        c["name"] == "get_shipment" for c in parse(turn["generations"][0]["text"])[1]
-    ):
-        reasons.append("premature_read")
+    else:
+        first_batch = turn["generations"][0].get("parallel_calls", 1)
+        if any(c["name"] == "get_shipment" for c in calls[1:first_batch]):
+            reasons.append("premature_read")
     if target is None:
         if "premature_read" not in reasons and any(
             c["name"] == "get_shipment" for c in calls

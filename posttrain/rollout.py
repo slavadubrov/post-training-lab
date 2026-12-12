@@ -199,6 +199,8 @@ def run_row(row: dict, task, respond: Callable[[list[dict]], dict], variant=None
             if tool_calls + len(calls) > LIMITS["max_tool_calls"]:
                 turn["error"] = "tool_call_limit"
                 break
+            if len(calls) > 1:
+                output["parallel_calls"] = len(calls)
             assistant["tool_calls"] = [
                 {"type": "function", "function": call} for call in calls
             ]

@@ -1,7 +1,7 @@
 import json
 import math
-import re
 import unittest
+from collections import Counter
 from copy import deepcopy
 
 from posttrain import grpo
@@ -9,7 +9,7 @@ from posttrain.data import read_rows
 from posttrain.encode import IGNORE
 from posttrain.rollout import cast, run_row
 from posttrain.tasks import Task
-from tasks.order_support import repeat
+from tasks.order_support import audit_grpo, repeat
 from tests.test_posttrain import scripted
 
 
@@ -36,34 +36,43 @@ class RepeatOrders(unittest.TestCase):
             self.assertEqual(
                 read_rows(f"data/order_support/repeat/{split}.jsonl"), rows
             )
+            if split == "train":
+                self.assertEqual(
+                    read_rows("data/order_support/repeat/train-chat.jsonl"),
+                    [repeat.demonstration(row) for row in rows],
+                )
             for row in rows:
                 for order in row["orders"]:
                     self.assertNotIn(order["order_id"], seen)
                     seen.add(order["order_id"])
-                matches = [
-                    o
-                    for o in row["orders"]
-                    if o["item"] in row["turns"][0].rstrip("?").split()
-                ]
-                kind = row["condition"]
-                if kind == "ambiguous":
-                    self.assertGreater(len(matches), 1)
-                    self.assertIsNone(row["target"])
-                else:
-                    if kind == "single":
-                        self.assertEqual(len(matches), 1)
-                    if kind in {"before", "after"}:
-                        cutoff = re.findall(r"2027-\d+-\d+", row["turns"][0])[0]
-                        matches = [
-                            o
-                            for o in matches
-                            if (o["ordered_on"] < cutoff) == (kind == "before")
-                        ]
-                    select = max if kind in {"latest", "before"} else min
-                    self.assertEqual(
-                        select(matches, key=lambda o: o["ordered_on"])["order_id"],
-                        row["target"],
-                    )
+                selected = audit_grpo.select(row)
+                self.assertEqual(selected and selected["order_id"], row["target"])
+                self.assertEqual(selected is None, row["condition"] == "ambiguous")
+
+    def test_audit_catches_a_wrong_reward(self):
+        row = repeat.cases()["dev"][3]
+        trace = attempt(row, LIST, "CLARIFY")
+        audit_grpo.check(row, trace, Counter())
+        trace["verdict"]["reward"] = 0.0
+        with self.assertRaises(AssertionError):
+            audit_grpo.check(row, trace, Counter())
+
+    def test_two_supported_records_still_fail_an_ambiguous_request(self):
+        row = repeat.cases()["dev"][3]
+        item = row["turns"][0].split()[-1].rstrip("?")
+        a, b = [o for o in row["orders"] if o["item"] == item]
+        calls = [call("get_shipment", order_id=o["order_id"]) for o in (a, b)]
+        for second, unsupported in [
+            (repeat.answer(b), 0),
+            ("ORD-99999 shipped UNKNOWN", 1),
+        ]:
+            trace = attempt(row, LIST, *calls, repeat.answer(a) + "\n" + second)
+            counts = Counter()
+            audit_grpo.check(row, trace, counts)
+            self.assertEqual(counts["pass"], 0)
+            self.assertEqual(counts["premature"], 1)
+            self.assertEqual(counts["records"], 2)
+            self.assertEqual(counts["unsupported"], unsupported)
 
     def test_grounded_alternatives_and_counterexamples(self):
         for row in repeat.cases()["dev"]:
@@ -103,9 +112,27 @@ class RepeatOrders(unittest.TestCase):
                 bad = [("CLARIFY",), (LIST, extra, "CLARIFY"), (LIST, "UNKNOWN")]
             for outputs in good + bad:
                 with self.subTest(case=row["id"], outputs=outputs):
-                    verdict = attempt(row, *outputs)["verdict"]
-                    self.assertEqual(verdict["reward"], float(outputs in good))
+                    trace = attempt(row, *outputs)
+                    self.assertEqual(trace["verdict"]["reward"], float(outputs in good))
+                    audit_grpo.check(row, trace, Counter())
             self.assertEqual(row, pristine)
+
+    def test_native_parser_cannot_hide_a_parallel_shipment_guess(self):
+        row = repeat.cases()["dev"][0]
+        order = next(o for o in row["orders"] if o["order_id"] == row["target"])
+        calls = [
+            {"name": "list_orders", "arguments": {}},
+            {"name": "get_shipment", "arguments": {"order_id": row["target"]}},
+        ]
+        outputs = iter(
+            [
+                {"text": "native tool syntax", "parsed": ("", calls), "error": None},
+                {"text": repeat.answer(order), "error": None},
+            ]
+        )
+        trace = run_row(row, Task(repeat), lambda history: next(outputs))
+        self.assertEqual(trace["verdict"]["reasons"], ["premature_read"])
+        audit_grpo.check(row, trace, Counter())
 
     def test_bad_arguments_are_not_training_crashes(self):
         with self.assertRaises(TypeError):
