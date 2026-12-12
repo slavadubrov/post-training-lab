@@ -4,6 +4,7 @@ import json
 import math
 import random
 import time
+from collections import defaultdict
 from collections.abc import Sequence
 from pathlib import Path
 from statistics import fmean, pstdev
@@ -39,14 +40,22 @@ def update(
 ) -> float:
     import torch
 
+    # Repeated lookups often have identical inputs *and* outputs. With dropout
+    # off their gradients are identical, so score them once with the sum of weights.
+    scales: dict[tuple[tuple[int, ...], tuple[int, ...]], float] = defaultdict(float)
     optimizer.zero_grad(set_to_none=True)
     for trajectory, advantage in zip(group, weights, strict=True):
         tokens = sum(label != IGNORE for _, labels in trajectory for label in labels)
-        # At the sampling weights the probability ratio is one. Its gradient is
-        # grad(log p). Accumulate one turn at a time to bound activation memory.
-        for example in trajectory:
-            loss = -advantage * log_prob(model, device, example) / (len(group) * tokens)
-            loss.backward()
+        if not tokens:
+            raise ValueError("An attempt needs at least one sampled token")
+        for ids, labels in trajectory:
+            scales[tuple(ids), tuple(labels)] -= advantage / (len(group) * tokens)
+    # At the sampling weights the probability ratio is one. Its gradient is
+    # grad(log p). Accumulate one turn at a time to bound activation memory.
+    for (inputs, targets), scale in scales.items():
+        if scale:
+            score = log_prob(model, device, (list(inputs), list(targets)))
+            (scale * score).backward()
     norm = torch.nn.utils.clip_grad_norm_(
         trainable(model), 1.0, error_if_nonfinite=True, foreach=False
     )

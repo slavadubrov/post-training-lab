@@ -151,6 +151,35 @@ class GroupUpdates(unittest.TestCase):
             ],
         )
 
+    def test_repeated_actions_keep_their_per_trajectory_weights(self):
+        from unittest.mock import patch
+
+        import torch
+
+        # The same action occurs in both attempts. Their different lengths
+        # leave a net weight, even though their advantages sum to zero.
+        layer = torch.nn.Linear(3, 1, bias=False)
+        layer.weight.data.zero_()
+        common = ([1, 2], [IGNORE, 2])
+        short = ([2, 3], [IGNORE, 3])
+        long = ([2, 3, 4], [IGNORE, 3, 4])
+
+        def score(model, device, example):
+            return model.weight[0, [common, short, long].index(example)]
+
+        with patch.object(grpo, "log_prob", side_effect=score) as calls:
+            grpo.update(
+                layer,
+                "cpu",
+                torch.optim.SGD(layer.parameters(), lr=1),
+                [[common, short], [common, long]],
+                [1.0, -1.0],
+            )
+            self.assertEqual(calls.call_count, 3)
+        torch.testing.assert_close(
+            layer.weight, torch.tensor([[1 / 4 - 1 / 6, 1 / 4, -1 / 6]])
+        )
+
     def test_one_step_prefers_the_rewarded_action(self):
         import torch
         from transformers import LlamaConfig, LlamaForCausalLM
