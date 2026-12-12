@@ -2,13 +2,14 @@
 
 import argparse
 import json
+from math import isclose
 from pathlib import Path
 from random import Random
 from statistics import fmean, quantiles
 
 from posttrain.data import read_rows, sha256
 
-from . import DATA, catalog, score, terms
+from . import DATA, catalog, grade, score, terms
 
 SEEDS = (42, 7, 123)
 RATES = ("1e-5", "5e-5")
@@ -36,6 +37,15 @@ def evaluate(root, split, requests, name):
         r["id"] for r in rows
     ] != [r["id"] for r in requests]:
         raise ValueError(f"{directory} has different queries or a different order")
+    for request, trace in zip(requests, rows, strict=True):
+        expected = grade(request, trace["turns"])
+        saved = trace["verdict"]
+        if (
+            trace["turns"][0]["user"] != request["turns"][0]
+            or any(expected[k] != saved[k] for k in ("products", "gains", "passed"))
+            or not isclose(expected["reward"], saved["reward"], abs_tol=1e-12)
+        ):
+            raise ValueError(f"{directory} cannot reproduce request {trace['id']}")
     return [r["verdict"] for r in rows]
 
 
@@ -47,6 +57,7 @@ def results(name, verdicts, first=None):
     print(
         f"{name:20} {fmean(rewards):.5f}  "
         f"{sum(v['passed'] for v in verdicts):3d}   "
+        f"{sum(3 in v['gains'] for v in verdicts):3d}   "
         f"{sum(not v['products'] for v in verdicts):3d}   "
         f"{gains.count(None):4d}/{len(gains)}"
     )
@@ -77,7 +88,7 @@ def report(root, split, rates, *, retry=False):
     requests = read_rows(DATA / f"{split}.jsonl")
     db, labels = catalog()
     print(f"\n{split}, {len(requests)} queries, retry only on empty = {retry}")
-    print("Setting              nDCG@10  First Empty Unjudged/returned")
+    print("Setting              nDCG@10  First Hit10 Empty Unjudged/returned")
 
     def original(any_word):
         return [
@@ -125,6 +136,28 @@ def report(root, split, rates, *, retry=False):
     return rates
 
 
+def fit_summary(root, rates):
+    """Report the selected costs and the optional check on tied groups."""
+    valid = read_rows(DATA / "valid.jsonl")
+    print("\nFit                  Steps Positive ties  Seconds  Sample  Valid")
+    runs = list(rates.items())
+    if (root / "valid-mixed-1e-5-42").exists():
+        runs.append(("mixed", "1e-5"))
+    for method, rate in runs:
+        for seed in SEEDS:
+            name = f"{method}-{rate}-{seed}"
+            fit = json.loads((root / name / "run.json").read_text())
+            groups = fit["groups"]
+            positive = sum(min(g["rewards"]) == max(g["rewards"]) > 0 for g in groups)
+            sampling = sum(g["rollout_seconds"] for g in groups)
+            result = evaluate(root, "valid", valid, name)
+            print(
+                f"{name:20} {fit['steps']:3d}      {positive:3d}         "
+                f"{fit['seconds']:5.1f}   {sampling:5.1f}  "
+                f"{fmean(t['reward'] for t in result):.5f}"
+            )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -132,6 +165,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     rates = report(args.root, "valid", None)
     print("Selected", rates)
+    fit_summary(args.root, rates)
     if args.test:
         report(args.root, "test", rates)
         report(args.root, "test", rates, retry=True)

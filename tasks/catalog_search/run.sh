@@ -22,6 +22,7 @@ fit() {
     name=$method-$rate-$seed
     set --
     if [ "$method" = imitate ]; then set -- --imitate-best; fi
+    if [ "$method" = mixed ]; then set -- --imitate-best mixed; fi
     pt grpo --train "$DATA/train.jsonl" --samples 4 --learning-rate "$rate" \
         --seed "$seed" --out "$OUT/$name" "$@"
     evaluate valid "$name" --adapter "$OUT/$name/adapter"
@@ -51,6 +52,9 @@ case "${1:-}" in
             done
         done
         ;;
+    ties)
+        for seed in 42 7 123; do fit mixed 1e-5 "$seed"; done
+        ;;
     test|retention)
         # Pass each method's selected rate after measuring all validation scores.
         grpo=${2:?GRPO learning rate} imitate=${3:?imitation learning rate}
@@ -68,5 +72,5 @@ case "${1:-}" in
             done
         done
         ;;
-    *) echo "Usage: $0 data|probe|validate|(test|retention) GRPO_RATE IMITATION_RATE" >&2; exit 2 ;;
+    *) echo "Usage: $0 data|probe|validate|ties|(test|retention) GRPO_RATE IMITATION_RATE" >&2; exit 2 ;;
 esac

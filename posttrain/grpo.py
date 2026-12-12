@@ -23,10 +23,12 @@ def check_rewards(rewards: Sequence[float]) -> None:
         raise ValueError("A group needs at least two finite rewards")
 
 
-def best_weights(rewards: Sequence[float]) -> list[float]:
+def best_weights(rewards: Sequence[float], *, mixed_only: bool = False) -> list[float]:
     """Supervised control. Average the losses of the best positive attempts."""
     check_rewards(rewards)
     best = max(rewards)
+    if mixed_only and min(rewards) == best:
+        return [0.0] * len(rewards)
     # update() divides by group size, even if we only imitate one attempt.
     scale = len(rewards) / rewards.count(best)
     return [scale if r == best and r > 0 else 0.0 for r in rewards]
@@ -102,8 +104,9 @@ def train(args) -> None:
         )
     model.eval()  # No dropout between sampling and scoring. Gradients still work.
     method = "sample" if args.sample_only else "grpo"
+    mixed_only = args.imitate_best == "mixed"
     if args.imitate_best:
-        method = "best-of-n-sft"
+        method = "best-of-n-sft-mixed" if mixed_only else "best-of-n-sft"
     order = random.Random(args.seed)
     out.mkdir(parents=True)
     groups = []
@@ -129,7 +132,9 @@ def train(args) -> None:
                 group = [actions(t) for t in traces]
                 rewards = [t["verdict"]["reward"] for t in traces]
                 weights = (
-                    best_weights(rewards) if args.imitate_best else advantages(rewards)
+                    best_weights(rewards, mixed_only=mixed_only)
+                    if args.imitate_best
+                    else advantages(rewards)
                 )
                 for attempt, (trace, weight) in enumerate(
                     zip(traces, weights, strict=True)
@@ -201,6 +206,6 @@ def train(args) -> None:
         },
     )
     if not steps and not args.sample_only:
-        reason = "No positive reward." if args.imitate_best else "All groups tied."
+        reason = "No winners selected." if args.imitate_best else "All groups tied."
         raise SystemExit(f"{reason} No adapter was trained.")
     print(f"{steps} updates in {elapsed:.1f} seconds")

@@ -37,6 +37,12 @@ Each cell is mean nDCG@10 on the same 56 validation requests. The shorter prompt
 
 Both methods use **1e-5** for the test. At the higher rate, supervised seed 42 sent the original set of query terms on all 56 validation requests. It returned the same products as literal search. Even at the selected rate, supervised seed 123 kept the original terms 49 times. Other seeds made different mistakes. I kept all three.
 
+## Did supervised updates on ties explain the difference?
+
+While inspecting validation results I found that 322 of the 614 supervised updates at the selected rate used groups with four equal positive scores. In 112 of those groups every attempt used the original terms. GRPO skips all ties. I added a diagnostic that keeps the supervised loss but skips every tie, including positive ones. Use 1e-5, the same three seeds, four samples and one pass. Compare the same 56 validation requests. This checks whether filtering alone helps in this setting. Once the weights change, later samples can also change. It cannot isolate the effect of a negative gradient on a fixed set of examples.
+
+I chose this check after validation, while the original test jobs were already running. Keep it separate from selection and testing. Do not select another rate, evaluate on the 160 test requests or replace any of the original results.
+
 ## Reproduce
 
 From the repository root, use `uv sync --locked` and prepare the merged checkpoint with `sh tasks/order_support/run_grpo.sh prepare` if it is absent. The data command downloads three public files into `run/wands` (about 96 MB). The other commands can run offline. Set `OUT` to an unused directory to repeat a run. Keep the same value between stages.
@@ -49,6 +55,7 @@ uv run --locked python -m tasks.catalog_search.report run/search
 sh tasks/catalog_search/run.sh test 1e-5 1e-5
 uv run --locked python -m tasks.catalog_search.report run/search --test
 sh tasks/catalog_search/run.sh retention 1e-5 1e-5
+sh tasks/catalog_search/run.sh ties
 ```
 
 The dataset comes from Chen et al., *WANDS: Dataset for Product Search Relevance Assessment*. The idea of using ranked results to train a keyword generator also appears in [QueStER](https://aclanthology.org/2026.findings-eacl.312/). The data, engine, reward and training budgets here differ from theirs.

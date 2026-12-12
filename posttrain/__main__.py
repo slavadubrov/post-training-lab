@@ -109,8 +109,10 @@ def main() -> None:
     mode = command.add_mutually_exclusive_group()
     mode.add_argument(
         "--imitate-best",
-        action="store_true",
-        help="use online supervised learning on the highest positive reward in each group",
+        nargs="?",
+        const="positive",
+        choices=("positive", "mixed"),
+        help="imitate the best positive attempts online. Use mixed to skip groups with equal rewards",
     )
     mode.add_argument(
         "--sample-only",

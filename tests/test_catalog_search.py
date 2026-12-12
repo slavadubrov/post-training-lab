@@ -68,6 +68,10 @@ class CatalogSearch(unittest.TestCase):
                 )
                 self.assertEqual(result["reward"], 0)
 
+    def test_skip_only_unanimous_groups(self):
+        self.assertEqual(grpo.best_weights([1, 1], mixed_only=True), [0, 0])
+        self.assertEqual(grpo.best_weights([1, 1, 0, 0], mixed_only=True), [2, 2, 0, 0])
+
     def test_supervised_control_shares_credit_only_between_best_positive_attempts(self):
         self.assertEqual(grpo.best_weights([0, 0.2, 0.1, 0]), [0, 4, 0, 0])
         self.assertEqual(grpo.best_weights([0.3, 0.3, 0.1, 0]), [2, 2, 0, 0])
@@ -79,6 +83,37 @@ class CatalogSearch(unittest.TestCase):
 
 
 class SearchComparison(unittest.TestCase):
+    def test_report_rejects_a_changed_result(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from posttrain.data import save_json, sha256, write_rows
+
+        request = {"id": "a", "turns": ["chair"]}
+        turn = {"user": "chair", "calls": [], "error": None, "reply": "chair"}
+        db = search.index([(1, "chair", "seating")])
+        self.addCleanup(db.close)
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(report, "DATA", Path(tmp)),
+            patch.object(search, "catalog", return_value=(db, {"a": {1: 3}})),
+        ):
+            root = Path(tmp)
+            data = root / "valid.jsonl"
+            out = root / "valid-start"
+            write_rows(data, [request])
+            save_json(out / "summary.json", {"data_sha256": sha256(data)})
+            verdict = search.grade(request, [turn])
+            trace = {"id": "a", "turns": [turn], "verdict": verdict}
+            write_rows(out / "traces.jsonl", [trace])
+            self.assertEqual(
+                report.evaluate(root, "valid", [request], "start"), [verdict]
+            )
+            verdict["reward"] = 0
+            write_rows(out / "traces.jsonl", [trace])
+            with self.assertRaisesRegex(ValueError, "cannot reproduce"):
+                report.evaluate(root, "valid", [request], "start")
+
     def test_select_by_mean_and_break_ties_by_lower_rate(self):
         scores = {
             ("grpo", "5e-5"): 0.6,
