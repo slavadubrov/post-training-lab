@@ -227,6 +227,19 @@ class GroupUpdates(unittest.TestCase):
             logits = model(input_ids=torch.tensor([[1, 2]])).logits[0, -1]
             return (logits[3] - logits[4]).item()
 
+        # At the sampling weights the clipped objective is zero, but its
+        # gradient need not be. Check the trainer against the ratio directly.
+        logp = model(input_ids=torch.tensor([[1, 2]])).logits[0, -1].log_softmax(0)
+        ratios = (logp[3:5] - logp[3:5].detach()).exp()
+        weights = torch.tensor([1.0, -1.0])
+        loss = -torch.minimum(ratios * weights, ratios.clamp(0.8, 1.2) * weights).mean()
+        self.assertEqual(loss.item(), 0.0)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, foreach=False)
+        expected = [
+            p.grad.clone() if p.grad is not None else None for p in model.parameters()
+        ]
+
         before = margin()
         grpo.update(
             model,
@@ -236,3 +249,5 @@ class GroupUpdates(unittest.TestCase):
             [1.0, -1.0],
         )
         self.assertGreater(margin(), before)
+        for parameter, reference in zip(model.parameters(), expected, strict=True):
+            torch.testing.assert_close(parameter.grad, reference)

@@ -90,9 +90,17 @@ case "${1:-}" in
         evaluate valid warm-grpo --adapter "$RUNS/warm-grpo/adapter"
         compare valid-warm-grpo valid-warm
         ;;
+    longer)
+        model grpo --train "$DATA/train.jsonl" --task "$TASK" --samples 4 --rank 8 \
+            --epochs 3 --learning-rate "$GRPO" --seed 42 --out "$RUNS/grpo-longer"
+        evaluate valid longer --adapter "$RUNS/grpo-longer/adapter"
+        compare valid-longer "valid-grpo-$GRPO-42"
+        ;;
     retention)
+        original valid start
         for name in "sft-$SFT-42" "grpo-$GRPO-42"; do
             original valid "$name" --adapter "$RUNS/$name/adapter"
+            compare "part1-valid-$name" part1-valid-start
         done
         ;;
     test)
@@ -110,5 +118,5 @@ case "${1:-}" in
                 --out "$RUNS/test-grpo-$GRPO-$seed/compare.json"
         done
         ;;
-    *) echo "Use prepare, probe, validation, examples, repeat, warm, retention or test." >&2; exit 2 ;;
+    *) echo "Use prepare, probe, validation, examples, repeat, warm, retention, longer or test." >&2; exit 2 ;;
 esac
