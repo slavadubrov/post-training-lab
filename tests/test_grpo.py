@@ -57,6 +57,30 @@ class RepeatOrders(unittest.TestCase):
         with self.assertRaises(AssertionError):
             audit_grpo.check(row, trace, Counter())
 
+    def test_audit_checks_tool_results_even_on_a_failed_attempt(self):
+        row = repeat.cases()["dev"][3]
+        trace = attempt(row, LIST, "UNKNOWN")
+        trace["messages"][3]["content"] = "{}"
+        trace["turns"][0]["calls"][0]["result"] = {}
+        with self.assertRaises(AssertionError):
+            audit_grpo.check(row, trace, Counter())
+
+    def test_truncated_lookups_are_not_executed(self):
+        row = repeat.cases()["dev"][3]
+        read = call("get_shipment", order_id=row["orders"][0]["order_id"])
+        outputs = iter(
+            [
+                {"text": LIST, "error": None},
+                {"text": read + read[:10], "error": "generation_token_limit"},
+            ]
+        )
+        trace = run_row(row, Task(repeat), lambda history: next(outputs))
+        counts = Counter()
+        audit_grpo.check(row, trace, counts)
+        self.assertEqual(counts["ambiguous_limit"], 1)
+        self.assertEqual(counts["premature"], 0)
+        self.assertEqual(counts["pass"], 0)
+
     def test_two_supported_records_still_fail_an_ambiguous_request(self):
         row = repeat.cases()["dev"][3]
         item = row["turns"][0].split()[-1].rstrip("?")

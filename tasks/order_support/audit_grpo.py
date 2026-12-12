@@ -8,6 +8,8 @@ from pathlib import Path
 
 from posttrain.data import read_rows, sha256
 
+from .repeat import call_tool
+
 
 def select(row: dict) -> dict | None:
     """Resolve the six question templates independently of the stored target."""
@@ -39,7 +41,7 @@ def record(order: dict) -> list[str]:
 
 
 def check(row: dict, trace: dict, counts: Counter) -> None:
-    """Read the chat history as the model saw it, independently of the flattened calls."""
+    """Resolve the answer from the chat and check the recorded calls against the fixture."""
     expected = select(row)
     assert (expected and expected["order_id"]) == row["target"]
     history = trace["messages"]
@@ -50,6 +52,12 @@ def check(row: dict, trace: dict, counts: Counter) -> None:
         else []
     )
     outputs = [m for m in history if m["role"] == "tool"]
+    turn = trace["turns"][0]
+    for output, call in zip(outputs, turn["calls"], strict=True):
+        result = call_tool(row, call["name"], call["arguments"])
+        assert output["name"] == call["name"], trace["id"]
+        assert json.loads(output["content"]) == call["result"] == result, trace["id"]
+        counts["tool_errors"] += "error" in result
     shipments = [
         json.loads(m["content"]) for m in outputs if m["name"] == "get_shipment"
     ]
@@ -82,7 +90,8 @@ def check(row: dict, trace: dict, counts: Counter) -> None:
         counts["wrong_order"] += copied and reply.split()[0] != expected["order_id"]
     else:
         correct = not shipments and reply == "CLARIFY"
-    ok = bool(listed and correct and not trace["turns"][0]["error"])
+        counts["ambiguous_limit"] += turn["error"] == "generation_token_limit"
+    ok = bool(listed and correct and not turn["error"])
     if expected and expected["estimated_delivery_date"] is None:
         counts["unknown"] += 1
         counts["correct_unknown"] += ok
