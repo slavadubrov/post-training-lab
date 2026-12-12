@@ -1,5 +1,45 @@
 # When does GRPO improve multi-step tool use?
 
+## What passed on new orders
+
+The test used frozen choices and one greedy attempt per question. [The training plan](https://github.com/slavadubrov/post-training-lab/blob/9c494e603284f3b30c68d88dad51f9caa10cf135/tasks/order_support/GRPO.md) sets the threshold. [The validation decision](https://github.com/slavadubrov/post-training-lab/blob/73ecceeb1b9557be864820f2c856bf40bef8754f/tasks/order_support/GRPO.md) fixes the prompt and the two learning rates. I ran the tests at [252f654](https://github.com/slavadubrov/post-training-lab/tree/252f654158a12a2c8cc35dbb5c3e85179ed953e1). Each test summary records the model, adapter, environment, code revision and data hash.
+
+Each row after the first compares the same 90 questions to the starting model. **Fixed** counts previous failures that now pass. **Broken** counts previous passes that now fail. The last two columns count questions among the 15 that required clarification. A read means the application actually ran a shipment lookup. A cut-off turn reached the token limit before the lookup could run.
+
+| Run | Passed / 90 | Fixed | Broken | Part 1 / 60 | Read / 15 | Cut off / 15 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Start](../../results/order_support/qwen3.5-4b/repeat/test-start/summary.json) | 61 | — | — | 60 | 1 | 5 |
+| [SFT, 42](../../results/order_support/qwen3.5-4b/repeat/test-sft-1e-4-42/compare.json) | 85 | 27 | 3 | 60 | 0 | 0 |
+| [SFT, 7](../../results/order_support/qwen3.5-4b/repeat/test-sft-1e-4-7/compare.json) | 84 | 27 | 4 | 58 | 0 | 0 |
+| [GRPO, 42](../../results/order_support/qwen3.5-4b/repeat/test-grpo-5e-5-42/compare.json) | 65 | 11 | 7 | 60 | 15 | 0 |
+| [GRPO, 7](../../results/order_support/qwen3.5-4b/repeat/test-grpo-5e-5-7/compare.json) | 65 | 5 | 1 | 60 | 0 | 15 |
+
+**No run met the target.** Continued SFT came closest, one or two passes short. For the same seed, GRPO passed three and four questions that SFT missed. It lost 23 that SFT passed in each comparison. That leaves GRPO 20 and 19 behind SFT. Fifteen of the extra SFT successes came from the clarification rule. On just the 75 requests with one correct order, SFT passed 70 and 69, GRPO passed 65 twice and the starting model passed 61.
+
+The repeated total of 65 hides variation. The two GRPO models shared 58 successes. Each passed seven questions the other failed. The SFT models shared 81 successes.
+
+### Which decisions changed?
+
+Each of the six request types has 15 questions. A missing estimate can occur in any of the five types with a known target, so the 26 missing estimates overlap the other counts. Each entry counts correct answers. Calls include all order lists and shipment reads.
+
+| Run | First | Latest | Single | Ambiguous | Before | After | Missing estimate / 26 | Calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Start | 10 | 15 | 15 | 0 | 9 | 12 | 24 | 166 |
+| SFT, 42 | 15 | 14 | 15 | 15 | 14 | 12 | 25 | 165 |
+| SFT, 7 | 15 | 15 | 15 | 15 | 15 | 9 | 22 | 165 |
+| GRPO, 42 | 14 | 14 | 15 | 0 | 14 | 8 | 22 | 180 |
+| GRPO, 7 | 12 | 15 | 15 | 0 | 10 | 13 | 24 | 167 |
+
+All 450 attempts listed the orders. All 843 executed calls returned a valid tool result. None of the three-field answer records lacked matching shipment evidence. The starting model still copied the wrong purchase on 14 questions with a unique target. The two SFT runs did so five and six times, and both GRPO runs did so ten times.
+
+Two [attempts with seed 7](../../results/order_support/qwen3.5-4b/repeat/test-grpo-5e-5-7/traces.jsonl) show why checking for a particular sequence of calls would lose information. In `test-before-012` the model read the two pen shipments from before April 4 and returned the earlier one even though it had also fetched the right one. In `test-after-023` it read two shipments and answered correctly. Both sequences are legal. Only the second answer passes.
+
+Ambiguous requests expose a difference between the model and the application. The starting model asked nine clarification questions in prose. Five more turns reached the 96-token limit and one fetched a shipment. Both SFT adapters returned the required one-word command all 15 times. With seed 42, GRPO selected one shipment on every ambiguous request. With seed 7 it began calls for all three matching purchases on all 15. Each turn contained two complete calls and part of the third. The [application](../../posttrain/rollout.py) rejects the whole turn before executing any call. Counting executed reads alone misses all 15 attempts to fetch a shipment.
+
+The different tasks also expose different mistakes. In [the two earlier conversations that SFT with seed 7 lost](../../results/order_support/qwen3.5-4b/repeat/part1-test-sft-1e-4-7/compare.json), the model stated that the carrier had supplied no date after a timeout (`u23-timeout`) and returned two dates when it should have asked which order the customer wanted (`u38-ambiguous`). The earlier grader marked the timeout error as critical. Neither seed saw a tool failure in the new training examples. Both GRPO runs kept all 60 earlier conversations correct.
+
+A second program resolved the questions from their text and checked 2,946 complete attempts on the repeat-purchase task against the recorded chats. It agreed with every reward. Replaying all 6,356 tool results against their fixtures also matched, including those in the 240 attempts from the interrupted run. This checks internal consistency on a small synthetic task. There was no human review panel. The audit cannot find a mistaken product requirement shared by the two checks.
+
 ## Decision before training
 
 Start from the merged rank-1 SFT checkpoint of Part 1. Its model file has SHA-256 `a1237b104b7024b54ba33d08bb41c12961342d41c69a78ca1d97e4c70c469e3a` on this Mac. Neither method sees the Part 2 adapter. The prompt, tool results and final record format are identical across training methods.
@@ -35,6 +75,24 @@ I selected the original prompt, SFT at 1e-4 and GRPO at 5e-5. The higher rate wo
 
 The supervised repeat passed 34/36, fixing 13 and breaking none. The GRPO repeat passed 23/36, fixing two and breaking none. Both GRPO models read shipments on all six ambiguous questions. With seed 7, 43 questions produced four passes and 21 produced four failures during training. That left just eight updates. Seed 42 gave 21 updates, even though its sampled success count was lower (174/288 against 191/288). These counts measure attempts as the policy changes. Validation uses the final model. Changing the seed also changes adapter initialization, example order and sampling.
 
+Here are the training attempts in the order each selected GRPO run generated them. Each row covers 12 questions with four samples each. An update requires at least one success and one failure on the same question. For example, seed 42 spent 121 seconds sampling the last 12 questions and got no update. Each row has different questions, so a change between rows cannot measure improvement on a fixed task.
+
+| Groups | Passes / 48, seed 42 | Updates | Passes / 48, seed 7 | Updates |
+| --- | ---: | ---: | ---: | ---: |
+| 1–12 | 33 | 4 | 27 | 1 |
+| 13–24 | 20 | 5 | 38 | 1 |
+| 25–36 | 23 | 5 | 31 | 3 |
+| 37–48 | 29 | 5 | 32 | 2 |
+| 49–60 | 37 | 2 | 28 | 0 |
+| 61–72 | 32 | 0 | 35 | 1 |
+
+### How to interpret the earlier grades
+
+The initial comparison on the [72 original validation conversations](../../results/order_support/qwen3.5-4b/repeat/part1-valid-start) uses the Part 1 prompt, grader and 192-token limit. In a fresh evaluation the starting weights passed 71/72, with the same 72 conversations as the earlier run in Part 2. The SFT adapter passed all 72. [GRPO](../../results/order_support/qwen3.5-4b/repeat/part1-valid-grpo-5e-5-42) passed 70. Two cases need a closer look.
+
+- In `t22-no_match` the customer asked about a door bell. The assistant offered an estimate for a door stop. The estimate matches that shipment, but it does not answer the request.
+- In `s56-ambiguous` the assistant looked up both shipments and gave both answers. It missed the required clarification. The old grader also flagged its statement that the carrier had given no estimate for the paint tray. The tool actually returned a null estimate for that item. [The sentence splitter](grading.py) separates the clause after "but" from the item it refers to. This is a false error label on an already failing case. I kept the original grader and all of its recorded labels for comparison.
+
 ## Read the saved attempts
 
 [Run records and conversations](../../results/order_support/qwen3.5-4b/repeat) are in Git. The model weights and adapters stay local. From the repository root, this audit uses only the Python standard library.
@@ -47,7 +105,7 @@ python3 -m tasks.order_support.audit_grpo "$runs"/dev-* "$runs"/valid-* "$runs"/
 
 Open [the cutoff attempts](../../results/order_support/qwen3.5-4b/repeat/dev-cutoff/traces.jsonl) and search for `dev-before-008`. The user wants the last kettle bought before February 12. Three attempts pick February 1 and copy `ORD-32291 shipped 2027-02-25`. Only the second picks February 11 and returns `ORD-12042 shipped UNKNOWN`. With a mean of 0.25 and a population standard deviation of about 0.433, the winner receives +1.732 and the three failures get −0.577 each.
 
-The [fixture generator and grading rule](repeat.py) use the requested item and the hidden target. The target never enters the prompt or a tool response as a label. A list and shipment call generated together fail because the model chose the ID before it saw the list. The [audit](audit_grpo.py) separately resolves the request from its text and dates. It reads the tool responses in chat history, checks the recorded verdict and reward, and recomputes group sizes and token totals. `copied` counts exact records from any returned shipment. `wrong_order` counts those for a different order on resolved requests. `records` counts individual lines with three fields starting with `ORD-`. `unsupported` counts those lines that do not match any returned shipment. A reply with two supported records still fails the one-record interface. These two counts exclude claims in free prose. `premature` counts ambiguous cases with shipment calls.
+The [fixture generator and grading rule](repeat.py) use the requested item and the hidden target. The target never enters the prompt or a tool response as a label. A list and shipment call generated together fail because the model chose the ID before it saw the list. The [audit](audit_grpo.py) separately resolves the request from its text and dates. It reads responses from the saved chats, replays the fixture calls, checks the recorded verdict and reward, and recomputes group sizes and token totals. `copied` counts exact records from any returned shipment. `wrong_order` counts those for a different order on resolved requests. `records` counts individual lines with three fields starting with `ORD-`. `unsupported` counts those lines that do not match any returned shipment. A reply with two supported records still fails the one-record interface. These two counts exclude claims in free prose. `premature` counts ambiguous cases with executed shipment calls. `ambiguous_limit` counts those where the model ran out of tokens. `tool_errors` counts executed calls that returned an error.
 
 The development probes cost 48 attempts each. The 12 simple questions yielded nine groups with four successes and three with four failures. None could teach the policy from within-group differences. Of the 12 questions with a cutoff, four groups had four successes, three had four failures and five were mixed. Grading only whether the reply matched a returned shipment would have passed 46 attempts. Nineteen of those used the wrong order. The full rule passed 27.
 
@@ -100,3 +158,33 @@ The short SFT run took 14.7 seconds. I merged the adapter into the starting mode
 - **After GRPO**, the model still passed 31/36. [The paired comparison](../../results/order_support/qwen3.5-4b/repeat/valid-warm-grpo/compare.json) shows that it now picked the correct vase for `valid-013` but switched from the right pan to an earlier one on `valid-before-008`. The models agreed on 30 successes and four failures.
 
 The `longer` diagnostic tests whether one pass gave GRPO too few updates. The selected seed 42 run made 21 updates, while supervised training took 72. I chose three passes over the original 72 questions with the selected GRPO learning rate and seed 42. Every pass samples four fresh attempts per question. This increases the sampling budget to 864 attempts. The number of updates still depends on the outcomes. This run uses validation only.
+
+The first 288 attempts of the [three-pass run](../../results/order_support/qwen3.5-4b/repeat/grpo-longer) reproduced every generated token ID and verdict of the selected one-pass run. Passes two and three accumulated just seven new updates. Validation fell from 26/36 to 25/36, with one new error (`valid-after-005`) and no fixes. There was no success on the 144 ambiguous attempts.
+
+| Pass | Attempts passed out of 288 | All four passed | All four failed | Updates |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 174 | 32 | 19 | 21 |
+| 2 | 198 | 48 | 20 | 4 |
+| 3 | 212 | 51 | 18 | 3 |
+
+## Mac time and memory
+
+These are elapsed seconds on one M5 Max with 64 GB of shared memory using PyTorch 2.15.0 on MPS, bfloat16, Transformers 5.24.1 and PEFT 0.22.0. Each adapter trains 16,232,448 parameters. GRPO samples one attempt at a time. The rollout column includes inference, tools and grading. Sampling on ties is part of that column. The total includes sampling, scoring with gradients, optimizer steps, logging and cache management. SFT has no rollout phase. These numbers exclude model loading, merging, saving weights and separate evaluations.
+
+| Run | Attempts or SFT rows | Generated tokens | Updates | Rollout s | Of which ties | Total s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SFT 2e-5, seed 42](../../results/order_support/qwen3.5-4b/repeat/sft-2e-5-42/run.json) | 72 | — | 72 | — | — | 83.0 |
+| [SFT 1e-4, seed 42](../../results/order_support/qwen3.5-4b/repeat/sft-1e-4-42/run.json) | 72 | — | 72 | — | — | 80.9 |
+| [SFT 1e-4, seed 7](../../results/order_support/qwen3.5-4b/repeat/sft-1e-4-7/run.json) | 72 | — | 72 | — | — | 81.0 |
+| [GRPO 1e-5, seed 42](../../results/order_support/qwen3.5-4b/repeat/grpo-1e-5-42/run.json) | 288 | 20,771 | 20 | 816.4 | 583.7 | 950.5 |
+| [GRPO 5e-5, seed 42](../../results/order_support/qwen3.5-4b/repeat/grpo-5e-5-42/run.json) | 288 | 19,740 | 21 | 765.3 | 530.8 | 917.1 |
+| [GRPO 5e-5, seed 7](../../results/order_support/qwen3.5-4b/repeat/grpo-5e-5-7/run.json) | 288 | 21,105 | 8 | 919.8 | 812.1 | 975.6 |
+| [Short SFT](../../results/order_support/qwen3.5-4b/repeat/warm/run.json) | 12 | — | 12 | — | — | 14.7 |
+| [GRPO after short SFT](../../results/order_support/qwen3.5-4b/repeat/warm-grpo/run.json) | 240 | 11,768 | 7 | 564.1 | 505.0 | 604.4 |
+| [GRPO over three passes](../../results/order_support/qwen3.5-4b/repeat/grpo-longer/run.json) | 864 | 57,530 | 28 | 2,413.3 | 2,040.7 | 2,650.6 |
+
+Across the five completed GRPO fits, 1,968 attempts produced 130,914 tokens and 84 updates. These include the repeated first pass. The loops took 6,098 seconds and spent 5,479 seconds collecting samples, 4,472 of them on ties. The four SFT fits took 260 seconds. The selected GRPO recipe cost about 11 to 12 times as much training time as its SFT control. The synthetic fixtures supply demonstrations cheaply. The comparison would change if a person had to write them.
+
+Among complete fits, the largest Metal driver allocation observed at a group boundary was 32.52 GiB. Immediately after releasing the cache the largest recorded value was 8.70 GiB. The longest single generation input and output together occupied 1,254 tokens. Neither allocator readings nor wall time measure electricity, GPU utilization or the memory required on a different device.
+
+The 96 initial development attempts took 230 seconds and the confirmation runs took another 230. A separate greedy check of the first 12 cases took 31 seconds. The interrupted run adds roughly 21 minutes, including the 699 seconds of sampling. I excluded it from the table because it did not finish. Greedy validation covered 648 conversations across both tasks and took 1,524 seconds summed over the traces. Greedy testing took 1,727 seconds for 750 conversations, including all 300 earlier-task checks. Summing the completed loops, probes and evaluations gives about 10,100 seconds of work on the Mac before adding the interrupted run.

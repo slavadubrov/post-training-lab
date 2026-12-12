@@ -306,6 +306,8 @@ Which one to use: on a Mac, Unsloth MLX for a plain DPO run. TRL when the run ne
 
 The same SFT checkpoint now has to select an order by purchase date, recognize an ambiguous request and distinguish a missing estimate from a missing lookup. [The comparison](tasks/order_support/GRPO.md) includes prompt changes, further SFT, GRPO, a repeat with another seed and a check on the earlier task.
 
+On 90 new questions, the original model passed 61. Continued SFT passed 85 and 84 with two seeds. GRPO passed 65 with both seeds, cost 11 to 12 times as much training time, and failed all 15 ambiguous requests both times. On the earlier 60 conversations, both GRPO models and the first SFT model kept all 60 correct. The second SFT model missed two. No run met the target of 86/90 with no premature reads and no losses on the earlier task.
+
 ## Limits
 
 - Tested on Apple Silicon only. The NVIDIA path uses the same code. `--four-bit` and `--full` have unit tests on a small random model and no run on a real one.
