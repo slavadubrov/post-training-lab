@@ -51,15 +51,22 @@ case "${1:-}" in
             done
         done
         ;;
-    test)
+    test|retention)
         # Pass each method's selected rate after measuring all validation scores.
         grpo=${2:?GRPO learning rate} imitate=${3:?imitation learning rate}
-        evaluate test start
+        if [ "$1" = test ]; then evaluate test start; fi
         for seed in 42 7 123; do
             for name in "grpo-$grpo-$seed" "imitate-$imitate-$seed"; do
-                evaluate test "$name" --adapter "$OUT/$name/adapter"
+                if [ "$1" = test ]; then
+                    evaluate test "$name" --adapter "$OUT/$name/adapter"
+                else
+                    uv run --locked python -m posttrain eval --model "$START" \
+                        --template-args '{"enable_thinking": false}' --task tasks.order_support \
+                        --data data/order_support/test.jsonl --adapter "$OUT/$name/adapter" \
+                        --out "$OUT/part1-$name"
+                fi
             done
         done
         ;;
-    *) echo "Usage: $0 data|probe|validate|test GRPO_RATE IMITATION_RATE" >&2; exit 2 ;;
+    *) echo "Usage: $0 data|probe|validate|(test|retention) GRPO_RATE IMITATION_RATE" >&2; exit 2 ;;
 esac

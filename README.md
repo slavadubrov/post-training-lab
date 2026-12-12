@@ -4,7 +4,7 @@ Code for the series "Post-training an open language model". It trains a released
 
 - It works with any Hugging Face chat model that has a chat template.
 - It works with any task. A task is your data in JSON lines, plus an optional Python file that runs your tools and grades answers.
-- Parts 1–3 cover supervised fine-tuning (SFT), direct preference optimization (DPO) and group relative policy optimization (GRPO). [Part 3](tasks/order_support/GRPO.md) compares GRPO with more demonstrations on repeat purchases.
+- Parts 1–3 cover supervised fine-tuning (SFT), direct preference optimization (DPO) and group relative policy optimization (GRPO). [Part 3](tasks/order_support/GRPO.md) compares GRPO with more demonstrations on repeat purchases. [A second experiment](tasks/catalog_search/README.md) asks what happens when you know which products are relevant but have no reference search query.
 
 [`tasks/order_support`](tasks/order_support) is the worked example from the series: an assistant that answers delivery questions with two lookup tools. Its data, grader and the saved outputs of every run are in this repository.
 
@@ -161,6 +161,8 @@ uv run python -m posttrain grpo --model run/sft-model --task my_task.py \
 ```
 
 Look at the reward lists in `run/probe/run.json` before training. Equal rewards give no comparison. The trainer skips those groups and saves no adapter if every group ties. It samples four times per question by default and makes one update per mixed group, with no KL penalty or reuse of old samples. The defaults are rank 8, learning rate 1e-5, one epoch and 96 generated tokens per assistant message. Use `eval --adapter run/grpo/adapter` on new questions with the same model, task and generation limit. See the [experiment and saved traces](tasks/order_support/GRPO.md) for a complete example.
+
+If you can grade the results but lack demonstrations, try `--imitate-best` as a supervised control on the same sampling budget. It trains on the highest positive reward in each fresh group, averaging tied winners. Groups without a positive reward give no update. [The catalog example](tasks/catalog_search/README.md) compares both methods with sending the original request directly to search.
 
 ### Settings for SFT and evaluation
 

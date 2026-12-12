@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from posttrain import grpo
 from tasks import catalog_search as search
+from tasks.catalog_search import report
 
 
 class CatalogSearch(unittest.TestCase):
@@ -75,3 +76,42 @@ class CatalogSearch(unittest.TestCase):
         for bad in ([1], [1, math.inf]):
             with self.assertRaises(ValueError):
                 grpo.best_weights(bad)
+
+
+class SearchComparison(unittest.TestCase):
+    def test_select_by_mean_and_break_ties_by_lower_rate(self):
+        scores = {
+            ("grpo", "5e-5"): 0.6,
+            ("grpo", "1e-5"): 0.5,
+            ("imitate", "1e-5"): 0.5,
+            ("imitate", "5e-5"): 0.5,
+        }
+        self.assertEqual(report.select(scores), {"grpo": "5e-5", "imitate": "1e-5"})
+
+    def test_retries_observe_inventory_only(self):
+        miss = {"products": []}
+        bad = {"products": [3], "reward": 0}
+        good = {"products": [2], "reward": 1}
+        self.assertEqual(report.retry_empty([bad, miss], [good, good]), [bad, good])
+        with self.assertRaises(ValueError):
+            report.retry_empty([bad], [])
+
+    def test_trim_stops_at_nonempty_hits_or_five_dropped_words(self):
+        db = search.index([(1, "oak chair", "chairs"), (2, "blue desk", "desks")])
+        self.addCleanup(db.close)
+        labels = {"a": {1: 0, 2: 3}}
+        rows = [
+            {"id": "a", "turns": [q]}
+            for q in ["oak chair blue desk", "oak chair", "bad", "a b c d e f desk"]
+        ]
+        literal = [search.score(db, labels["a"], r["turns"][0]) for r in rows]
+        front, calls = report.trim_words(db, labels, rows, literal, front=True)
+        self.assertEqual([x["products"] for x in front], [[2], [1], [], []])
+        self.assertEqual(calls, 7)
+        back, _ = report.trim_words(db, labels, rows, literal, front=False)
+        self.assertEqual(back[0]["products"], [1])
+
+    def test_paired_differences_resample_whole_queries(self):
+        self.assertEqual(report.paired([1.0, 0.75], [0.5, 0.25]), (0.5, 0.5, 0.5))
+        with self.assertRaises(ValueError):
+            report.paired([1.0], [])

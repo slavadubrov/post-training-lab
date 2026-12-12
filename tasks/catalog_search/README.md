@@ -16,6 +16,27 @@ The model writes one string. The application sends it to a fixed local search en
 - For each method select 1e-5 or 5e-5 by mean validation nDCG@10 over seeds 42, 7 and 123. Break ties in favor of the smaller rate. Use the same three seeds at test. Greedy evaluation gets one try. Report every validation fit and every selected test run. Count sampling, search and updates in fit time. Exclude loading and evaluation.
 - Compare each method with the other, the prompt and both engine settings. Average the three scores per query before paired resampling. Use 10,000 bootstrap samples of the 160 test queries with seed 58 for 95% percentile intervals. These intervals describe query variation for the fitted adapters. Show training variation separately. Call an advantage over a control clear only if the interval excludes zero and the average difference is positive. Report exact first hits, empty lists and unjudged hits as checks against misleading gains.
 
+## Additional checks chosen during validation
+
+The first validation run produced far fewer empty lists but also one fewer exact first result. If the customer's original query already worked, should the application have changed it? I added a simulation using the same greedy results. Keep the original ranking whenever a literal search returns at least one product, even an irrelevant one. Only the application knows that the result list is empty. The model still gets just the request and its instruction. On those empty searches compare the same models and a retry that allows any word.
+
+I also tried two options inspired by [Algolia's retry settings](https://www.algolia.com/doc/api-reference/api-parameters/removeWordsIfNoResults). Remove the first word, or the last word, and repeat until the search returns something, the query has one word left or five words have been removed. Count every extra search. All of these tests use the same local SQLite index. The endpoint never supplies relevance judgments to choose a retry.
+
+Finally, check the selected adapters on the 60 earlier Part 1 conversations with their original evaluator and 192-token limit. A service can use a separate adapter for each task. This test measures what would happen if the search adapter also had to answer delivery questions. The earlier cases are a regression check only. Neither diagnostic changes the search method, its learning rate or the original test.
+
+## Validation choice before testing
+
+Each cell is mean nDCG@10 on the same 56 validation requests. The shorter prompt alone scored 0.3237. The original keywords scored 0.3566 with all terms required and 0.7264 with any term allowed. Changing the engine is a serious alternative here.
+
+| Training | Rate | Seed 42 | Seed 7 | Seed 123 | Mean |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GRPO | 1e-5 | 0.5078 | 0.5242 | 0.4585 | 0.4968 |
+| GRPO | 5e-5 | 0.4925 | 0.4746 | 0.4667 | 0.4779 |
+| Best-of-four SFT | 1e-5 | 0.4920 | 0.5064 | 0.3877 | 0.4620 |
+| Best-of-four SFT | 5e-5 | 0.3566 | 0.4348 | 0.3951 | 0.3955 |
+
+Both methods use **1e-5** for the test. At the higher rate, supervised seed 42 sent the original set of query terms on all 56 validation requests. It returned the same products as literal search. Even at the selected rate, supervised seed 123 kept the original terms 49 times. Other seeds made different mistakes. I kept all three.
+
 ## Reproduce
 
 From the repository root, use `uv sync --locked` and prepare the merged checkpoint with `sh tasks/order_support/run_grpo.sh prepare` if it is absent. The data command downloads three public files into `run/wands` (about 96 MB). The other commands can run offline. Set `OUT` to an unused directory to repeat a run. Keep the same value between stages.
@@ -24,6 +45,10 @@ From the repository root, use `uv sync --locked` and prepare the merged checkpoi
 sh tasks/catalog_search/run.sh data
 sh tasks/catalog_search/run.sh probe
 sh tasks/catalog_search/run.sh validate
+uv run --locked python -m tasks.catalog_search.report run/search
+sh tasks/catalog_search/run.sh test 1e-5 1e-5
+uv run --locked python -m tasks.catalog_search.report run/search --test
+sh tasks/catalog_search/run.sh retention 1e-5 1e-5
 ```
 
 The dataset comes from Chen et al., *WANDS: Dataset for Product Search Relevance Assessment*. The idea of using ranked results to train a keyword generator also appears in [QueStER](https://aclanthology.org/2026.findings-eacl.312/). The data, engine, reward and training budgets here differ from theirs.
