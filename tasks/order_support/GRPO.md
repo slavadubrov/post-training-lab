@@ -1,0 +1,17 @@
+# When does GRPO improve multi-step tool use?
+
+## Decision before training
+
+Start from the merged rank-1 SFT checkpoint of Part 1. Its model file has SHA-256 `a1237b104b7024b54ba33d08bb41c12961342d41c69a78ca1d97e4c70c469e3a` on this Mac. Neither method sees the Part 2 adapter. The prompt, tool results and final record format are identical across training methods.
+
+Each attempt starts a new conversation against the same read-only orders. Only the application knows the target. An accepted answer either asks for clarification before any shipment read or gives the selected order ID, the status and the estimate (UNKNOWN for null) after retrieving the record. A downstream application would render the response. We do not grade prose. Extra reads of the signed-in customer's orders are allowed on resolved requests. Inspect the call counts as a separate cost.
+
+Use the 12 simple development cases and 12 cutoff cases for sampling checks. The first 12 produced no reward variation in four attempts apiece, so I added the cutoff cases. Never fit these development rows. The synthetic training, validation and test sets contain 72, 36 and 90 distinct customer fixtures. Each set has equal numbers of six question types. The test changes the items, wording, month and number of orders. Each ID belongs to one fixture. Repeated templates limit what these counts tell us about real support requests.
+
+1. Evaluate the original prompt and a prompt with an explicit counting rule. Use one greedy attempt per fixture, no thinking, at most 96 generated tokens per assistant turn. Choose on validation, breaking ties in favor of the original.
+2. Train a fresh rank-8 all-linear LoRA adapter for each method and learning rate. Use seed 42, one pass over the same shuffled training questions. SFT gets one reference trajectory per question. Try 2e-5 and 1e-4. GRPO gets four independent attempts per question at temperature one. Try 1e-5 and 5e-5. Use the same binary reward on every assistant action. Skip tied groups, including the optimizer step. Log all sampling time, generated tokens and updates. Compare costs directly because the two methods use different amounts of compute.
+3. Pick each method's highest validation pass count. Break ties by fewer premature reads and then lower learning rate. Repeat the selected recipe with seed 7. If a method fails systematically, record the failure, try a change using validation only and report it separately from this comparison.
+4. Freeze the choices before generating test responses. Run the selected prompt, both training methods and their repeat seeds on the same 90 new fixtures. Check for regressions on the 60 earlier Part 1 conversations with their original prompt and limits. Count paired fixes and regressions, successes by question type and unsupported records. The earlier suite has already informed Part 1.
+5. For this demonstration, prefer the cheapest method reaching 86/90 (at least 95%) with no premature reads on ambiguous cases and no loss on the original 60. To justify GRPO over SFT, require at least five additional passes on the new cases for both seeds as well. A small gain on this synthetic sample would need a larger independent test.
+
+Report verifier mistakes separately from model mistakes. Use controlled positive and negative traces, and check the recorded calls and answers against the fixtures. This is a programmatic audit. No human panel has labelled the data.

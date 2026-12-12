@@ -21,6 +21,8 @@ def cast(calls: list[dict], tools: list[dict] | None) -> list[dict]:
         for tool in tools or []
     }
     for call in calls:
+        if not isinstance(call["name"], str) or not isinstance(call["arguments"], dict):
+            raise TypeError("Invalid tool name or arguments")
         for key, value in call["arguments"].items():
             declared = schemas.get(call["name"], {}).get(key, {}).get("type")
             if isinstance(value, str) and declared not in (None, "string"):
@@ -67,6 +69,7 @@ def responder(
     template_args: dict | None = None,
     max_new_tokens: int = 192,
     temperature: float = 0.0,
+    on_policy: bool = False,
 ) -> Callable[[list[dict]], dict]:
     """Return a function that writes the next assistant message for a list of messages.
 
@@ -93,6 +96,16 @@ def responder(
             if temperature > 0
             else {"do_sample": False}
         )
+        if on_policy:
+            # The gradient uses the model's unfiltered token probabilities.
+            sampling = {
+                "do_sample": True,
+                "temperature": 1.0,
+                "top_k": 0,
+                "top_p": 1.0,
+                "min_p": 0.0,
+                "typical_p": 1.0,
+            }
         with torch.inference_mode():
             output = model.generate(
                 **batch,
@@ -114,6 +127,8 @@ def responder(
             "input_tokens": length,
             "error": None if stopped else "generation_token_limit",
         }
+        if on_policy:
+            result["prompt_ids"] = batch["input_ids"][0].tolist()
         if getattr(tokenizer, "response_template", None):
             # The tokenizer knows this model's output format.
             message = tokenizer.parse_response(
@@ -127,7 +142,7 @@ def responder(
             try:
                 content, calls = parse(result["text"])
                 result["parsed"] = (content, cast(calls, tools))
-            except ValueError as exc:
+            except (ValueError, TypeError) as exc:
                 result["error"] = result["error"] or f"malformed_output: {exc}"
         return result
 

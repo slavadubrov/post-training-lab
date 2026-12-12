@@ -9,6 +9,7 @@
     python -m posttrain merge    --model MODEL --adapter run/sft/adapter --out run/sft-model
     python -m posttrain sample   --model MODEL --data prompts.jsonl --samples 4 --temperature 0.8 --out replies.jsonl
     python -m posttrain dpo      --model run/sft-model --pairs pairs.jsonl --valid valid-pairs.jsonl --out run/dpo
+    python -m posttrain grpo     --model run/sft-model --task my_task.py --train cases.jsonl --out run/grpo
     python -m posttrain margins  --model run/sft-model --adapter run/dpo/adapter --pairs valid-pairs.jsonl --out margins.json
 
 The README describes the data format, tasks and every setting.
@@ -17,7 +18,7 @@ The README describes the data format, tasks and every setting.
 import argparse
 import json
 
-from . import dpo, evaluate, models, sft
+from . import dpo, evaluate, grpo, models, sft
 
 
 def main() -> None:
@@ -98,6 +99,25 @@ def main() -> None:
         command.add_argument("--variant", help="a prompt variant the task defines")
         command.add_argument("--max-new-tokens", type=int, default=192)
         command.add_argument("--out", required=True)
+
+    command = model_command(
+        "grpo", grpo.train, "compare sampled trajectories within each group"
+    )
+    command.add_argument("--train", required=True)
+    command.add_argument("--task", required=True)
+    command.add_argument("--samples", type=int, default=4)
+    command.add_argument(
+        "--sample-only",
+        action="store_true",
+        help="measure reward variation without updates",
+    )
+    command.add_argument("--rank", type=int, default=8)
+    command.add_argument("--target-modules", nargs="+", default=["all-linear"])
+    command.add_argument("--learning-rate", type=float, default=1e-5)
+    command.add_argument("--max-new-tokens", type=int, default=96)
+    command.add_argument("--epochs", type=int, default=1)
+    command.add_argument("--seed", type=int, default=42)
+    command.add_argument("--out", required=True)
 
     command = model_command("merge", models.merge, "save a model with an adapter added")
     command.add_argument("--adapter", required=True)

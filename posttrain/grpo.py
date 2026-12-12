@@ -1,0 +1,161 @@
+"""On-policy GRPO. Use each group once, before the sampling policy changes."""
+
+import json
+import math
+import random
+import time
+from collections.abc import Sequence
+from pathlib import Path
+from statistics import fmean, pstdev
+
+from .data import read_rows, save_json, sha256
+from .dpo import log_prob
+from .encode import IGNORE
+from .models import add_lora, load, trainable
+from .rollout import responder, run_row
+from .sft import Example
+from .tasks import load_task
+
+
+def advantages(rewards: Sequence[float]) -> list[float]:
+    if len(rewards) < 2 or not all(math.isfinite(r) for r in rewards):
+        raise ValueError("A group needs at least two finite rewards")
+    mean, std = fmean(rewards), pstdev(rewards)
+    return [(r - mean) / std if std else 0.0 for r in rewards]
+
+
+def actions(trace: dict) -> list[Example]:
+    """Score sampled IDs, including malformed actions. Never reconstruct them from parsed text."""
+    examples = []
+    for turn in trace["turns"]:
+        for generation in turn["generations"]:
+            prefix, ids = generation.pop("prompt_ids"), generation["ids"]
+            examples.append((prefix + ids, [IGNORE] * len(prefix) + ids))
+    return examples
+
+
+def update(
+    model, device, optimizer, group: list[list[Example]], weights: list[float]
+) -> float:
+    import torch
+
+    optimizer.zero_grad(set_to_none=True)
+    for trajectory, advantage in zip(group, weights, strict=True):
+        tokens = sum(label != IGNORE for _, labels in trajectory for label in labels)
+        # At the sampling weights the probability ratio is one. Its gradient is
+        # grad(log p). Accumulate one turn at a time to bound activation memory.
+        for example in trajectory:
+            loss = -advantage * log_prob(model, device, example) / (len(group) * tokens)
+            loss.backward()
+    norm = torch.nn.utils.clip_grad_norm_(
+        trainable(model), 1.0, error_if_nonfinite=True, foreach=False
+    )
+    optimizer.step()
+    return norm.item()
+
+
+def train(args) -> None:
+    import torch
+    from transformers import set_seed
+
+    if args.samples < 2 or args.max_new_tokens < 1:
+        raise SystemExit("Use at least two samples and a positive generation limit")
+    if args.rank < 1 or not 0 < args.learning_rate < math.inf or args.epochs < 1:
+        raise SystemExit("Use a positive rank, learning rate and epoch count")
+    rows = read_rows(args.train)
+    task = load_task(args.task)
+    out = Path(args.out)
+    if out.exists():
+        raise SystemExit(f"{out} already exists. Choose a new --out.")
+    tokenizer, model, info = load(
+        args.model, args.device, revision=args.revision, four_bit=args.four_bit
+    )
+    set_seed(args.seed)
+    device = info["device"]
+    optimizer = None
+    if not args.sample_only:
+        model = add_lora(model, args.rank, args.target_modules)
+        optimizer = torch.optim.AdamW(
+            trainable(model), lr=args.learning_rate, weight_decay=0.0, foreach=False
+        )
+    model.eval()  # No dropout between sampling and scoring. Gradients still work.
+    order = random.Random(args.seed)
+    out.mkdir(parents=True)
+    groups = []
+    started = time.perf_counter()
+    with (out / "traces.jsonl").open("w") as stream:
+        for epoch in range(args.epochs):
+            batch = rows.copy()
+            order.shuffle(batch)
+            for row in batch:
+                respond = responder(
+                    tokenizer,
+                    model,
+                    device,
+                    tools=task.tools(row),
+                    template_args=args.template_args,
+                    max_new_tokens=args.max_new_tokens,
+                    temperature=1.0,
+                    on_policy=True,
+                )
+                sampled = time.perf_counter()
+                traces = [run_row(row, task, respond) for _ in range(args.samples)]
+                seconds = time.perf_counter() - sampled
+                group = [actions(t) for t in traces]
+                rewards = [t["verdict"]["reward"] for t in traces]
+                weights = advantages(rewards)
+                for attempt, (trace, weight) in enumerate(
+                    zip(traces, weights, strict=True)
+                ):
+                    trace.update(epoch=epoch + 1, attempt=attempt, advantage=weight)
+                    stream.write(json.dumps(trace, ensure_ascii=False) + "\n")
+                stream.flush()
+                before = time.perf_counter()
+                norm = None
+                if optimizer is not None and any(weights):
+                    norm = update(model, device, optimizer, group, weights)
+                groups.append(
+                    {
+                        "id": row["id"],
+                        "epoch": epoch + 1,
+                        "rewards": rewards,
+                        "grad_norm": norm,
+                        "rollout_seconds": seconds,
+                        "update_seconds": time.perf_counter() - before,
+                        "generated_tokens": sum(
+                            label != IGNORE
+                            for t in group
+                            for _, labels in t
+                            for label in labels
+                        ),
+                    }
+                )
+                print(f"{len(groups)} {row['id']} {rewards} grad={norm}", flush=True)
+    elapsed = time.perf_counter() - started
+    steps = sum(g["grad_norm"] is not None for g in groups)
+    if steps:
+        model.save_pretrained(str(out / "adapter"))
+    save_json(
+        out / "run.json",
+        {
+            "method": "sample" if args.sample_only else "grpo",
+            "runtime": info,
+            "train_file": args.train,
+            "train_sha256": sha256(args.train),
+            "task": args.task,
+            "template_args": args.template_args,
+            "max_new_tokens": args.max_new_tokens,
+            "seed": args.seed,
+            "epochs": args.epochs,
+            "samples": args.samples,
+            "rank": None if args.sample_only else args.rank,
+            "target_modules": args.target_modules,
+            "learning_rate": None if args.sample_only else args.learning_rate,
+            "steps": steps,
+            "seconds": elapsed,
+            "groups": groups,
+        },
+    )
+    if not steps and not args.sample_only:
+        raise SystemExit("All groups tied. No adapter was trained.")
+    print(f"{steps} updates in {elapsed:.1f} seconds")
