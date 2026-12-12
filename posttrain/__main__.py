@@ -106,7 +106,13 @@ def main() -> None:
     command.add_argument("--train", required=True)
     command.add_argument("--task", required=True)
     command.add_argument("--samples", type=int, default=4)
-    command.add_argument(
+    mode = command.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--imitate-best",
+        action="store_true",
+        help="use online supervised learning on the highest positive reward in each group",
+    )
+    mode.add_argument(
         "--sample-only",
         action="store_true",
         help="measure reward variation without updates",

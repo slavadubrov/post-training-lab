@@ -18,9 +18,22 @@ from .sft import Example
 from .tasks import load_task
 
 
-def advantages(rewards: Sequence[float]) -> list[float]:
+def check_rewards(rewards: Sequence[float]) -> None:
     if len(rewards) < 2 or not all(math.isfinite(r) for r in rewards):
         raise ValueError("A group needs at least two finite rewards")
+
+
+def best_weights(rewards: Sequence[float]) -> list[float]:
+    """Supervised control. Average the losses of the best positive attempts."""
+    check_rewards(rewards)
+    best = max(rewards)
+    # update() divides by group size, even if we only imitate one attempt.
+    scale = len(rewards) / rewards.count(best)
+    return [scale if r == best and r > 0 else 0.0 for r in rewards]
+
+
+def advantages(rewards: Sequence[float]) -> list[float]:
+    check_rewards(rewards)
     mean, std = fmean(rewards), pstdev(rewards)
     return [(r - mean) / std if std else 0.0 for r in rewards]
 
@@ -88,6 +101,9 @@ def train(args) -> None:
             trainable(model), lr=args.learning_rate, weight_decay=0.0, foreach=False
         )
     model.eval()  # No dropout between sampling and scoring. Gradients still work.
+    method = "sample" if args.sample_only else "grpo"
+    if args.imitate_best:
+        method = "best-of-n-sft"
     order = random.Random(args.seed)
     out.mkdir(parents=True)
     groups = []
@@ -112,11 +128,14 @@ def train(args) -> None:
                 seconds = time.perf_counter() - sampled
                 group = [actions(t) for t in traces]
                 rewards = [t["verdict"]["reward"] for t in traces]
-                weights = advantages(rewards)
+                weights = (
+                    best_weights(rewards) if args.imitate_best else advantages(rewards)
+                )
                 for attempt, (trace, weight) in enumerate(
                     zip(traces, weights, strict=True)
                 ):
-                    trace.update(epoch=epoch + 1, attempt=attempt, advantage=weight)
+                    trace.update(epoch=epoch + 1, attempt=attempt)
+                    trace["sft_weight" if args.imitate_best else "advantage"] = weight
                     stream.write(json.dumps(trace, ensure_ascii=False) + "\n")
                 stream.flush()
                 before = time.perf_counter()
@@ -163,7 +182,7 @@ def train(args) -> None:
     save_json(
         out / "run.json",
         {
-            "method": "sample" if args.sample_only else "grpo",
+            "method": method,
             "runtime": info,
             "train_file": args.train,
             "train_sha256": sha256(args.train),
@@ -182,5 +201,6 @@ def train(args) -> None:
         },
     )
     if not steps and not args.sample_only:
-        raise SystemExit("All groups tied. No adapter was trained.")
+        reason = "No positive reward." if args.imitate_best else "All groups tied."
+        raise SystemExit(f"{reason} No adapter was trained.")
     print(f"{steps} updates in {elapsed:.1f} seconds")
