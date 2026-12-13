@@ -1,0 +1,254 @@
+
+valid, 56 queries, retry only on empty = False
+Setting              nDCG@10  First Hit10 Empty Unjudged/returned
+all words            0.35661   25    25    28     10/182
+any word             0.72640   30    40     0     45/560
+prompt               0.32372   14    21    23     23/236
+grpo-1e-5-42         0.50777   13    23     5     50/456
+grpo-1e-5-7          0.52422   18    29     9     35/399
+grpo-1e-5-123        0.45846   18    27    12     25/339
+grpo-5e-5-42         0.49246   15    23     7     33/411
+grpo-5e-5-7          0.47462   21    26    18     20/327
+grpo-5e-5-123        0.46669   20    29    13     22/349
+imitate-1e-5-42      0.49195   11    22     5     79/492
+imitate-1e-5-7       0.50641   16    23     6     36/429
+imitate-1e-5-123     0.38773   26    26    25     10/214
+imitate-5e-5-42      0.35661   25    25    28     10/182
+imitate-5e-5-7       0.43477    8    20     3    125/521
+imitate-5e-5-123     0.39515    6    16     2    140/524
+grpo 1e-5 0.49682
+grpo 5e-5 0.47792
+imitate 1e-5 0.46203
+imitate 5e-5 0.39551
+Selected {'grpo': '1e-5', 'imitate': '1e-5'}
+
+Fit                  Steps Positive ties  Seconds  Sample  valid
+grpo-1e-5-42         142       67         332.6   189.5  0.50777
+grpo-1e-5-7          137       72         339.8   191.7  0.52422
+grpo-1e-5-123        139       72         450.9   235.6  0.45846
+imitate-1e-5-42      209      115         280.3   175.5  0.49195
+imitate-1e-5-7       210      115         291.0   190.6  0.50641
+imitate-1e-5-123     195       92         429.2   276.3  0.38773
+mixed-1e-5-42        135       76         248.2   183.4  0.49484
+mixed-1e-5-7         136       77         243.1   180.8  0.46952
+mixed-1e-5-123       148       68         261.5   180.0  0.49821
+
+valid, 56 queries, retry only on empty = True
+Setting              nDCG@10  First Hit10 Empty Unjudged/returned
+all words            0.35661   25    25    28     10/182
+any word             0.65391   31    39     0     45/462
+prompt               0.44332   26    28    16     22/266
+Extra searches with one retry: 28
+first 1              0.41487   26    32     2    176/406
+last 1               0.45675   27    31     0    176/445
+first 2              0.43102   28    28    11     29/283
+last 2               0.48717   26    28     6     44/334
+trim front           0.50698   29    32     1     45/336
+trim front extra searches: 44
+trim end             0.44330   28    31     3     64/333
+trim end extra searches: 60
+grpo-1e-5-42         0.54308   26    29     5     38/369
+grpo-1e-5-7          0.51443   26    29     9     30/337
+grpo-1e-5-123        0.49489   26    29    11     19/309
+imitate-1e-5-42      0.54249   25    30     5     66/403
+imitate-1e-5-7       0.54841   26    29     5     30/368
+imitate-1e-5-123     0.37679   26    26    25     10/203
+
+Differences in nDCG@10 with paired 95% intervals
+imitate mean 0.48923
+imitate minus all words: +0.13261 [+0.08510, +0.18553]
+imitate minus any word: -0.16468 [-0.23450, -0.10248]
+imitate minus prompt: +0.04591 [-0.00246, +0.09737]
+imitate minus first 1: +0.07436 [+0.02618, +0.12655]
+imitate minus last 1: +0.03248 [-0.01659, +0.08368]
+imitate minus first 2: +0.05821 [+0.01313, +0.10669]
+imitate minus last 2: +0.00206 [-0.04722, +0.05226]
+imitate minus trim front: -0.01775 [-0.07013, +0.03581]
+imitate minus trim end: +0.04593 [-0.00149, +0.09658]
+grpo mean 0.51747
+grpo minus all words: +0.16085 [+0.09626, +0.23409]
+grpo minus any word: -0.13644 [-0.20949, -0.07272]
+grpo minus prompt: +0.07415 [+0.02301, +0.13306]
+grpo minus first 1: +0.10260 [+0.03830, +0.17460]
+grpo minus last 1: +0.06072 [-0.00234, +0.12683]
+grpo minus first 2: +0.08644 [+0.02512, +0.15456]
+grpo minus last 2: +0.03030 [-0.02695, +0.09492]
+grpo minus trim front: +0.01049 [-0.05590, +0.08051]
+grpo minus trim end: +0.07417 [+0.01083, +0.14432]
+grpo minus imitate: +0.02824 [+0.00133, +0.05801]
+
+test, 160 queries, retry only on empty = False
+Setting              nDCG@10  First Hit10 Empty Unjudged/returned
+all words            0.28781   62    64    82     13/418
+any word             0.66660   68    97     0    203/1600
+prompt               0.44336   46    60    38    114/981
+grpo-1e-5-42         0.55095   43    70    11    184/1381
+grpo-1e-5-7          0.47751   42    68    25    142/1164
+grpo-1e-5-123        0.49017   43    62    27    111/1143
+imitate-1e-5-42      0.53870   39    67     8    245/1435
+imitate-1e-5-7       0.54921   41    68    11    181/1376
+imitate-1e-5-123     0.31733   60    65    73     23/505
+
+Differences in nDCG@10 with paired 95% intervals
+imitate mean 0.46841
+imitate minus all words: +0.18061 [+0.13547, +0.22294]
+imitate minus any word: -0.19819 [-0.23413, -0.16414]
+imitate minus prompt: +0.02505 [-0.02282, +0.07319]
+grpo mean 0.50621
+grpo minus all words: +0.21840 [+0.16228, +0.27333]
+grpo minus any word: -0.16039 [-0.19792, -0.12402]
+grpo minus prompt: +0.06285 [+0.02086, +0.10509]
+grpo minus imitate: +0.03779 [+0.01048, +0.06654]
+GRPO minus imitation by seed: +0.01225 -0.07171 +0.17284
+Resampling seeds and queries: +0.03779 [-0.07044, +0.16523]
+
+test, 160 queries, retry only on empty = True
+Setting              nDCG@10  First Hit10 Empty Unjudged/returned
+all words            0.28781   62    64    82     13/418
+any word             0.56835   69    92     0    165/1238
+prompt               0.45765   66    75    34     87/853
+Extra searches with one retry: 82
+first 1              0.33070   62    71    13    448/1015
+last 1               0.40653   63    71     0    561/1224
+first 2              0.35006   65    72    41     96/687
+last 2               0.47087   67    78    25     95/915
+trim front           0.51884   69    83     1    201/1089
+trim front extra searches: 145
+trim end             0.37780   68    76    15    244/886
+trim end extra searches: 178
+grpo-1e-5-42         0.52297   69    83    11    144/1082
+grpo-1e-5-7          0.46635   69    81    25    108/913
+grpo-1e-5-123        0.48440   68    78    26     88/919
+imitate-1e-5-42      0.50833   67    80     8    182/1108
+imitate-1e-5-7       0.52328   67    81    11    150/1092
+imitate-1e-5-123     0.32198   63    67    73     13/487
+
+Differences in nDCG@10 with paired 95% intervals
+imitate mean 0.45120
+imitate minus all words: +0.16339 [+0.12664, +0.20097]
+imitate minus any word: -0.11715 [-0.15055, -0.08630]
+imitate minus prompt: -0.00645 [-0.04317, +0.02919]
+imitate minus first 1: +0.12050 [+0.08341, +0.15807]
+imitate minus last 1: +0.04467 [+0.00798, +0.08198]
+imitate minus first 2: +0.10115 [+0.06009, +0.14176]
+imitate minus last 2: -0.01967 [-0.05490, +0.01575]
+imitate minus trim front: -0.06764 [-0.10082, -0.03518]
+imitate minus trim end: +0.07340 [+0.03157, +0.11500]
+grpo mean 0.49124
+grpo minus all words: +0.20343 [+0.15644, +0.25206]
+grpo minus any word: -0.07711 [-0.10996, -0.04668]
+grpo minus prompt: +0.03359 [+0.00162, +0.06428]
+grpo minus first 1: +0.16054 [+0.11394, +0.20851]
+grpo minus last 1: +0.08471 [+0.04081, +0.12964]
+grpo minus first 2: +0.14118 [+0.09088, +0.19121]
+grpo minus last 2: +0.02036 [-0.01609, +0.05878]
+grpo minus trim front: -0.02760 [-0.06292, +0.00768]
+grpo minus trim end: +0.11344 [+0.06381, +0.16309]
+grpo minus imitate: +0.04004 [+0.01719, +0.06417]
+GRPO minus imitation by seed: +0.01464 -0.05694 +0.16242
+Resampling seeds and queries: +0.04004 [-0.05607, +0.15588]
+
+Additional seeds with fixed settings
+
+Fit                  Steps Positive ties  Seconds  Sample  test
+grpo-1e-5-0          152       62         349.5   184.3  0.54149
+grpo-1e-5-1          147       71         333.7   182.3  0.50891
+grpo-1e-5-2          131       78         318.6   182.1  0.51872
+grpo-1e-5-3          140       71         335.7   186.2  0.52103
+grpo-1e-5-4          141       72         326.4   179.0  0.49888
+grpo-1e-5-5          131       81         312.5   179.8  0.52598
+grpo-1e-5-6          147       69         344.8   179.7  0.52746
+imitate-1e-5-0       214      105         277.8   175.0  0.56257
+imitate-1e-5-1       209      110         270.8   178.6  0.50103
+imitate-1e-5-2       214       85         290.9   177.3  0.52002
+imitate-1e-5-3       209      120         255.7   163.3  0.40077
+imitate-1e-5-4       210       88         280.5   178.2  0.43486
+imitate-1e-5-5       208       96         281.7   176.0  0.55293
+imitate-1e-5-6       210      114         271.8   176.6  0.53730
+
+test, 160 queries, retry only on empty = False
+Setting              nDCG@10  First Hit10 Empty Unjudged/returned
+all words            0.28781   62    64    82     13/418
+any word             0.66660   68    97     0    203/1600
+prompt               0.44336   46    60    38    114/981
+grpo-1e-5-0          0.54149   44    67    18    166/1321
+grpo-1e-5-1          0.50891   41    65    20    179/1273
+grpo-1e-5-2          0.51872   41    66    17    160/1273
+grpo-1e-5-3          0.52103   39    67     7    291/1436
+grpo-1e-5-4          0.49888   42    66    20    175/1242
+grpo-1e-5-5          0.52598   42    68    16    169/1296
+grpo-1e-5-6          0.52746   40    67    15    189/1330
+imitate-1e-5-0       0.56257   37    66     9    183/1425
+imitate-1e-5-1       0.50103   45    63    23    140/1183
+imitate-1e-5-2       0.52002   43    68    11    176/1299
+imitate-1e-5-3       0.40077   21    46     1    626/1556
+imitate-1e-5-4       0.43486   24    51     2    531/1550
+imitate-1e-5-5       0.55293   36    65     9    183/1423
+imitate-1e-5-6       0.53730   41    66    16    155/1309
+
+Differences in nDCG@10 with paired 95% intervals
+imitate mean 0.50136
+imitate minus all words: +0.21355 [+0.15382, +0.27079]
+imitate minus any word: -0.16525 [-0.20301, -0.12750]
+imitate minus prompt: +0.05799 [+0.00505, +0.11150]
+grpo mean 0.52035
+grpo minus all words: +0.23255 [+0.17417, +0.28968]
+grpo minus any word: -0.14625 [-0.18481, -0.10819]
+grpo minus prompt: +0.07699 [+0.02902, +0.12448]
+grpo minus imitate: +0.01899 [-0.00392, +0.04166]
+GRPO minus imitation by seed: -0.02109 +0.00788 -0.00131 +0.12026 +0.06401 -0.02696 -0.00984
+Resampling seeds and queries: +0.01899 [-0.02188, +0.06812]
+
+test, 160 queries, retry only on empty = True
+Setting              nDCG@10  First Hit10 Empty Unjudged/returned
+all words            0.28781   62    64    82     13/418
+any word             0.56835   69    92     0    165/1238
+prompt               0.45765   66    75    34     87/853
+Extra searches with one retry: 82
+first 1              0.33070   62    71    13    448/1015
+last 1               0.40653   63    71     0    561/1224
+first 2              0.35006   65    72    41     96/687
+last 2               0.47087   67    78    25     95/915
+trim front           0.51884   69    83     1    201/1089
+trim front extra searches: 145
+trim end             0.37780   68    76    15    244/886
+trim end extra searches: 178
+grpo-1e-5-0          0.51190   68    81    17    133/1041
+grpo-1e-5-1          0.49136   68    80    20    134/991
+grpo-1e-5-2          0.50645   69    81    16    122/1010
+grpo-1e-5-3          0.51586   68    81     7    188/1121
+grpo-1e-5-4          0.48401   68    80    20    139/984
+grpo-1e-5-5          0.50662   68    81    16    137/1038
+grpo-1e-5-6          0.51012   68    81    15    145/1046
+imitate-1e-5-0       0.53770   68    82     9    137/1105
+imitate-1e-5-1       0.48721   67    76    23    107/971
+imitate-1e-5-2       0.50045   68    79    11    142/1048
+imitate-1e-5-3       0.46802   65    73     1    390/1201
+imitate-1e-5-4       0.48385   66    75     2    340/1195
+imitate-1e-5-5       0.53693   68    82     9    137/1114
+imitate-1e-5-6       0.51496   67    79    14    130/1053
+
+Differences in nDCG@10 with paired 95% intervals
+imitate mean 0.50416
+imitate minus all words: +0.21636 [+0.16950, +0.26457]
+imitate minus any word: -0.06419 [-0.09523, -0.03551]
+imitate minus prompt: +0.04651 [+0.00795, +0.08510]
+imitate minus first 1: +0.17346 [+0.12837, +0.22014]
+imitate minus last 1: +0.09763 [+0.06148, +0.13562]
+imitate minus first 2: +0.15411 [+0.10362, +0.20344]
+imitate minus last 2: +0.03329 [-0.00181, +0.07037]
+imitate minus trim front: -0.01468 [-0.04295, +0.01415]
+imitate minus trim end: +0.12636 [+0.07722, +0.17559]
+grpo mean 0.50376
+grpo minus all words: +0.21595 [+0.16716, +0.26635]
+grpo minus any word: -0.06459 [-0.09732, -0.03415]
+grpo minus prompt: +0.04611 [+0.00953, +0.08179]
+grpo minus first 1: +0.17306 [+0.12497, +0.22188]
+grpo minus last 1: +0.09723 [+0.05306, +0.14227]
+grpo minus first 2: +0.15370 [+0.10096, +0.20570]
+grpo minus last 2: +0.03289 [-0.00388, +0.07152]
+grpo minus trim front: -0.01508 [-0.04923, +0.01806]
+grpo minus trim end: +0.12596 [+0.07490, +0.17742]
+grpo minus imitate: -0.00040 [-0.01815, +0.01720]
+GRPO minus imitation by seed: -0.02581 +0.00414 +0.00601 +0.04785 +0.00016 -0.03031 -0.00485
+Resampling seeds and queries: -0.00040 [-0.02694, +0.02673]
