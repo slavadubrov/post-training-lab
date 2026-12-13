@@ -162,7 +162,7 @@ uv run python -m posttrain grpo --model run/sft-model --task my_task.py \
 
 Look at the reward lists in `run/probe/run.json` before training. Equal rewards give no comparison. The trainer skips those groups and saves no adapter if every group ties. It samples four times per question by default and makes one update per mixed group, with no KL penalty or reuse of old samples. The defaults are rank 8, learning rate 1e-5, one epoch and 96 generated tokens per assistant message. Use `eval --adapter run/grpo/adapter` on new questions with the same model, task and generation limit. See the [experiment and saved traces](tasks/order_support/GRPO.md) for a complete example.
 
-If you can grade the results but lack demonstrations, try `--imitate-best` as a supervised control on the same sampling budget. It trains on the highest positive reward in each fresh group, averaging tied winners. Groups without a positive reward give no update. [The catalog example](tasks/catalog_search/README.md) compares both methods with sending the original request directly to search.
+If you can grade the results but lack demonstrations, try `--imitate-best` as a supervised control on the same sampling budget. It trains on the highest positive reward in each fresh group, averaging tied winners. Groups without a positive reward give no update. `--imitate-best mixed` also skips ties among all attempts. [The catalog example](tasks/catalog_search/README.md) compares both methods with sending the original request directly to search.
 
 ### Settings for SFT and evaluation
 
@@ -309,6 +309,10 @@ Which one to use: on a Mac, Unsloth MLX for a plain DPO run. TRL when the run ne
 The same SFT checkpoint now has to select an order by purchase date, recognize an ambiguous request and distinguish a missing estimate from a missing lookup. [The comparison](tasks/order_support/GRPO.md) includes prompt changes, further SFT, GRPO, a repeat with another seed and a check on the earlier task.
 
 On 90 new questions, the original model passed 61. Continued SFT passed 85 and 84 with two seeds. GRPO passed 65 with both seeds, cost 11 to 12 times as much training time, and failed all 15 ambiguous requests both times. On the earlier 60 conversations, both GRPO models and the first SFT model kept all 60 correct. The second SFT model missed two. No run met the target of 86/90 with no premature reads and no losses on the earlier task.
+
+## Results of part 3 on product search
+
+The [catalog experiment](tasks/catalog_search/README.md) starts from the same weights. Each request has relevance judgments but no example query. Both methods pay for four searches to get their training data. On the first three seeds, GRPO averaged 0.5062 nDCG@10 on 160 unseen requests. Best-of-four SFT averaged 0.4684, with one weak run. The same prompt without training scored 0.4434. GRPO took 374 seconds per fit on average and SFT took 334. Allowing any of the original words to match scored 0.6666 without a model.
 
 ## Limits
 

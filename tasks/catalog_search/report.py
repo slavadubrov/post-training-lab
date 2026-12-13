@@ -12,6 +12,7 @@ from posttrain.data import read_rows, sha256
 from . import DATA, catalog, grade, score, terms
 
 SEEDS = (42, 7, 123)
+REPEAT = tuple(range(7))
 RATES = ("1e-5", "5e-5")
 METHODS = ("grpo", "imitate")
 
@@ -23,6 +24,25 @@ def paired(a, b):
     draws = [fmean(random.choices(delta, k=len(delta))) for _ in range(10_000)]
     cuts = quantiles(draws, n=40, method="inclusive")
     return fmean(delta), cuts[0], cuts[-1]
+
+
+def crossed(a, b):
+    """Resample seed pairs and requests. Each request draw is shared across seeds."""
+    delta = [
+        [x - y for x, y in zip(left, right, strict=True)]
+        for left, right in zip(a, b, strict=True)
+    ]
+    n = len(delta[0]) if delta else 0
+    if not n or any(len(row) != n for row in delta):
+        raise ValueError("Expected the same nonempty query set for all seeds")
+    random = Random(58)
+    draws = []
+    for _ in range(10_000):
+        rows = random.choices(delta, k=len(delta))
+        cols = random.choices(range(n), k=n)
+        draws.append(fmean(row[j] for row in rows for j in cols))
+    cuts = quantiles(draws, n=40, method="inclusive")
+    return fmean(map(fmean, delta)), cuts[0], cuts[-1]
 
 
 def select(scores):
@@ -68,6 +88,17 @@ def retry_empty(first, second):
     return [a if a["products"] else b for a, b in zip(first, second, strict=True)]
 
 
+def short_retry(db, labels, requests, literal, positions):
+    """Retry each empty search once with a fixed slice of the original terms."""
+    outputs = []
+    for row, hit in zip(requests, literal, strict=True):
+        if not hit["products"]:
+            words = terms(row["turns"][0])[positions]
+            hit = score(db, labels[row["id"]], " ".join(words))
+        outputs.append(hit)
+    return outputs
+
+
 def trim_words(db, labels, requests, literal, *, front):
     """Retry an empty list up to five times, stopping at the first nonempty list."""
     attempts = 0
@@ -84,7 +115,7 @@ def trim_words(db, labels, requests, literal, *, front):
     return outputs, attempts
 
 
-def report(root, split, rates, *, retry=False):
+def report(root, split, rates, *, retry=False, seeds=SEEDS):
     requests = read_rows(DATA / f"{split}.jsonl")
     db, labels = catalog()
     print(f"\n{split}, {len(requests)} queries, retry only on empty = {retry}")
@@ -105,21 +136,30 @@ def report(root, split, rates, *, retry=False):
     }
     if retry:
         print("Extra searches with one retry:", sum(not v["products"] for v in literal))
+        for count in (1, 2):
+            for side, positions in (
+                ("first", slice(count)),
+                ("last", slice(-count, None)),
+            ):
+                key = f"{side} {count}"
+                short = short_retry(db, labels, requests, literal, positions)
+                controls[key] = results(key, short)
         for key, front in (("trim front", True), ("trim end", False)):
             trimmed, calls = trim_words(db, labels, requests, literal, front=front)
             controls[key] = results(key, trimmed)
             print(key, "extra searches:", calls)
-    means = {}
+    runs = {}
     for method in METHODS:
         candidates = (rates[method],) if rates else RATES
         for rate in candidates:
             scores = []
-            for seed in SEEDS:
+            for seed in seeds:
                 name = f"{method}-{rate}-{seed}"
                 scores.append(
                     results(name, evaluate(root, split, requests, name), first)
                 )
-            means[method, rate] = [fmean(group) for group in zip(*scores, strict=True)]
+            runs[method, rate] = scores
+    means = {k: [fmean(col) for col in zip(*v, strict=True)] for k, v in runs.items()}
     if not rates:
         for key, values in means.items():
             print(*key, f"{fmean(values):.5f}")
@@ -133,24 +173,30 @@ def report(root, split, rates, *, retry=False):
             diff, lo, hi = paired(scores, baseline)
             print(f"{method} minus {key}: {diff:+.5f} [{lo:+.5f}, {hi:+.5f}]")
         controls[method] = scores
+    if split == "test":
+        grpo, imitate = (runs[m, rates[m]] for m in METHODS)
+        diffs = [fmean(x) - fmean(y) for x, y in zip(grpo, imitate, strict=True)]
+        print("GRPO minus imitation by seed:", *(f"{d:+.5f}" for d in diffs))
+        diff, lo, hi = crossed(grpo, imitate)
+        print(f"Resampling seeds and queries: {diff:+.5f} [{lo:+.5f}, {hi:+.5f}]")
     return rates
 
 
-def fit_summary(root, rates):
+def fit_summary(root, rates, *, split="valid", seeds=SEEDS):
     """Report the selected costs and the optional check on tied groups."""
-    valid = read_rows(DATA / "valid.jsonl")
-    print("\nFit                  Steps Positive ties  Seconds  Sample  Valid")
+    requests = read_rows(DATA / f"{split}.jsonl")
+    print(f"\nFit                  Steps Positive ties  Seconds  Sample  {split}")
     runs = list(rates.items())
-    if (root / "valid-mixed-1e-5-42").exists():
+    if split == "valid" and (root / "valid-mixed-1e-5-42").exists():
         runs.append(("mixed", "1e-5"))
     for method, rate in runs:
-        for seed in SEEDS:
+        for seed in seeds:
             name = f"{method}-{rate}-{seed}"
             fit = json.loads((root / name / "run.json").read_text())
             groups = fit["groups"]
             positive = sum(min(g["rewards"]) == max(g["rewards"]) > 0 for g in groups)
             sampling = sum(g["rollout_seconds"] for g in groups)
-            result = evaluate(root, "valid", valid, name)
+            result = evaluate(root, split, requests, name)
             print(
                 f"{name:20} {fit['steps']:3d}      {positive:3d}         "
                 f"{fit['seconds']:5.1f}   {sampling:5.1f}  "
@@ -167,5 +213,12 @@ if __name__ == "__main__":
     print("Selected", rates)
     fit_summary(args.root, rates)
     if args.test:
+        report(args.root, "valid", rates, retry=True)
         report(args.root, "test", rates)
         report(args.root, "test", rates, retry=True)
+        if (args.root / "grpo-1e-5-0").exists():
+            print("\nAdditional seeds with fixed settings")
+            fixed = dict.fromkeys(METHODS, "1e-5")
+            fit_summary(args.root, fixed, split="test", seeds=REPEAT)
+            report(args.root, "test", fixed, seeds=REPEAT)
+            report(args.root, "test", fixed, retry=True, seeds=REPEAT)

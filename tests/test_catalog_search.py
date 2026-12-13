@@ -50,6 +50,18 @@ class CatalogSearch(unittest.TestCase):
         self.assertEqual(set(result["products"]), {0, 1, 2, 3})
         self.assertEqual(search.score(self.db, {1: 0}, "red")["reward"], 0)
 
+    def test_short_retry_uses_the_requested_words_only_on_empty_results(self):
+        rows = [
+            {"id": "q", "turns": [q]} for q in ["red chair blue table", "red chair"]
+        ]
+        labels = {"q": {2: 3}}
+        literal = [search.score(self.db, labels["q"], r["turns"][0]) for r in rows]
+        last = report.short_retry(self.db, labels, rows, literal, slice(-2, None))
+        self.assertEqual(last[0]["products"], [2])
+        self.assertIs(last[1], literal[1])
+        first = report.short_retry(self.db, labels, rows, literal, slice(1))
+        self.assertEqual(first[0]["products"], [0, 1, 3])
+
     def test_top_ten_only(self):
         db = search.index((i, "mug", "cups") for i in range(12))
         self.addCleanup(db.close)
@@ -145,6 +157,17 @@ class SearchComparison(unittest.TestCase):
         self.assertEqual(calls, 7)
         back, _ = report.trim_words(db, labels, rows, literal, front=False)
         self.assertEqual(back[0]["products"], [1])
+
+    def test_crossed_interval_keeps_seeds_and_requests_paired(self):
+        a = [[0.5, 1.0], [1.0, 0.75]]
+        b = [[0.0, 0.5], [0.5, 0.25]]
+        self.assertEqual(report.crossed(a, b), (0.5, 0.5, 0.5))
+        with self.assertRaises(ValueError):
+            report.crossed([[1], [1, 2]], [[1], [1, 2]])
+        with self.assertRaises(ValueError):
+            report.crossed(a, b[:1])
+        with self.assertRaises(ValueError):
+            report.crossed([], [])
 
     def test_paired_differences_resample_whole_queries(self):
         self.assertEqual(report.paired([1.0, 0.75], [0.5, 0.25]), (0.5, 0.5, 0.5))
