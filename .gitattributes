@@ -1,0 +1,7 @@
+# Collapse Part 3 training logs in GitHub diffs. The reports stay visible.
+results/catalog_search/**/traces.jsonl linguist-generated=true
+results/catalog_search/**/run.json linguist-generated=true
+results/catalog_search/**/summary.json linguist-generated=true
+results/order_support/qwen3.5-4b/repeat/**/traces.jsonl linguist-generated=true
+results/order_support/qwen3.5-4b/repeat/**/run.json linguist-generated=true
+results/order_support/qwen3.5-4b/repeat/**/summary.json linguist-generated=true

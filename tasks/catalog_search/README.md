@@ -4,11 +4,13 @@ A user searches for `glass doors for bath`. The catalog matches a product only i
 
 The model writes one string. The application sends it to a fixed local search engine and scores the products in the order they came back. This isolates a single decision an agent might make. The [order experiment](../order_support/GRPO.md) measures complete conversations.
 
+**What I would try first.** Allow any of the original words to match if I can change the engine. With a fixed interface I would compare a simple retry with a learned query. GRPO improved the ranking over the same prompt in all ten fits at the chosen rate. It won five of ten pairs against supervised training from the best of four attempts. The [seven additional pairs](#seven-more-seeds-on-the-same-requests) tested how much the first comparison depended on one weak training run.
+
+[Check the saved results or train a model](#reproduce).
+
 ## First three seeds on 160 unseen requests
 
-**If you can change the engine, try allowing any word first.** On this catalog it beat every rewriter on ranking quality. With a fixed all-words interface, GRPO improved the ranking over the same prompt with each seed. Its lead over imitation depended on one weak imitation run. The two methods had the same total number of top-ten lists containing an exact match.
-
-Each model gets one greedy query. First counts lists that start with an Exact hit. Top ten counts lists containing at least one Exact hit. Empty means the search returned no products. Unjudged counts returned results with no label. The three seeds see the same requests.
+Each model gets one greedy query. First counts lists that start with an Exact hit. Top ten counts lists containing at least one Exact hit. Empty means the search returned no products. Unjudged counts returned results with no label. The three seeds see the same requests. The two learned methods always start from the Part 1 SFT model.
 
 | Query | Seed | nDCG@10 | First | Top ten | Empty | Unjudged / returned |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -62,7 +64,7 @@ With all terms required and only one retry, GRPO gained 0.03359 over the prompt 
 
 ### What the training cost
 
-Each selected run sampled 960 queries. Timings are seconds inside the training loop on an M5 Max with 64 GB, PyTorch 2.15.0 on MPS, bfloat16, SQLite 3.53.1. Sampling includes the local searches. Total time also includes gradients, optimization, logging and memory management. Training time can vary for the same amount of work on a shared Mac. I did not measure power or price external searches.
+Each selected run generated 960 attempts. In the first six selected training runs, one GRPO attempt reached the token limit and got zero without a search. Timings are seconds inside the training loop on an M5 Max with 64 GB, PyTorch 2.15.0 on MPS, bfloat16, SQLite 3.53.1. Sampling includes the local searches. Total time also includes gradients, optimization, logging and memory management. Training time can vary for the same amount of work on a shared Mac. I did not measure power or price external searches.
 
 | Method | Seed | Updates | Equal positive rewards | Tokens | Sampling | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -73,7 +75,34 @@ Each selected run sampled 960 queries. Timings are seconds inside the training l
 | GRPO | 7 | 137 | 72 | 3886 | 191.7 | 339.8 |
 | GRPO | 123 | 139 | 72 | 3941 | 235.6 | 450.9 |
 
-The means are 374.4 seconds for GRPO and 333.5 for best-of-four SFT. Both spent over 200 seconds generating and scoring attempts. GRPO took 1.12 times as long overall. The largest MPS driver allocation observed at group boundaries in these six runs was 11.4 GiB. Sampling at those boundaries can miss a higher peak during an update. In the [order comparison](../order_support/GRPO.md) SFT had a demonstration per question without generating candidates. There GRPO cost 11 to 12 times as much. These are elapsed times on two tasks with different lengths and outputs. The twelve search fits used for selection generated 46,888 tokens in 11,520 attempts, taking 4,033 seconds in total.
+The means are 374.4 seconds for GRPO and 333.5 for best-of-four SFT. Each method spent over 200 seconds per fit on average generating and scoring attempts. GRPO took 1.12 times as long overall. The largest MPS driver allocation observed at group boundaries in these six runs was 11.4 GiB. Sampling at those boundaries can miss a higher peak during an update. In the [order comparison](../order_support/GRPO.md) SFT had a demonstration per question without generating candidates. There GRPO cost 11 to 12 times as much. These are elapsed times on two tasks with different lengths and outputs. The twelve search fits used for selection generated 46,888 tokens in 11,520 attempts, taking 4,033 seconds in total.
+
+## Seven more seeds on the same requests
+
+[The plan for the repeat](https://github.com/slavadubrov/post-training-lab/blob/2208988b9a5254f9c8801c602ce7493b7c80b45d/tasks/catalog_search/README.md#does-the-lead-depend-on-one-training-seed) fixed the number of fits, both methods and the comparison before the new runs. I kept all seven pairs. These fits use the same test requests and new training seeds. They measure variation across training runs on one catalog.
+
+| Seed | Best-of-four SFT | GRPO | GRPO minus SFT |
+| ---: | ---: | ---: | ---: |
+| 0 | 0.56257 | 0.54149 | −0.02109 |
+| 1 | 0.50103 | 0.50891 | +0.00788 |
+| 2 | 0.52002 | 0.51872 | −0.00131 |
+| 3 | 0.40077 | 0.52103 | +0.12026 |
+| 4 | 0.43486 | 0.49888 | +0.06401 |
+| 5 | 0.55293 | 0.52598 | −0.02696 |
+| 6 | 0.53730 | 0.52746 | −0.00984 |
+| Mean | 0.50136 | 0.52035 | +0.01899 |
+
+GRPO led on three seeds, SFT on four. Resampling requests with these models fixed gave a 95% interval of −0.00392 to +0.04166 for the difference in nDCG@10. Resampling both training seed pairs and requests gave **−0.02188 to +0.06812**. Neither interval establishes a lead over best-of-four SFT. The sample standard deviation over the seven scores was 0.01369 for GRPO and 0.06136 for SFT. Seven pairs give a limited picture of training variability.
+
+The two lowest supervised scores came from a different behavior than the earlier weak run. With seeds 3 and 4, SFT wrote a single word for 126 and 105 of 160 requests. With seed 3, twelve requests became `chair`. For [request 80](../../results/catalog_search/qwen3.5-4b/test-imitate-1e-5-3/traces.jsonl#L80), `kids chair` had ten exact matches. The new list had four partial, six irrelevant and no exact matches. [GRPO with seed 3](../../results/catalog_search/qwen3.5-4b/test-grpo-1e-5-3/traces.jsonl#L80) kept both terms. The two supervised runs returned only one and two empty lists, but just 21 and 24 exact first hits.
+
+Across the seven runs per method, GRPO placed an exact match first 289 times and SFT 247 times out of 1,120. That reverses the order on the first three seeds. In the top ten the counts were 466 and 425. For GRPO, 1,329 of 9,171 products had no judgment. For SFT, 1,994 of 9,745 had none. Missing labels make it hard to distinguish irrelevant results from relevant ones outside the judged set.
+
+The retry comparison changed too. Keeping every nonempty first list and allowing one more search gave 0.50376 for GRPO and 0.50416 for SFT. The difference was −0.00040, with an interval of −0.02694 to +0.02673 after resampling training seeds and requests. Keeping the last two words on a retry scored 0.47087 without any model calls.
+
+Each of the 14 new fits generated 960 attempts. Three attempts per method hit the token limit and got zero without a search. GRPO took 331.6 seconds per fit on average, SFT 275.6. They spent 181.9 and 175.0 seconds on sampling and scoring. Together the new runs generated 52,150 tokens and took 4,250 seconds. The earlier order regression check covers the first six selected adapters only.
+
+Across all ten pairs, each method won five. GRPO beat the prompt alone on all ten runs. Best-of-four SFT did so on seven. Both used the same Part 1 model. Changing the search operator beat all 20 adapters. I would try that change first. If I could only use the all-words interface, I would check for a repeatable gain over a simple retry before adding a model.
 
 ## Protocol before training
 
@@ -83,7 +112,7 @@ The means are 374.4 seconds for GRPO and 333.5 for best-of-four SFT. Both spent 
 - Optimize mean normalized discounted cumulative gain at rank 10 (nDCG@10). Give an Exact result 3, Partial 1 and Irrelevant 0. Divide each gain by log₂(rank + 1), counting from rank 1. Divide the sum by the best possible sum for this request using the known judgments. Give zero when no positive judgment exists. Missing results earn zero. Unjudged hits occupy their actual ranks and earn no credit. Preserve them as null to measure label coverage. A failed generation or tool call earns zero. The secondary pass flag means the first product was judged Exact.
 - On development, requiring one or two keywords scored 0.4694 against 0.3881 without that hint. Use the shorter instruction for both fits and the greedy model control. Sample four rewrites per development question to check for variation before fitting. Seventeen of 24 groups had more than one score. See [four searches for a fire table](../../results/catalog_search/qwen3.5-4b/probe/traces.jsonl#L29-L32).
 - Start each adapter from the same merged [Part 1 checkpoint](../order_support/run_grpo.sh) with thinking off. Use one pass, rank 8 on all linear layers, four fresh attempts per query, temperature 1, no sampling filters, up to 24 new tokens including the stop token. Use the same query order per seed. The two policies can sample different strings as soon as the first update changes their weights.
-- Compare GRPO to online best-of-four supervised fine-tuning. Both pay for four searches. GRPO uses all relative advantages and skips ties. The supervised control maximizes the mean per-token log probability of the best positive attempt. Average over tied winners. Skip groups with no positive reward. A tie among four positive attempts still gives the supervised model an update. This differs from the demonstrations written from known answers in the order experiment.
+- Compare GRPO to online best-of-four supervised fine-tuning. Each gets four query attempts per request. GRPO uses all relative advantages and skips ties. The supervised control maximizes the mean per-token log probability of the best positive attempt. Average over tied winners. Skip groups with no positive reward. A tie among four positive attempts still gives the supervised model an update. This differs from the demonstrations written from known answers in the order experiment.
 - For each method select 1e-5 or 5e-5 by mean validation nDCG@10 over seeds 42, 7 and 123. Break ties in favor of the smaller rate. Use the same three seeds at test. Greedy evaluation gets one try. Report every validation fit and every selected test run. Count sampling, search and updates in fit time. Exclude loading and evaluation.
 - Compare each method with the other, the prompt and both engine settings. Average the three scores per query before paired resampling. Use 10,000 bootstrap samples of the 160 test queries with seed 58 for 95% percentile intervals. These intervals describe query variation for the fitted adapters. Show training variation separately. Call an advantage over a control clear only if the interval excludes zero and the average difference is positive. Report exact first hits, empty lists and unjudged hits as checks against misleading gains.
 
@@ -138,7 +167,7 @@ Replay the retry rule separately. After seeing the initial test I also added fou
 
 To check the [saved scores](../../results/catalog_search/qwen3.5-4b/scores.txt) without the model, run the data command below. Then run `uv run --locked python -m tasks.catalog_search.report results/catalog_search/qwen3.5-4b --test`. It reruns each saved evaluation query on the catalog, checks the product IDs and labels, and recomputes the scores and paired differences.
 
-From the repository root, use `uv sync --locked` and prepare the merged checkpoint with `sh tasks/order_support/run_grpo.sh prepare` if it is absent. The data command downloads three public files into `run/wands` (about 96 MB). The other commands can run offline. Set `OUT` to an unused directory to repeat a run. Keep the same value between stages.
+From the repository root, use `uv sync --locked` and prepare the merged checkpoint with `sh tasks/order_support/run_grpo.sh prepare` if it is absent. The data command downloads three public files into `run/wands` (about 96 MB). After setup, the other commands can run offline. The search scorer uses the SQLite library that comes with Python and needs FTS5 with the Porter tokenizer. Set `OUT` to an unused directory to repeat a run. Keep the same value between stages.
 
 ```sh
 sh tasks/catalog_search/run.sh data
@@ -152,5 +181,7 @@ sh tasks/catalog_search/run.sh ties
 sh tasks/catalog_search/run.sh repeat
 uv run --locked python -m tasks.catalog_search.report run/search --test
 ```
+
+Across all 29 search fits, including both rates and the validation diagnostic, the model generated 110,536 tokens in 27,840 attempts. Ten generations reached the limit of 24 tokens. The training loops took 9,036 seconds in total. The [recorded runs](../../results/catalog_search/qwen3.5-4b) contain another 4,400 search attempts from development, validation and testing, plus the 360 earlier order conversations. The timing excludes these checks. All test rewrites finished within the token limit. Raw catalog files and weights stay local.
 
 The dataset comes from Chen et al., *WANDS: Dataset for Product Search Relevance Assessment*. The idea of using ranked results to train a keyword generator also appears in [QueStER](https://aclanthology.org/2026.findings-eacl.312/). The data, engine, reward and training budgets here differ from theirs.

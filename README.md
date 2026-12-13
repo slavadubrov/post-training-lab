@@ -312,7 +312,9 @@ On 90 new questions, the original model passed 61. Continued SFT passed 85 and 8
 
 ## Results of part 3 on product search
 
-The [catalog experiment](tasks/catalog_search/README.md) starts from the same weights. Each request has relevance judgments but no example query. Both methods pay for four searches to get their training data. On the first three seeds, GRPO averaged 0.5062 nDCG@10 on 160 unseen requests. Best-of-four SFT averaged 0.4684, with one weak run. The same prompt without training scored 0.4434. GRPO took 374 seconds per fit on average and SFT took 334. Allowing any of the original words to match scored 0.6666 without a model.
+The [catalog experiment](tasks/catalog_search/README.md) starts from the same weights. Each request has relevance judgments but no example query. Both methods generate four query attempts per training request. The starting prompt scored 0.4434 nDCG@10 on 160 unseen requests. Allowing any of the original words to match scored 0.6666 without a model, above every learned rewriter.
+
+GRPO beat the prompt on all ten training seeds. Against SFT on the best of four attempts it won five times. On the [seven additional pairs](tasks/catalog_search/README.md#seven-more-seeds-on-the-same-requests), GRPO averaged 0.5204 and SFT 0.5014. The difference varied across seeds and requests. The mean fit took 332 seconds for GRPO and 276 seconds for SFT. Retrying only when the original query found nothing gave nearly identical scores for the two methods.
 
 ## Limits
 
