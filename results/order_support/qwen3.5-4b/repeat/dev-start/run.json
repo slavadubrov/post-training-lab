@@ -1,0 +1,231 @@
+{
+  "method": "sample",
+  "runtime": {
+    "model": "results/order_support/qwen3.5-4b/sft-checkpoint/model",
+    "revision": null,
+    "adapter": null,
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "73ecceeb1b9557be864820f2c856bf40bef8754f",
+    "code_has_uncommitted_changes": false
+  },
+  "train_file": "data/order_support/repeat/dev.jsonl",
+  "train_sha256": "6a8fffc599386d98dba2d5a79b1698c46eedb2b1fe0ba737eee9230b97cc6c8b",
+  "task": "tasks.order_support.repeat",
+  "template_args": {
+    "enable_thinking": false
+  },
+  "max_new_tokens": 96,
+  "seed": 42,
+  "epochs": 1,
+  "samples": 4,
+  "rank": null,
+  "target_modules": [
+    "all-linear"
+  ],
+  "learning_rate": null,
+  "steps": 0,
+  "seconds": 118.31254187505692,
+  "groups": [
+    {
+      "id": "dev-007",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 9.580483249970712,
+      "update_seconds": 4.169996827840805e-07,
+      "generated_tokens": 286,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-005",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 9.286527749965899,
+      "update_seconds": 3.7497375160455704e-07,
+      "generated_tokens": 272,
+      "mps_driver_bytes": 9992683520,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-002",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 8.277642917004414,
+      "update_seconds": 3.33995558321476e-07,
+      "generated_tokens": 232,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-008",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 9.508925915928558,
+      "update_seconds": 3.7497375160455704e-07,
+      "generated_tokens": 272,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-009",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 9.785104374983348,
+      "update_seconds": 1.834006980061531e-06,
+      "generated_tokens": 272,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-006",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 9.571206625085324,
+      "update_seconds": 2.9208604246377945e-07,
+      "generated_tokens": 272,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-011",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 14.038656041957438,
+      "update_seconds": 3.7497375160455704e-07,
+      "generated_tokens": 448,
+      "mps_driver_bytes": 9950740480,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-003",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 12.570553416968323,
+      "update_seconds": 4.169996827840805e-07,
+      "generated_tokens": 388,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-004",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 9.597275250009261,
+      "update_seconds": 2.919696271419525e-07,
+      "generated_tokens": 272,
+      "mps_driver_bytes": 9950740480,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-000",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 8.299674625042826,
+      "update_seconds": 2.9103830456733704e-07,
+      "generated_tokens": 232,
+      "mps_driver_bytes": 9950740480,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-001",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 8.308232082985342,
+      "update_seconds": 3.7497375160455704e-07,
+      "generated_tokens": 232,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    },
+    {
+      "id": "dev-010",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 9.287252333015203,
+      "update_seconds": 2.0791776478290558e-07,
+      "generated_tokens": 272,
+      "mps_driver_bytes": 9959129088,
+      "mps_retained_bytes": 8809807872
+    }
+  ]
+}

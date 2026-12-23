@@ -1,0 +1,56 @@
+{
+  "candidate": "results/order_support/qwen3.5-4b/repeat/valid-longer",
+  "candidate_passed": 25,
+  "cases": 36,
+  "controls": [
+    {
+      "control": "results/order_support/qwen3.5-4b/repeat/valid-grpo-5e-5-42",
+      "control_passed": 26,
+      "outcomes": {
+        "both pass": [
+          "valid-000",
+          "valid-001",
+          "valid-002",
+          "valid-004",
+          "valid-005",
+          "valid-006",
+          "valid-008",
+          "valid-009",
+          "valid-010",
+          "valid-012",
+          "valid-013",
+          "valid-014",
+          "valid-016",
+          "valid-017",
+          "valid-018",
+          "valid-020",
+          "valid-021",
+          "valid-022",
+          "valid-before-000",
+          "valid-after-001",
+          "valid-after-003",
+          "valid-before-006",
+          "valid-after-007",
+          "valid-after-009",
+          "valid-after-011"
+        ],
+        "fixed": [],
+        "broken": [
+          "valid-after-005"
+        ],
+        "both fail": [
+          "valid-003",
+          "valid-007",
+          "valid-011",
+          "valid-015",
+          "valid-019",
+          "valid-023",
+          "valid-before-002",
+          "valid-before-004",
+          "valid-before-008",
+          "valid-before-010"
+        ]
+      }
+    }
+  ]
+}
