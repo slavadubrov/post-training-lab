@@ -275,7 +275,7 @@ What the runs show:
 
 ### When the better reply is not good enough to copy
 
-In the pairs above, every chosen reply follows all rules, so SFT can copy it. The [second experiment](tasks/order_support/README.md#part-2-second-experiment-the-better-reply-is-not-good-enough-to-copy) starts from a model that answers first and writes too much. It uses pairs of the model's own replies. Both replies of a pair are longer than the limit of 30 words, and the shorter one is chosen. Every run replays the part 1 conversations. Test: 60 new deadline questions, which no run of the first experiment was tuned on, and the 60 conversations of the part 1 test.
+In the pairs above, every chosen reply follows all rules, so SFT can copy it. The [second experiment](tasks/order_support/README.md#part-2-second-experiment-the-better-reply-is-not-good-enough-to-copy) starts from a model that answers first and writes too much. It uses pairs of the model's own replies. Both replies of a pair are longer than the limit of 30 words, and the shorter one is chosen. Every run replays the part 1 conversations. Test: 60 new deadline questions, which no choice of pairs or checkpoints was based on, and the 60 conversations of the part 1 test.
 
 | Configuration | Preferred replies, of 60 | Over 30 words | Mean words | Part 1 conversations passed, of 60 |
 | --- | ---: | ---: | ---: | ---: |
