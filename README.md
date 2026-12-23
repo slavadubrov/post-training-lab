@@ -103,7 +103,7 @@ The gain is measured against the better of the controls. The command prints `ACC
 
 ### Train on preference pairs with DPO
 
-DPO learns from two replies to the same prompt, one marked as better. It starts from a model that already does the task, so train with `sft` first.
+DPO learns from two replies to the same prompt, one marked as better. It starts from a model that already does the task, so train with `sft` first. If you have a good reply for every prompt, also try `sft` on those replies before DPO. In [both experiments](#results-of-part-2-a-preference-with-dpo) below, that did about as well as DPO or better, and in less time.
 
 ```sh
 # 1. Save the SFT model as one directory. It is the start and the frozen reference of the DPO run.
@@ -273,6 +273,27 @@ What the runs show:
 - The rejected side decides what DPO avoids. The run on 168 pairs ranked the chosen reply first in 98% of validation pairs and wrote a wrong "Yes" in 31 of 60 test replies, because no pair rejected a wrong verdict.
 - Replay rows train toward the earlier replies directly. DPO needs the SFT term on the chosen reply to hold the new behavior against them.
 
+### When the better reply is not good enough to copy
+
+In the pairs above, every chosen reply follows all rules, so SFT can copy it. The [second experiment](tasks/order_support/README.md#part-2-second-experiment-the-better-reply-is-not-good-enough-to-copy) starts from a model that answers first and writes too much. It uses pairs of the model's own replies. Both replies of a pair are longer than the limit of 30 words, and the shorter one is chosen. Every run replays the part 1 conversations. Test: 60 new deadline questions and the 60 conversations of the part 1 test.
+
+| Configuration | Preferred replies, of 60 | Over 30 words | Mean words | Part 1 conversations passed, of 60 |
+| --- | ---: | ---: | ---: | ---: |
+| Starting model | 3 | 57 | 42.2 | 58 |
+| SFT on the shorter replies | 2 | 58 | 37.9 | 58 |
+| SFT, second seed | 2 | 58 | 37.2 | not measured |
+| DPO, one epoch | 52 | 0 | 16.4 | 58 |
+| DPO, second seed | 51 | 0 | 16.3 | not measured |
+| DPO + SFT term 0.2, one epoch | 52 | 6 | 21.9 | 59 |
+| DPO + SFT term 0.2, second seed | 49 | 8 | 20.7 | not measured |
+| Control: SFT on good replies | 58 | 0 | 15.2 | 60 |
+
+- These pairs leave out every good reply on purpose, to show what happens when nobody can supply one. SFT from the same model on good replies reaches 58 of 60, so DPO is only needed here because the file contains no good reply.
+- SFT copies the length of its file. DPO learns the comparison and goes below the limit, although no reply in its pairs does.
+- Both DPO runs are best after the first epoch. After the second one the validation loss is lower and the replies are worse. With the SFT term they are long again, because the term also teaches what is wrong with the chosen replies. Without it, many no longer answer first, because both replies of every pair do and the DPO term ignores what they share. A second seed shows both effects again.
+
+[`run_dpo_flawed.sh`](tasks/order_support/run_dpo_flawed.sh) repeats this experiment.
+
 ### The same pairs in TRL and Unsloth MLX
 
 [`frameworks/`](frameworks) trains the same 252 pairs with two libraries: [Hugging Face TRL](frameworks/trl/README.md) 1.19 on PyTorch MPS and [Unsloth's MLX trainer](frameworks/unsloth_mlx/README.md). All rows use the same model, rank-8 adapter, β 0.1, learning rate 5e-6, seed and 504 steps. Time and peak memory come from `/usr/bin/time -l` on a MacBook Pro M5 Max with 64 GB and include loading, the reference scores, training and pair validation. The records and every generated reply are in [`results/order_support/qwen3.5-4b/frameworks`](results/order_support/qwen3.5-4b/frameworks).
@@ -298,7 +319,7 @@ Which one to use: on a Mac, Unsloth MLX for a plain DPO run. TRL when the run ne
 
 - Tested on Apple Silicon only. The NVIDIA path uses the same code. `--four-bit` and `--full` have unit tests on a small random model and no run on a real one.
 - Training uses one example per step and a constant learning rate. That is enough for a few hundred examples and slow for many thousands.
-- Part 2 used its test set in two rounds, and the differences between its final configurations are one or two replies out of 60.
+- The first experiment of part 2 used its test set in two rounds, and the differences between its final configurations are one or two replies out of 60.
 - The order-support data is synthetic, and no person has reviewed the full set. The adapters pass every validation and test conversation, so this task cannot show a gain from a later method. The next parts need harder cases.
 
 ## What the next parts add

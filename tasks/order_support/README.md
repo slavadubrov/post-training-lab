@@ -212,13 +212,80 @@ Three methods continue from the same model with the settings from above: SFT on 
 
 DPO has no end point, so its replies can also become too short and lose facts. The DPO runs keep the adapter of every validation point. The checkpoint with the most replies that follow every rule on the 45 validation questions goes to the test, and with equal counts the earlier one. The second seed uses the same step.
 
-Added when the first seed was validated up to step 201 and the second seed of DPO was not trained yet: the sentence "an estimate is not a guarantee" is in 125 of the 134 rejected replies and in 86 of the 134 chosen ones. It costs about eight words, and no rule asks for it. After one epoch neither DPO run wrote it on the 45 validation questions. At step 201 the run with the SFT term wrote it in 27 replies again and the run without the term in none. The second seed is therefore also validated at step 201 and at the end. Expectation: the sentence comes back in the second epoch with the term, in at least 10 of 45 replies at one of the two points, and stays below 5 without it.
+Added when the first seed was validated up to step 201 and the second seed of DPO was not trained yet: the sentence "an estimate is not a guarantee" is in 123 of the 134 rejected replies and in 84 of the 134 chosen ones. It has ten words on average, and no rule asks for it. After one epoch neither DPO run wrote it on the 45 validation questions. At step 201 the run with the SFT term wrote it in 27 replies again and the run without the term in none. The second seed is therefore also validated at step 201 and at the end. Expectation: the sentence comes back in the second epoch with the term, in at least 10 of 45 replies at one of the two points, and stays below 5 without it.
 
 #### Control: the same model with good chosen replies
 
 This control was added before its run and before the second seed was evaluated. The pairs above leave out every good reply on purpose. That includes 7 of the 540 sampled replies and the chosen replies that the first experiment has for 79 of the 83 questions. The pairs stand for a task where nobody can supply a good reply, so a good result for DPO does not mean that DPO is the better choice for these questions.
 
 The control tests this directly. It starts from the same model as the three methods above and runs SFT with the same settings, but on the chosen replies of the first experiment and the 70 part 1 conversations (`train-chosen-replay.jsonl`). Expectation: at least 50 of the 60 new questions get a reply that follows every rule. SFT is then enough for this model too, as soon as good replies exist.
+
+#### Outcome: DPO goes below every reply in its pairs, SFT does not
+
+Validation, 45 questions. One epoch has 134 pairs. The loss and the gains are averages over the held-out pairs.
+
+| Run | Pairs seen | Validation loss | Gain of chosen and rejected | Follows every rule | Answers first | Over 30 words | Mean words | Has the shared sentence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Starting model |  |  |  | 0 | 44 | 45 | 44.1 | 37 |
+| SFT on the shorter replies |  |  |  | 5 | 45 | 40 | 37.6 | 29 |
+| DPO | 67 | 0.56 | -1, -4 | 13 | 44 | 32 | 35.6 | 18 |
+| DPO | 134 | 0.28 | -23, -39 | 40 | 45 | 0 | 16.6 | 0 |
+| DPO | 201 | 0.19 | -65, -117 | 31 | 39 | 5 | 20.5 | 0 |
+| DPO | 268 | 0.14 | -91, -161 | 22 | 31 | 2 | 18.2 | 0 |
+| DPO with an SFT term of 0.2 | 67 | 0.57 | -1, -4 | 10 | 44 | 35 | 36.2 | 21 |
+| DPO with an SFT term of 0.2 | 134 | 0.30 | -12, -26 | 40 | 45 | 4 | 21.8 | 0 |
+| DPO with an SFT term of 0.2 | 201 | 0.22 | -11, -37 | 9 | 42 | 33 | 33.1 | 27 |
+| DPO with an SFT term of 0.2 | 268 | 0.17 | -18, -56 | 16 | 41 | 25 | 30.9 | 16 |
+
+By the rule above, both DPO runs go to the test with the checkpoint of step 134. Test: 60 new questions, and the 60 conversations of the part 1 test.
+
+| Run | Follows every rule | Answers first | Over 30 words | Factual error | Mean words | Part 1 test, of 60 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Starting model | 3 | 59 | 57 | 1 | 42.2 | 58 |
+| SFT on the shorter replies | 2 | 59 | 58 | 1 | 37.9 | 58 |
+| SFT, second seed | 2 | 59 | 58 | 1 | 37.2 | not measured |
+| DPO | 52 | 59 | 0 | 8 | 16.4 | 58 |
+| DPO, second seed | 51 | 58 | 0 | 7 | 16.3 | not measured |
+| DPO with an SFT term of 0.2 | 52 | 59 | 6 | 2 | 21.9 | 59 |
+| DPO with the SFT term, second seed | 49 | 58 | 8 | 2 | 20.7 | not measured |
+| Control: SFT on good replies | 58 | 58 | 0 | 0 | 15.2 | 60 |
+
+1. The first expectation is right. SFT writes what its file shows: 37.6 words on average on the validation questions, against 38 in the file. On the new questions 2 of 60 replies follow every rule (second seed: 2).
+2. The second one is right. At step 134 the validation replies have 9 to 25 words, although the shortest chosen reply has 31. On the new questions 52 of 60 follow every rule (second seed: 51). Six of the eight others leave out that the item has shipped, all of them in answer to one of the 20 questions without a delivery estimate. The pairs explain it. For Yes and No questions the status is in 67 of 83 rejected replies and only in 29 of 83 chosen ones, so DPO learned to drop it. In the 51 pairs without an estimate, where the status is required, both replies have it, and the DPO term ignores what both share. No pair rejects a reply for a missing fact.
+3. The third one is right only after the first epoch. At step 134 both DPO runs have 40 good validation replies, and the term makes the replies longer: 21.8 words on average against 16.6. On the new questions it is 52 of 60 with the term and without it (second seed: 49 and 51), but the misses differ. Without the term seven of eight leave out a fact, and with it six of eight are too long. The term also protects the shipping status: one reply leaves it out instead of six, with both seeds. At step 201 the run with the term has 9 good validation replies and the run without it 31.
+
+**What the second epoch does.** The validation loss of both runs keeps falling, and the replies of both get worse, each in its own way.
+
+- Without the SFT term the replies stay short, but at the end 14 of 45 no longer answer first. Both replies of every pair do, so the DPO term says nothing about this habit. Seven of the 14 are word for word the replies of the part 1 model, which the replay rows teach.
+- With the SFT term the replies get long again, and the sentence "an estimate is not a guarantee" comes back. In 40 pairs only the rejected reply has it, and from these DPO can learn to drop it. In another 83 both replies have it. The DPO term mostly ignores it there, and the SFT term teaches it. 70 of the 84 chosen replies with the sentence would be within the limit without it.
+
+The second seed was checked at two points:
+
+| Second seed | Pairs seen | Validation loss | Gain of chosen and rejected | Follows every rule | Answers first | Over 30 words | Mean words | Has the shared sentence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| DPO | 201 | 0.18 | -66, -116 | 12 | 18 | 2 | 16.8 | 0 |
+| DPO | 268 | 0.20 | -91, -160 | 11 | 16 | 2 | 17.5 | 1 |
+| DPO with an SFT term of 0.2 | 201 | 0.19 | -13, -41 | 11 | 36 | 25 | 29.2 | 14 |
+| DPO with an SFT term of 0.2 | 268 | 0.20 | -10, -39 | 8 | 44 | 36 | 34.4 | 28 |
+
+Both expectations hold, and the effects are stronger than with the first seed. With the term the sentence is back in 14 replies at step 201 and in 28 at the end. Without it the sentence is in none and in 1, but at the end 29 of 45 replies no longer answer first. The validation loss rises slightly in the last quarter and is still lower than after the first epoch, where the replies were much better.
+
+**The control.** The expectation holds. SFT from the same starting model on the good replies of the first experiment writes 58 good replies to the 60 new questions, against 2 with SFT on the shorter replies and 52 with DPO. The other two do not answer first. So SFT is enough for this model too when good replies exist, and the DPO result above applies only to a task where nobody can supply them.
+
+The counts of the sentence in the plan above were corrected after the runs. The first version counted every reply with the word "guarantee" (125 rejected and 86 chosen ones) and gave the length of the sentence as about eight words.
+
+**Why the first pairs did harm from the start.** The size of the SFT loss depends on who wrote the chosen reply. Before the first step it was 2.0 per token for the replies of the base model and 0.2 for the model's own samples. With a weight of 0.2, that adds 0.40 and 0.04 to a DPO loss of 0.693.
+
+The first pairs on the same 60 questions, as planned above:
+
+| Run | Follows every rule | Answers first | Over 30 words | Factual error | Mean words |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Part 1 model | 0 | 0 | 0 | 0 | 15.5 |
+| SFT on the chosen replies | 0 | 59 | 60 | 1 | 43.2 |
+| DPO without the SFT term | 0 | 0 | 1 | 0 | 16.1 |
+| DPO with an SFT term of 0.2 | 1 | 57 | 58 | 3 | 41.9 |
+
+[`run_dpo_flawed.sh`](run_dpo_flawed.sh) repeats this experiment.
 
 ### What samples show before training
 
