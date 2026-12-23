@@ -159,4 +159,46 @@ All runs start from the part 1 model, train a rank-8 adapter for two epochs and 
 2. DPO without the SFT term learns to answer first and does not learn the length, because both sides of a pair share it. At least 30 more replies than with SFT follow every rule.
 3. The SFT term teaches the length. With a larger weight the replies get longer, and fewer of them follow every rule.
 
-[`run_dpo_flawed.sh`](run_dpo_flawed.sh) repeats this part.
+### Outcome: these pairs do not change the replies
+
+Validation, 45 questions:
+
+| Run | Follows every rule | Answers first | Over 30 words | Mean words |
+| --- | ---: | ---: | ---: | ---: |
+| Starting model | 0 | 0 | 0 | 15.8 |
+| SFT on the chosen replies | 0 | 44 | 45 | 44.1 |
+| DPO without the SFT term | 0 | 0 | 1 | 16.4 |
+
+The first expectation is right: SFT copied the chosen replies, their length included.
+
+The second one is wrong. By its training record, DPO without the SFT term went well: the validation loss fell from 0.693 to 0.05, and in 99% of the held-out pairs the chosen reply ranked first. But the model still writes its old replies, and 32 of 45 are identical to those of the starting model.
+
+The reason is in the data. The base model wrote the replies under an instruction that asks for a long explanation, and the starting model would almost never write any of them. These are the average log-probabilities on the validation questions:
+
+| Reply | Before DPO | After DPO |
+| --- | ---: | ---: |
+| Chosen reply of the pair | -130 | -154 |
+| Rejected reply of the pair | -110 | -299 |
+| The starting model's own reply, in no pair | -0.3 | -1.3 |
+
+DPO moved the two unlikely replies away from each other. The model's own reply is in no pair, so it stayed by far the most probable one. Pairs change what a model writes only if their replies resemble what it writes now.
+
+### The same question with the model's own replies
+
+The SFT run above gives a natural new start: its model answers first, and only the length is wrong. The corrected experiment continues from there. The merged SFT model answers each of the 90 training questions six times at a temperature of 0.8. `preferences pairs --shorter` pairs the shortest reply to a question with the longest, and the second shortest with the second longest, if they differ by at least five words. Both replies of a pair are correct, answer first and have more than 30 words. So the shorter one is better, and neither is good enough to copy.
+
+| File | Use |
+| --- | --- |
+| `*-shorter-replies.jsonl` | The model's own replies, six per training question and four per validation question |
+| `*-shorter-pairs.jsonl` | The pairs |
+| `*-shorter-chosen.jsonl`, `train-shorter-chosen-replay.jsonl` | Only the shorter replies, for SFT, without and with the 70 part 1 conversations |
+
+#### Expectations, written before the runs
+
+Three methods continue from the same model with the settings from above: SFT on the shorter replies, DPO without the SFT term, and DPO with the term at 0.2. A second seed repeats all three. It replaces the second seed that was planned for the first pairs.
+
+1. SFT makes the replies about as long as those in its file. The average stays above 30 words, and at most 6 of 60 test replies follow every rule.
+2. DPO without the SFT term gets shorter than the replies in the file, because the pairs only say that shorter is better. At least 30 of 60 test replies follow every rule.
+3. The SFT term holds the length near the chosen replies, so fewer replies follow every rule than without it.
+
+DPO has no end point, so its replies can also become too short and lose facts. The DPO runs keep the adapter of every validation point. The checkpoint with the most replies that follow every rule on the 45 validation questions goes to the test, and with equal counts the earlier one. The second seed uses the same step.
