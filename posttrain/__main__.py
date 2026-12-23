@@ -89,7 +89,10 @@ def main() -> None:
             action="store_true",
             help="need less memory: compute activations again in the backward pass",
         )
-        command.add_argument("--learning-rate", type=float, default=1e-4)
+        # DPO needs a much lower rate. With 1e-4 the order-support model repeated one word.
+        command.add_argument(
+            "--learning-rate", type=float, default=5e-6 if name == "dpo" else 1e-4
+        )
         command.add_argument("--max-length", type=int, default=2048)
         if name != "check":
             command.add_argument("--valid")

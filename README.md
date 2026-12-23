@@ -113,15 +113,19 @@ uv run python -m posttrain merge --model MODEL --adapter run/sft/adapter --out r
 uv run python -m posttrain sample --model run/sft-model --data prompts.jsonl \
     --samples 4 --temperature 0.8 --out replies.jsonl
 
-# 3. Train. Prints the validation loss, the two gains and how often the chosen reply ranks first.
+# 3. Train. Prints the validation loss, the two gains and how often the chosen reply ranks first,
+#    and saves the adapter each time as run/dpo/step-N.
 uv run python -m posttrain dpo --model run/sft-model --pairs pairs.jsonl --valid valid-pairs.jsonl \
-    --rank 8 --beta 0.1 --out run/dpo
+    --rank 8 --beta 0.1 --learning-rate 5e-6 --valid-every 50 --keep-checkpoints --out run/dpo
 
-# 4. Evaluate complete answers as before, and compare with the starting model
+# 4. Evaluate complete answers as before, and compare with the starting model. The loss does not
+#    show which checkpoint is best, so evaluate several (here step 50) and the last one.
 uv run python -m posttrain eval --model run/sft-model --data valid.jsonl --out run/start
-uv run python -m posttrain eval --model run/sft-model --data valid.jsonl --out run/dpo-eval \
+uv run python -m posttrain eval --model run/sft-model --data valid.jsonl --out run/dpo-50 \
+    --adapter run/dpo/step-50/adapter
+uv run python -m posttrain eval --model run/sft-model --data valid.jsonl --out run/dpo-last \
     --adapter run/dpo/adapter
-uv run python -m posttrain compare --control run/start --candidate run/dpo-eval
+uv run python -m posttrain compare --control run/start --candidate run/dpo-50
 
 # 5. Measure what any adapter did to the chosen and the rejected replies of a pair file
 uv run python -m posttrain margins --model run/sft-model --adapter run/dpo/adapter \
@@ -140,6 +144,8 @@ A pair row holds the prompt as `messages`, ending before the reply, and the two 
 - The first validation line must show a loss of 0.693 and gains of 0. `--beta` defaults to 0.1; a higher value keeps the model closer to the starting model.
 - `margins` works with an adapter from `sft` too. It shows what further SFT on the chosen replies did to the rejected ones.
 
+- Take the pairs from replies of the starting model. Pairs that it would never write improve the loss and leave its replies as they were, as [the second experiment](tasks/order_support/README.md#outcome-these-pairs-do-not-change-the-replies) shows.
+
 Two flags change what a DPO run learns:
 
 | Flag | What it adds | Use it when |
@@ -155,7 +161,7 @@ Replay without the SFT term kept the earlier behavior and lost a third of the ne
 | --- | --- | --- |
 | `--rank` | 16 | Size of the LoRA matrices. Alpha is twice the rank. |
 | `--target-modules` | `all-linear` | Layers that get an adapter. Name modules to train fewer. |
-| `--learning-rate` | 1e-4 | Constant, with AdamW and gradient clipping at 1.0. |
+| `--learning-rate` | 1e-4, for `dpo` 5e-6 | Constant, with AdamW and gradient clipping at 1.0. DPO with 1e-4 or 2e-5 did worse in the task below. |
 | `--epochs` | 2 | Passes over the training file, one example per step. |
 | `--seed` | 42 | Fixes the adapter's starting values and the order of examples. |
 | `--full` | off | Train all weights in 32-bit precision and save a whole model. |
