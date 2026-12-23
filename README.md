@@ -143,17 +143,16 @@ A pair row holds the prompt as `messages`, ending before the reply, and the two 
 - Only the reply is scored. Tool calls in `messages` are part of the prompt.
 - The first validation line must show a loss of 0.693 and gains of 0. `--beta` defaults to 0.1; a higher value keeps the model closer to the starting model.
 - `margins` works with an adapter from `sft` too. It shows what further SFT on the chosen replies did to the rejected ones.
-
 - Take the pairs from replies of the starting model. Pairs that it would never write improve the loss and leave its replies as they were, as [the second experiment](tasks/order_support/README.md#outcome-these-pairs-do-not-change-the-replies) shows.
 
 Two flags change what a DPO run learns:
 
 | Flag | What it adds | Use it when |
 | --- | --- | --- |
-| `--sft-weight 0.2` | The SFT loss of the chosen reply, times this weight, in every pair step | The wording of the chosen replies matters, or you use `--replay` |
+| `--sft-weight 0.2` | The SFT loss of the chosen reply, times this weight, in every pair step | The chosen replies are good enough to copy. Leave it out when they are only better than the rejected ones |
 | `--replay old.jsonl` | The rows of an SFT training file, mixed into the shuffled steps and trained with the SFT loss | The model has earlier behavior that the pairs do not cover |
 
-Replay without the SFT term kept the earlier behavior and lost a third of the new one in the task below. Use both together.
+In the first experiment below, where the chosen replies are good, replay without the SFT term kept the earlier behavior and lost a third of the new one. With both flags the run kept both.
 
 ### Settings
 
@@ -166,7 +165,7 @@ Replay without the SFT term kept the earlier behavior and lost a third of the ne
 | `--seed` | 42 | Fixes the adapter's starting values and the order of examples. |
 | `--full` | off | Train all weights in 32-bit precision and save a whole model. |
 | `--four-bit` | off | Load the base model in 4-bit precision (QLoRA). NVIDIA only. |
-| `--gradient-checkpointing` | off | Compute most activations again in the backward pass instead of keeping them. The gradients are the same. A DPO step of the task below then needs 15 GB instead of 40. |
+| `--gradient-checkpointing` | off | Compute most activations again in the backward pass instead of keeping them. The gradients are the same. The DPO runs of the task below then need 13 GB, and 16 GB at the peak, instead of 40. |
 | `--max-new-tokens` | 192 | Limit for one generated message at evaluation. |
 
 Every `sft` and `eval` run writes a record next to its output: the model and its commit, the hash of the chat template, the data file and its hash, the settings, the package versions and the commit of this code.

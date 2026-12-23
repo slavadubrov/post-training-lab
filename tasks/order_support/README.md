@@ -168,6 +168,7 @@ Validation, 45 questions:
 | Starting model | 0 | 0 | 0 | 15.8 |
 | SFT on the chosen replies | 0 | 44 | 45 | 44.1 |
 | DPO without the SFT term | 0 | 0 | 1 | 16.4 |
+| DPO with an SFT term of 0.2 | 2 | 42 | 42 | 41.9 |
 
 The first expectation is right: SFT copied the chosen replies, their length included.
 
@@ -181,7 +182,9 @@ The reason is in the data. The base model wrote the replies under an instruction
 | Rejected reply of the pair | -110 | -299 |
 | The starting model's own reply, in no pair | -0.3 | -1.3 |
 
-DPO moved the two unlikely replies away from each other. The model's own reply is in no pair, so it stayed by far the most probable one. Pairs change what a model writes only if their replies resemble what it writes now.
+DPO moved the two unlikely replies away from each other. The model's own reply is in no pair, so it stayed by far the most probable one. Pairs change what a model writes only if their replies resemble what it writes now. The first experiment met this condition, because one rejected reply per prompt was the starting model's own reply.
+
+With the SFT term, the same pairs did change the replies. The term taught everything the chosen replies have in common, which is the answer at the start and also the length: 42 of 45 replies answer first, and 42 are too long. That answers the third expectation. The run with a weight of 1.0 was left out, because 0.2 already makes almost every reply too long.
 
 ### The same question with the model's own replies
 
