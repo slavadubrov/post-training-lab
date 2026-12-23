@@ -214,6 +214,12 @@ DPO has no end point, so its replies can also become too short and lose facts. T
 
 Added when the first seed was validated up to step 201 and the second seed of DPO was not trained yet: the sentence "an estimate is not a guarantee" is in 125 of the 134 rejected replies and in 86 of the 134 chosen ones. It costs about eight words, and no rule asks for it. After one epoch neither DPO run wrote it on the 45 validation questions. At step 201 the run with the SFT term wrote it in 27 replies again and the run without the term in none. The second seed is therefore also validated at step 201 and at the end. Expectation: the sentence comes back in the second epoch with the term, in at least 10 of 45 replies at one of the two points, and stays below 5 without it.
 
+#### Control: the same model with good chosen replies
+
+This control was added before its run and before the second seed was evaluated. The pairs above leave out every good reply on purpose. That includes 7 of the 540 sampled replies and the chosen replies that the first experiment has for 79 of the 83 questions. The pairs stand for a task where nobody can supply a good reply, so a good result for DPO does not mean that DPO is the better choice for these questions.
+
+The control tests this directly. It starts from the same model as the three methods above and runs SFT with the same settings, but on the chosen replies of the first experiment and the 70 part 1 conversations (`train-chosen-replay.jsonl`). Expectation: at least 50 of the 60 new questions get a reply that follows every rule. SFT is then enough for this model too, as soon as good replies exist.
+
 ### What samples show before training
 
 This check was added after the training runs. It asks whether a few samples of a starting model would have shown which method fits. Both starting models answered the 45 validation questions at a temperature of 0.8. `preferences samples` counts, for every rule, the questions where none, some or all of the replies follow it.
