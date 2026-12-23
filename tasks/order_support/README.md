@@ -132,3 +132,31 @@ The second test is not a first look at the test data. The ideas in step 4 came f
 ### Outcome
 
 The tables are in the [main README](../../README.md#results-of-part-2-a-preference-with-dpo). With replay, further SFT and DPO both reach 58 to 60 preferred replies of 60 and keep 59 or 60 part 1 conversations. DPO with wrong verdicts on the rejected side wrote no wrong verdict in any evaluation. SFT wrote one or two until it had three times the prompts.
+
+## Part 2, second experiment: the better reply is not good enough to copy
+
+In the first experiment the chosen replies follow every rule, and further SFT solves the task as well as DPO does. That is the easy case. Often a team can only say which of two replies is better, and the better one still has a fault. This experiment uses such pairs. It asks two questions:
+
+1. Can SFT still solve the task when no reply in the file follows every rule?
+2. In the first experiment the SFT term on the chosen reply helped DPO. What does it do when the chosen reply has a fault?
+
+### Data
+
+The customers and questions are the ones of the first experiment. The base model answers them again under two instructions that ask for a full explanation, and one of the two also asks for the answer first. The rubric keeps the accurate replies with more than 30 words. The chosen reply starts with the correct verdict. The rejected reply starts with the shipment and gives the verdict later or not at all. So both break the length rule, and they differ in where the answer is. Each pair joins the two replies that are closest in length. The base model often answers "it will not arrive", which the rubric counts as a promise, so the customers whose answer is No were sampled four more times to keep the three verdicts balanced. As in the first experiment, one more pair per prompt rejects the chosen reply with the wrong verdict.
+
+| File | Use |
+| --- | --- |
+| `*-flawed-prompts*.jsonl`, `*-flawed-replies*.jsonl` | The two instructions, and the replies sampled with them |
+| `*-flawed-pairs.jsonl`, `*-flawed-pairs-contrast.jsonl` | The pairs, without and with the wrong verdicts |
+| `*-flawed-chosen.jsonl`, `train-flawed-chosen-replay.jsonl` | Only the chosen replies, for SFT, without and with the 70 part 1 conversations |
+| `fresh.jsonl` | 60 new test questions. No customer, order or item occurs in any other set |
+
+### Expectations, written before the runs
+
+All runs start from the part 1 model, train a rank-8 adapter for two epochs and replay the 70 part 1 training conversations. SFT uses the learning rate 2e-5 and DPO 5e-6, the values of the first experiment. DPO runs with three weights of the SFT term: 0, 0.2 and 1.0. No run is selected: all of them are reported on the 60 new questions. Three runs of the first experiment, with replay and good chosen replies, answer the same questions for comparison.
+
+1. SFT copies the chosen replies. It answers first, its replies are longer than 30 words on average, and at most 6 of 60 follow every rule.
+2. DPO without the SFT term learns to answer first and does not learn the length, because both sides of a pair share it. At least 30 more replies than with SFT follow every rule.
+3. The SFT term teaches the length. With a larger weight the replies get longer, and fewer of them follow every rule.
+
+[`run_dpo_flawed.sh`](run_dpo_flawed.sh) repeats this part.

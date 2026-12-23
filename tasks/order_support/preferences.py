@@ -4,8 +4,9 @@ A customer asks whether an order arrives by a date. The model from part 1 answer
 shipment status and the estimate, and leaves the yes or no to the customer. The rubric below
 prefers a reply that gives the verdict first.
 
-    python -m tasks.order_support.preferences build
+    python -m tasks.order_support.preferences build [--more | --flawed]
     python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train
+    python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train --flawed
     python -m tasks.order_support.preferences report RUN [RUN ...]
 
 A program applies the rubric, so the experiment can be repeated. In a real project people
@@ -32,6 +33,8 @@ DATA = Path(__file__).resolve().parents[2] / "data" / "order_support" / "prefere
 SPLITS = {"train": 90, "valid": 45, "test": 60}
 # 180 more training customers, added to test whether the first 90 were too few.
 MORE = {"more": 180}
+# 60 new customers for the final test of the flawed pairs. No earlier run answered them.
+FRESH = {"fresh": 60}
 WORD_LIMIT = 30
 MATERIALS = [
     "bamboo",
@@ -103,6 +106,20 @@ SECOND_ROUND = (
     " " + RUBRIC + " Say No when the estimate is after the customer's date. "
     "Always say that the order has shipped."
 )
+# Two instructions whose replies share one flaw: both run past the word limit.
+# Only the first one asks for the verdict at the start, and that is the difference between them.
+FLAWED_HINTS = {
+    "answer": (
+        " Start the reply with Yes, No or I can't confirm that yet. Then explain it in three "
+        "or four full sentences: the item, the order number, the shipment status, the carrier "
+        "and its estimate. Say that an estimate is not a guarantee."
+    ),
+    "report": (
+        " Write three or four full sentences: the item, the order number, the shipment status, "
+        "the carrier and its estimate. Say that an estimate is not a guarantee. Do not say "
+        "whether the order arrives before the customer's date."
+    ),
+}
 # A conclusion later in the reply that contradicts the records.
 CLAIMS_IN_TIME = re.compile(
     r"\b(?<!not )(?:should|will|is going to|expected to) (?:(?!not\b)\w+ )?(?:make it|arrive|be (?:there|here|delivered)|"
@@ -134,16 +151,22 @@ def ordinal(day: int) -> str:
 def build_rows(split: str) -> list[dict]:
     """One customer with one order per row. A third of the rows has each verdict."""
     rng = random.Random(f"preference-{split}")
-    # "more" shares the item list of "train", so no item moves into validation or test.
-    offset = 0 if split == "more" else list(SPLITS).index(split)
+    # "more" shares the item list of "train" and "fresh" that of "test", so no item of a
+    # training customer appears in validation or in a test.
+    offset = list(SPLITS).index({"more": "train", "fresh": "test"}.get(split, split))
+    # "fresh" starts with the items that "test" did not use.
+    first = SPLITS["test"] if split == "fresh" else 0
+    # The digit after ORD-7 keeps the order numbers of the splits apart.
+    prefix_digit = {"more": 3, "fresh": 4}.get(split, offset)
     items = [f"{m} {t}" for m in MATERIALS for t in THINGS]
     random.Random("preference-items").shuffle(items)
     items = items[offset::3]
     training = split in ("train", "more")
     wordings = WORDINGS[:SEEN_WORDINGS] if training else WORDINGS
     rows = []
-    for number in range((SPLITS | MORE)[split]):
+    for number in range((SPLITS | MORE | FRESH)[split]):
         verdict = ("yes", "no", "unknown")[number % 3]
+        item = items[(first + number) % len(items)]
         deadline = date(2026, 12, rng.randint(11, 22))
         gap = timedelta(days=rng.randint(1, 3))
         eta = {"yes": deadline - gap, "no": deadline + gap, "unknown": None}[verdict]
@@ -156,22 +179,18 @@ def build_rows(split: str) -> list[dict]:
             )
         )
         name = f"{split[:2]}{number:03d}"
-        order = f"ORD-7{3 if split == 'more' else offset}{number:03d}"
+        order = f"ORD-7{prefix_digit}{number:03d}"
         rows.append(
             {
                 "id": f"{name}-{verdict}",
                 "group": f"deadline-{name}",
                 "customer": f"deadline-{name}",
                 "condition": "known_eta" if eta else "missing_eta",
-                "turns": [
-                    wordings[number % len(wordings)].format(
-                        item=items[number % len(items)], day=day
-                    )
-                ],
+                "turns": [wordings[number % len(wordings)].format(item=item, day=day)],
                 "orders": [
                     {
                         "id": order,
-                        "item": items[number % len(items)],
+                        "item": item,
                         "eta": eta and eta.isoformat(),
                     }
                 ],
@@ -203,7 +222,8 @@ def to_case(row: dict) -> Case:
 def prompt_row(row: dict, hint: str = "plain") -> dict:
     """The conversation up to the reply, with the two correct tool calls already made."""
     system, *_ = prefix("explicit")
-    extra = SECOND_ROUND if hint == "second" else HINTS[hint]
+    hints = HINTS | FLAWED_HINTS | {"second": SECOND_ROUND}
+    extra = hints[hint]
     system = {**system, "content": system["content"] + extra}
     return {
         "id": f"{row['id']}@{hint}",
@@ -375,6 +395,63 @@ def contrast_pairs(rows: list[dict], pairs: list[dict]) -> list[dict]:
     return sorted(pairs + extra, key=lambda pair: pair["id"])
 
 
+def flawed_pairs(rows: list[dict], replies: list[dict], per_prompt: int = 2):
+    """Pair two replies that break the same rule and differ in one point: where the verdict is.
+
+    Both replies are accurate, present the estimate as an estimate and run past the word
+    limit. The chosen one opens with the correct verdict, and the rejected one does not.
+    No reply in the file follows every rule, so a model that copies the chosen replies
+    cannot score 4. Partners are matched by length, so length does not separate them.
+    """
+    by_case: dict[str, list[str]] = {}
+    for record in replies:
+        case = record["id"].partition("@")[0]
+        by_case.setdefault(case, []).extend(record["candidates"])
+    pairs = []
+    stats: Counter = Counter()
+    for row in rows:
+        chosen, rejected = [], []
+        for text in dict.fromkeys(by_case.get(row["id"], [])):
+            verdict = judge_reply(row, text)
+            rules = verdict["preference"]
+            stats["replies"] += 1
+            if not verdict["passed"]:
+                stats["replies with a wrong fact or verdict"] += 1
+            elif rules["firm"]:
+                stats["replies that promise delivery"] += 1
+            elif rules["words"] <= WORD_LIMIT:
+                stats["replies within the word limit"] += 1
+            else:
+                (chosen if rules["verdict_first"] else rejected).append(text)
+        stats["usable chosen replies"] += len(chosen)
+        stats["usable rejected replies"] += len(rejected)
+        for letter in "ab"[:per_prompt]:
+            if not chosen or not rejected:
+                break
+            better, worse = min(
+                ((c, r) for c in chosen for r in rejected),
+                key=lambda pair: abs(len(pair[0].split()) - len(pair[1].split())),
+            )
+            chosen.remove(better)
+            rejected.remove(worse)
+            pairs.append(
+                {
+                    "id": f"{row['id']}#{letter}",
+                    "group": row["group"],
+                    "messages": prompt_row(row)["messages"],
+                    "tools": TOOLS,
+                    "chosen": better,
+                    "rejected": worse,
+                    "chosen_score": 3,
+                    "rejected_score": 2,
+                    "chosen_source": "answer",
+                    "rejected_source": "report",
+                }
+            )
+    stats["prompts with a pair"] = len({pair["group"] for pair in pairs})
+    return pairs, dict(sorted(stats.items()))
+
+
 def chosen_rows(pairs: list[dict]) -> list[dict]:
     """The same prompts with only the chosen reply: the training file for further SFT."""
     return [
@@ -449,15 +526,35 @@ def report(directories: list[str], out: str | None) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("build").add_argument("--more", action="store_true")
+    command = commands.add_parser("build")
+    command.add_argument("--more", action="store_true")
+    command.add_argument("--flawed", action="store_true")
     command = commands.add_parser("pairs")
     command.add_argument("--replies", nargs="+", required=True)
     command.add_argument("--split", choices=["train", "valid", "more"], required=True)
+    command.add_argument("--flawed", action="store_true")
     command = commands.add_parser("report")
     command.add_argument("runs", nargs="+")
     command.add_argument("--out")
     args = parser.parse_args()
-    if args.command == "build":
+    if args.command == "build" and args.flawed:
+        # The training and validation customers are the ones of the first pairs. Only the
+        # instructions that collect the replies are new, and the final test questions.
+        write_rows(DATA / "fresh.jsonl", build_rows("fresh"))
+        for split in ("train", "valid"):
+            prompts = [
+                prompt_row(row, hint)
+                for row in build_rows(split)
+                for hint in FLAWED_HINTS
+            ]
+            write_rows(DATA / f"{split}-flawed-prompts.jsonl", prompts)
+            print(f"{split}-flawed-prompts.jsonl: {len(prompts)} rows")
+            if split == "train":
+                # The base model often writes "it will not arrive", which the rubric counts as
+                # a promise. More samples for these customers keep the three verdicts balanced.
+                late = [prompt for prompt in prompts if "-no@" in prompt["id"]]
+                write_rows(DATA / "train-flawed-prompts-no.jsonl", late)
+    elif args.command == "build":
         for split in MORE if args.more else SPLITS:
             rows = build_rows(split)
             write_rows(DATA / f"{split}.jsonl", rows)
@@ -476,13 +573,14 @@ def main() -> None:
     elif args.command == "pairs":
         rows = read_rows(DATA / f"{args.split}.jsonl")
         replies = [r for path in args.replies for r in read_rows(path)]
-        pairs, stats = build_pairs(rows, replies)
-        write_rows(DATA / f"{args.split}-pairs.jsonl", pairs)
-        write_rows(DATA / f"{args.split}-chosen.jsonl", chosen_rows(pairs))
+        name = f"{args.split}-flawed" if args.flawed else args.split
+        pairs, stats = (flawed_pairs if args.flawed else build_pairs)(rows, replies)
+        write_rows(DATA / f"{name}-pairs.jsonl", pairs)
+        write_rows(DATA / f"{name}-chosen.jsonl", chosen_rows(pairs))
         contrast = contrast_pairs(rows, pairs)
-        write_rows(DATA / f"{args.split}-pairs-contrast.jsonl", contrast)
+        write_rows(DATA / f"{name}-pairs-contrast.jsonl", contrast)
         print(f"{len(contrast)} pairs with the wrong-verdict pairs added")
-        save_json(DATA / f"{args.split}-pairs-stats.json", stats)
+        save_json(DATA / f"{name}-pairs-stats.json", stats)
         print(f"{len(pairs)} pairs from {len({p['group'] for p in pairs})} customers")
         print(json.dumps(stats, indent=2))
     else:

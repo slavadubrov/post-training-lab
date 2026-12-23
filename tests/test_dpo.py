@@ -8,10 +8,12 @@ from posttrain.encode import IGNORE, encode
 from tasks.order_support import grade
 from tasks.order_support.preferences import (
     SPLITS,
+    WORD_LIMIT,
     build_pairs,
     build_rows,
     chosen_rows,
     contrast_pairs,
+    flawed_pairs,
     judge_reply,
     prompt_row,
     without_deadline,
@@ -195,6 +197,43 @@ class RubricTests(unittest.TestCase):
         added = contrast_pairs([row], pairs)
         self.assertEqual([p["id"][-1] for p in added], ["a", "b", "c"])
         self.assertEqual(added[2]["rejected"], wrong)
+
+    def test_the_final_test_shares_no_item_or_order_with_training(self) -> None:
+        def values(split: str, field: str) -> set[str]:
+            return {row["orders"][0][field] for row in build_rows(split)}
+
+        fresh = build_rows("fresh")
+        self.assertEqual(len(fresh), 60)
+        for split in ("train", "more", "valid"):
+            self.assertFalse(values("fresh", "item") & values(split, "item"))
+        for split in ("train", "more", "valid", "test"):
+            self.assertFalse(values("fresh", "id") & values(split, "id"))
+
+    def test_flawed_pairs_share_the_length_flaw_and_differ_in_the_verdict(self):
+        row = row_with("yes")
+        item, order = row["orders"][0]["item"], row["orders"][0]["id"]
+        status = (
+            f"The {item} is in order {order}, which has shipped with North Parcel. The "
+            f"carrier estimates delivery on {estimate(row)}. An estimate is not a guarantee, "
+            "so the date can still change while the parcel is on its way to you."
+        )
+        long, short = f"Yes. {status}", f"Yes. The carrier estimates {estimate(row)}."
+        wrong = f"No. {status}"
+        replies = [
+            {"id": f"{row['id']}@answer", "candidates": [long, short, wrong]},
+            {"id": f"{row['id']}@report", "candidates": [status]},
+        ]
+        pairs, stats = flawed_pairs([row], replies)
+        self.assertEqual(
+            [(p["chosen"], p["rejected"]) for p in pairs], [(long, status)]
+        )
+        for reply in (long, status):
+            rules = judge_reply(row, reply)["preference"]
+            self.assertGreater(rules["words"], WORD_LIMIT)
+            self.assertLess(rules["score"], 4)
+        self.assertEqual(stats["replies within the word limit"], 1)
+        self.assertEqual(stats["replies with a wrong fact or verdict"], 1)
+        self.assertEqual(contrast_pairs([row], pairs)[1]["rejected"], wrong)
 
 
 if __name__ == "__main__":
