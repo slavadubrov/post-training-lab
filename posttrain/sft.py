@@ -42,6 +42,9 @@ def fit(
             weights, 1.0, error_if_nonfinite=True, foreach=False
         )
         optimizer.step()
+        if device == "mps":
+            # MPS keeps a buffer for every new sequence length, and memory grows each step.
+            torch.mps.empty_cache()
         losses.append(loss.item())
     return losses
 
