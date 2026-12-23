@@ -211,3 +211,14 @@ Three methods continue from the same model with the settings from above: SFT on 
 3. The SFT term holds the length near the chosen replies, so fewer replies follow every rule than without it.
 
 DPO has no end point, so its replies can also become too short and lose facts. The DPO runs keep the adapter of every validation point. The checkpoint with the most replies that follow every rule on the 45 validation questions goes to the test, and with equal counts the earlier one. The second seed uses the same step.
+
+### What samples show before training
+
+This check was added after the training runs. It asks whether a few samples of a starting model would have shown which method fits. Both starting models answered the 45 validation questions at a temperature of 0.8. `preferences samples` counts, for every rule, the questions where none, some or all of the replies follow it.
+
+| Starting model | Replies per question | Answers first: none, some, all | Within the word limit: none, some, all | Words between the shortest and the longest reply |
+| --- | ---: | ---: | ---: | ---: |
+| Part 1 model, `valid-start-samples.jsonl` | 8 | 45, 0, 0 | 0, 1, 44 | 2.1 |
+| SFT model with the long replies, `valid-shorter-replies.jsonl` | 4 | 1, 1, 43 | 44, 1, 0 | 10.4 |
+
+The part 1 model never answers first. Comparing its own replies says nothing about that, so the better replies had to come from another source, and SFT on them solved the first experiment. The replies of the second model differ in length, so they give pairs without any new text.

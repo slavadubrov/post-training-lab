@@ -18,6 +18,7 @@ from tasks.order_support.preferences import (
     build_pairs,
     build_rows,
     chosen_rows,
+    compare_samples,
     contrast_pairs,
     flawed_pairs,
     judge_reply,
@@ -337,6 +338,27 @@ class RubricTests(unittest.TestCase):
         # Two replies of nearly the same length say nothing about length.
         replies = [{"id": f"{row['id']}@model", "candidates": [close, shorter]}]
         self.assertEqual(shorter_pairs([row], replies)[0], [])
+
+    def test_compare_samples_counts_prompts_where_the_samples_differ_in_a_rule(self):
+        row = row_with("yes")
+        item = row["orders"][0]["item"]
+        report = f"Your {item} has shipped. The carrier estimates delivery on {estimate(row)}."
+        answer = f"Yes. {report}"
+        replies = [{"id": f"{row['id']}@model", "candidates": [report, answer]}]
+        result = compare_samples([row], replies)
+        self.assertEqual((result["prompts"], result["samples"]), (1, 2))
+        self.assertEqual(
+            result["prompts_by_rule"],
+            {
+                "facts correct": {"none": 0, "some": 0, "all": 1},
+                "verdict first": {"none": 0, "some": 1, "all": 0},
+                "within the word limit": {"none": 0, "some": 0, "all": 1},
+            },
+        )
+        self.assertEqual(result["mean_words_between_shortest_and_longest"], 1)
+        replies[0]["candidates"] = [report]
+        result = compare_samples([row], replies)
+        self.assertEqual(result["prompts_by_rule"]["verdict first"]["none"], 1)
 
 
 if __name__ == "__main__":

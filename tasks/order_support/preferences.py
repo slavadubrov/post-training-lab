@@ -8,6 +8,7 @@ prefers a reply that gives the verdict first.
     python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train
     python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train --flawed
     python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train --shorter
+    python -m tasks.order_support.preferences samples --replies FILE [FILE ...] --split valid
     python -m tasks.order_support.preferences report RUN [RUN ...]
 
 A program applies the rubric, so the experiment can be repeated. In a real project people
@@ -22,6 +23,7 @@ from collections import Counter
 from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
+from statistics import mean
 
 from posttrain.data import read_rows, save_json, write_rows
 
@@ -510,6 +512,39 @@ def shorter_pairs(
     return pairs, dict(sorted(stats.items()))
 
 
+def compare_samples(rows: list[dict], replies: list[dict]) -> dict:
+    """Count, for every rule, the prompts where none, some or all samples follow it.
+
+    A rule that some samples follow and others don't gives pairs from the model's own replies.
+    When no sample follows it, somebody has to write the better reply.
+    """
+    rules = {
+        "facts correct": lambda verdict: verdict["passed"],
+        "verdict first": lambda verdict: verdict["preference"]["verdict_first"],
+        "within the word limit": lambda verdict: (
+            verdict["preference"]["words"] <= WORD_LIMIT
+        ),
+    }
+    cases = {row["id"]: row for row in rows}
+    prompts = {name: {"none": 0, "some": 0, "all": 0} for name in rules}
+    spreads = []
+    by_case = candidates_by_case(replies)
+    for case, texts in by_case.items():
+        verdicts = [judge_reply(cases[case], text) for text in texts]
+        for name, follows in rules.items():
+            count = sum(follows(verdict) for verdict in verdicts)
+            group = "none" if not count else "all" if count == len(texts) else "some"
+            prompts[name][group] += 1
+        words = [verdict["preference"]["words"] for verdict in verdicts]
+        spreads.append(max(words) - min(words))
+    return {
+        "prompts": len(by_case),
+        "samples": sum(map(len, by_case.values())),
+        "prompts_by_rule": prompts,
+        "mean_words_between_shortest_and_longest": round(mean(spreads), 1),
+    }
+
+
 def chosen_rows(pairs: list[dict]) -> list[dict]:
     """The same prompts with only the chosen reply: the training file for further SFT."""
     return [
@@ -593,6 +628,9 @@ def main() -> None:
     kind = command.add_mutually_exclusive_group()
     kind.add_argument("--flawed", action="store_true")
     kind.add_argument("--shorter", action="store_true")
+    command = commands.add_parser("samples")
+    command.add_argument("--replies", nargs="+", required=True)
+    command.add_argument("--split", choices=["train", "valid"], required=True)
     command = commands.add_parser("report")
     command.add_argument("runs", nargs="+")
     command.add_argument("--out")
@@ -648,6 +686,10 @@ def main() -> None:
         save_json(DATA / f"{name}-pairs-stats.json", stats)
         print(f"{len(pairs)} pairs from {len({p['group'] for p in pairs})} customers")
         print(json.dumps(stats, indent=2))
+    elif args.command == "samples":
+        replies = [r for path in args.replies for r in read_rows(path)]
+        rows = read_rows(DATA / f"{args.split}.jsonl")
+        print(json.dumps(compare_samples(rows, replies), indent=2))
     else:
         report(args.runs, args.out)
 
