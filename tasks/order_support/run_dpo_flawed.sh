@@ -172,15 +172,18 @@ for replies in valid-start-samples valid-shorter-replies; do
 done
 
 # 11. Would other instructions be enough, without training? This control was added after the runs.
-# prompted NAME VARIANT [RUN]
+# prompted NAME VARIANT SET MODEL [RUN]
 prompted() {
-    [ -e "$RUNS/$1" ] || pt eval --model "$LONG" --task tasks.order_support --variant "$2" \
-        --template-args "$ANSWER" --data "$PREF/valid.jsonl" --out "$RUNS/$1" \
-        ${3:+--adapter "$RUNS/$3/adapter"}
+    [ -e "$RUNS/$1" ] || pt eval --model "$4" --task tasks.order_support --variant "$2" \
+        --template-args "$ANSWER" --data "$PREF/$3.jsonl" --out "$RUNS/$1" \
+        ${5:+--adapter "$RUNS/$5/adapter"}
 }
 for variant in no_guarantee rubric rubric_no_guarantee; do
-    prompted "valid-shorter-start-$variant" "$variant"
+    prompted "valid-shorter-start-$variant" "$variant" valid "$LONG"
 done
 for run in shorter-dpo-replay-sft-0.2 shorter-dpo-replay-sft-0.2-seed-7; do
-    prompted "valid-$run-no_guarantee" no_guarantee "$run"
+    prompted "valid-$run-no_guarantee" no_guarantee valid "$LONG" "$run"
 done
+# Validation chose the variant for the 60 new questions
+prompted fresh-start-rubric_no_guarantee rubric_no_guarantee fresh "$PART1"
+prompted fresh-shorter-start-rubric_no_guarantee rubric_no_guarantee fresh "$LONG"

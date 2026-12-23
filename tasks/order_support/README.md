@@ -257,6 +257,8 @@ Expectations, written before these evaluations:
 3. For the instructions that forbid the sentence there is no firm expectation.
 4. Without the line, each of the two DPO models still writes the sentence in at least 10 replies.
 
+Added when these five evaluations were done: `rubric_no_guarantee` gave the most good replies, so it also answers the 60 new questions, on both starting models. Expectation: at most 5 good replies from the part 1 model, which ignored the rules before, and 24 to 36 from the model of this experiment.
+
 #### Outcome: DPO goes below every reply in its pairs, SFT does not
 
 Validation, 45 questions. One epoch has 134 pairs. The loss and the gains are averages over the held-out pairs.
