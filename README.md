@@ -152,7 +152,7 @@ Two flags change what a DPO run learns:
 | `--sft-weight 0.2` | The SFT loss of the chosen reply, times this weight, in every pair step | The chosen replies are good enough to copy. Leave it out when they are only better than the rejected ones |
 | `--replay old.jsonl` | The rows of an SFT training file, mixed into the shuffled steps and trained with the SFT loss | The model has earlier behavior that the pairs do not cover |
 
-In the first experiment below, where the chosen replies are good, replay without the SFT term kept the earlier behavior and lost a third of the new one. With both flags the run kept both.
+In the first experiment below, where the chosen replies are good, replay without the SFT term kept the earlier behavior and lost a third of the new one. With both flags the run kept both. It needed 70 replay rows for 252 pairs: [with 14 or 28 rows](tasks/order_support/README.md#outcome-5-and-10-are-not-enough-here), more of the earlier conversations failed.
 
 ### Settings
 

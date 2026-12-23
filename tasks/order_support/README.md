@@ -139,6 +139,20 @@ In the runs above, 140 of 644 steps (22%) repeat part 1 conversations. No smalle
 
 Expectation, written before the runs: 5% is enough. With both files the model keeps at least 70 of the 72 part 1 validation conversations and writes at least 43 preferred replies of 45. A published comparison points the same way: in continued pretraining, [more than 5% to 10% of replay](https://arxiv.org/abs/2510.11842) was not needed to keep general knowledge.
 
+#### Outcome: 5% and 10% are not enough here
+
+| Replay rows | Share of the steps | Preferred replies, of 45 | Part 1 conversations passed, of 72 |
+| --- | ---: | ---: | ---: |
+| None | 0% | 45 | 63 |
+| 14, `train-12.jsonl` | 5% | 45 | 67 |
+| 28, `replay-24.jsonl` | 10% | 45 | 65 |
+| 70, `train-60.jsonl` | 22% | 45 | 71 |
+| 70, second seed | 22% | 45 | 72 |
+
+The expectation is wrong. The new behavior does not change with the share, but the two smaller files keep only part of the earlier behavior. The difference between them, two conversations, says nothing with one run each. Most of the failures leave out the carrier's date: 4 of 5 with 14 rows and 5 of 7 with 28.
+
+The published shares are small parts of much larger sets, so they still contain hundreds of examples. Here the 14 rows have two conversations of each kind, the 28 rows four and the 70 rows ten. These runs cannot show whether the share or the number of examples matters, because both grow together.
+
 ## Part 2, second experiment: the better reply is not good enough to copy
 
 In the first experiment the chosen replies follow every rule, and further SFT solves the task as well as DPO does. That is the easy case. Often a team can only say which of two replies is better, and the better one still has a fault. This experiment uses such pairs. It asks two questions:
