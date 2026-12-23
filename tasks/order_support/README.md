@@ -185,7 +185,7 @@ DPO moved the two unlikely replies away from each other. The model's own reply i
 
 ### The same question with the model's own replies
 
-The SFT run above gives a natural new start: its model answers first, and only the length is wrong. The corrected experiment continues from there. The merged SFT model answers each of the 90 training questions six times at a temperature of 0.8. `preferences pairs --shorter` pairs the shortest reply to a question with the longest, and the second shortest with the second longest, if they differ by at least five words. Both replies of a pair are correct, answer first and have more than 30 words. So the shorter one is better, and neither is good enough to copy.
+The SFT run above gives a natural new start: its model answers first, and only the length is wrong. The corrected experiment continues from there. The merged SFT model answers each of the 90 training questions six times at a temperature of 0.8. `preferences pairs --shorter` pairs the shortest reply to a question with the longest, and the second shortest with the second longest, if they differ by at least five words. Both replies of a pair are correct, answer first and have more than 30 words. So the shorter one is better, and neither is good enough to copy. This gives 134 pairs from 83 customers, with 38 words on average in the chosen reply and 49 in the rejected one. Of the 540 sampled replies, 7 were correct and within the limit. They were left out.
 
 | File | Use |
 | --- | --- |
