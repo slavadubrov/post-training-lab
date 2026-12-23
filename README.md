@@ -160,6 +160,7 @@ Replay without the SFT term kept the earlier behavior and lost a third of the ne
 | `--seed` | 42 | Fixes the adapter's starting values and the order of examples. |
 | `--full` | off | Train all weights in 32-bit precision and save a whole model. |
 | `--four-bit` | off | Load the base model in 4-bit precision (QLoRA). NVIDIA only. |
+| `--gradient-checkpointing` | off | Compute most activations again in the backward pass instead of keeping them. The gradients are the same. A DPO step of the task below then needs 15 GB instead of 40. |
 | `--max-new-tokens` | 192 | Limit for one generated message at evaluation. |
 
 Every `sft` and `eval` run writes a record next to its output: the model and its commit, the hash of the chat template, the data file and its hash, the settings, the package versions and the commit of this code.

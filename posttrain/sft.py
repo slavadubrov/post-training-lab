@@ -74,6 +74,7 @@ def check(args) -> None:
         revision=args.revision,
         full_precision=args.full,
         four_bit=args.four_bit,
+        gradient_checkpointing=args.gradient_checkpointing,
     )
     device = info["device"]
     stops = stop_ids(tokenizer, model)
@@ -126,6 +127,7 @@ def train(args) -> None:
         revision=args.revision,
         full_precision=args.full,
         four_bit=args.four_bit,
+        gradient_checkpointing=args.gradient_checkpointing,
     )
     device = info["device"]
     stops = stop_ids(tokenizer, model)
@@ -177,6 +179,7 @@ def train(args) -> None:
             "target_modules": None if args.full else args.target_modules,
             "trainable_weights": weights,
             "learning_rate": args.learning_rate,
+            "gradient_checkpointing": args.gradient_checkpointing,
             "seed": args.seed,
             "template_args": args.template_args,
             "steps": len(examples) * args.epochs,

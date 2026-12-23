@@ -79,6 +79,11 @@ def main() -> None:
             action="store_true",
             help="train all weights in 32-bit precision and save a whole model",
         )
+        command.add_argument(
+            "--gradient-checkpointing",
+            action="store_true",
+            help="need less memory: compute activations again in the backward pass",
+        )
         command.add_argument("--learning-rate", type=float, default=1e-4)
         command.add_argument("--max-length", type=int, default=2048)
         if name != "check":

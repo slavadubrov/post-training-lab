@@ -86,6 +86,42 @@ class LossTests(unittest.TestCase):
         self.assertLess(measured["loss"], losses[0])
         self.assertGreater(measured["chosen_gain"], measured["rejected_gain"])
 
+    def test_gradient_checkpointing_changes_memory_and_not_the_gradients(self) -> None:
+        import torch
+        from transformers import LlamaConfig, LlamaForCausalLM
+
+        config = LlamaConfig(
+            vocab_size=32,
+            hidden_size=16,
+            intermediate_size=32,
+            num_hidden_layers=2,
+            num_attention_heads=2,
+        )
+        pair = (
+            ([1, 5, 9, 3, 7, 2], [IGNORE] * 3 + [3, 7, 2]),
+            ([1, 5, 9, 4, 8, 6, 2], [IGNORE] * 3 + [4, 8, 6, 2]),
+        )
+        args = SimpleNamespace(full=False, rank=2, target_modules=["all-linear"])
+        gradients, runs = [], []
+        for checkpointing in (False, True):
+            torch.manual_seed(0)
+            model = LlamaForCausalLM(config)
+            if checkpointing:
+                model.activation_checkpointing_enable()
+            calls = []
+            model.model.layers[0].self_attn.register_forward_pre_hook(
+                lambda *_, calls=calls: calls.append(1)
+            )
+            model = sft.prepare(model, args).train()
+            dpo.step_loss(model, "cpu", pair, (-9.0, -12.0), 0.5)[0].backward()
+            gradients.append([weight.grad for weight in sft.trainable(model)])
+            runs.append(len(calls))
+        # Two replies: two forward passes, and two more when the backward pass repeats them.
+        self.assertEqual(runs, [2, 4])
+        self.assertTrue(any(grad.abs().max() > 0 for grad in gradients[0]))
+        for plain, repeated in zip(*gradients, strict=True):
+            self.assertTrue(torch.allclose(plain, repeated, atol=1e-7))
+
 
 class RubricTests(unittest.TestCase):
     def test_data_has_one_third_of_each_verdict_and_no_shared_customer(self) -> None:
