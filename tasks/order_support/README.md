@@ -212,6 +212,8 @@ Three methods continue from the same model with the settings from above: SFT on 
 
 DPO has no end point, so its replies can also become too short and lose facts. The DPO runs keep the adapter of every validation point. The checkpoint with the most replies that follow every rule on the 45 validation questions goes to the test, and with equal counts the earlier one. The second seed uses the same step.
 
+Added when the first seed was validated up to step 201 and the second seed of DPO was not trained yet: the sentence "an estimate is not a guarantee" is in 125 of the 134 rejected replies and in 86 of the 134 chosen ones. It costs about eight words, and no rule asks for it. After one epoch neither DPO run wrote it on the 45 validation questions. At step 201 the run with the SFT term wrote it in 27 replies again and the run without the term in none. The second seed is therefore also validated at step 201 and at the end. Expectation: the sentence comes back in the second epoch with the term, in at least 10 of 45 replies at one of the two points, and stays below 5 without it.
+
 ### What samples show before training
 
 This check was added after the training runs. It asks whether a few samples of a starting model would have shown which method fits. Both starting models answered the 45 validation questions at a temperature of 0.8. `preferences samples` counts, for every rule, the questions where none, some or all of the replies follow it.
