@@ -311,6 +311,34 @@ Both expectations hold, and the effects are stronger than with the first seed. W
 
 **The control.** The expectation holds. SFT from the same starting model on the good replies of the first experiment writes 58 good replies to the 60 new questions, against 2 with SFT on the shorter replies and 52 with DPO. The other two do not answer first. So SFT is enough for this model too when good replies exist, and the DPO result above applies only to a task where nobody can supply them.
 
+**Other instructions.** Validation, 45 questions:
+
+| Model | Instructions | Follows every rule | Answers first | Over 30 words | Mean words | Has the sentence |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Starting model | the policy | 0 | 44 | 45 | 44.1 | 37 |
+| Starting model | `no_guarantee` | 14 | 43 | 31 | 35.0 | 0 |
+| Starting model | `rubric` | 9 | 33 | 27 | 29.6 | 21 |
+| Starting model | `rubric_no_guarantee` | 23 | 33 | 1 | 21.2 | 0 |
+| DPO with the SFT term, step 268 | the policy | 16 | 41 | 25 | 30.9 | 16 |
+| DPO with the SFT term, step 268 | `no_guarantee` | 36 | 39 | 2 | 23.8 | 0 |
+| The same, second seed | the policy | 8 | 44 | 36 | 34.4 | 28 |
+| The same, second seed | `no_guarantee` | 30 | 45 | 12 | 27.8 | 0 |
+
+The first and the fourth expectation are wrong. Without the line in the policy, no model writes the sentence. So it needs two things: the line in the instructions, and training replies that repeat the line. The part 1 model has only the line and never writes the sentence. The comparison of the DPO runs still holds, because they all have the same instructions and differ only in the SFT term. But to get rid of this sentence, delete the line. That needs no training.
+
+The second expectation is right. With the rules and the line, 9 of 45 replies follow every rule.
+
+Test, 60 new questions:
+
+| Model | Instructions | Follows every rule | Answers first | Over 30 words | Mean words | Has the sentence |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Part 1 model | the policy | 0 | 0 | 0 | 15.5 | 0 |
+| Part 1 model | `rubric_no_guarantee` | 7 | 11 | 0 | 15.3 | 0 |
+| Starting model | the policy | 3 | 59 | 57 | 42.2 | 47 |
+| Starting model | `rubric_no_guarantee` | 30 | 39 | 0 | 20.5 | 0 |
+
+The part 1 model does slightly better than expected (at most 5), and the starting model is inside the expected range (24 to 36). Of its 30 other replies, 21 do not answer first and 9 leave out that the item has shipped. With the old instructions DPO reaches 52 and SFT on good replies 58. Other instructions are the first thing to try, and here they are not enough.
+
 The counts of the sentence in the plan above were corrected after the runs. The first version counted every reply with the word "guarantee" (125 rejected and 86 chosen ones) and gave the length of the sentence as about eight words.
 
 **Why the first pairs did harm from the start.** The size of the SFT loss depends on who wrote the chosen reply. Before the first step it was 2.0 per token for the replies of the base model and 0.2 for the model's own samples. With a weight of 0.2, that adds 0.40 and 0.04 to a DPO loss of 0.693.

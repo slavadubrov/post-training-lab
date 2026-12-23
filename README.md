@@ -280,6 +280,7 @@ In the pairs above, every chosen reply follows all rules, so SFT can copy it. Th
 | Configuration | Preferred replies, of 60 | Over 30 words | Mean words | Part 1 conversations passed, of 60 |
 | --- | ---: | ---: | ---: | ---: |
 | Starting model | 3 | 57 | 42.2 | 58 |
+| Starting model, other instructions | 30 | 0 | 20.5 | not measured |
 | SFT on the shorter replies | 2 | 58 | 37.9 | 58 |
 | SFT, second seed | 2 | 58 | 37.2 | not measured |
 | DPO, one epoch | 52 | 0 | 16.4 | 58 |
@@ -289,6 +290,7 @@ In the pairs above, every chosen reply follows all rules, so SFT can copy it. Th
 | Control: SFT on good replies | 58 | 0 | 15.2 | 60 |
 
 - These pairs leave out every good reply on purpose, to show what happens when nobody can supply one. SFT from the same model on good replies reaches 58 of 60, so DPO is only needed here because the file contains no good reply.
+- Other instructions help without any training. They add the rules, leave out the line "An estimate is not a guarantee", which the starting model had learned to repeat, and forbid the sentence. Without the line no model writes it. Try this before you train.
 - SFT copies the length of its file. DPO learns the comparison and goes below the limit, although no reply in its pairs does.
 - Both DPO runs are best after the first epoch. After the second one the validation loss is lower and the replies are worse. With the SFT term they are long again, because the term also teaches what is wrong with the chosen replies. Without it, many no longer answer first, because both replies of every pair do and the DPO term ignores what they share. A second seed shows both effects again.
 
