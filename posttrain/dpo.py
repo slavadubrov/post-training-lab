@@ -156,6 +156,7 @@ def train(args) -> None:
     steps: list[dict] = []
     replayed: list[float] = []
     checkpoints: list[dict] = []
+    name = "model" if args.full else "adapter"
 
     def validate(epoch: int) -> None:
         if not valid:
@@ -172,6 +173,10 @@ def train(args) -> None:
             f"chosen ranked first {record['chosen_ranked_first']:.0%}",
             flush=True,
         )
+        # The loss does not show which checkpoint writes the best replies. The last one is
+        # saved after the loop.
+        if args.keep_checkpoints and 0 < len(steps) < args.epochs * len(pairs):
+            model.save_pretrained(str(out / f"step-{len(steps)}" / name))
 
     validate(0)
     started = time.perf_counter()
@@ -226,7 +231,7 @@ def train(args) -> None:
         mean = sum(s["loss"] for s in steps[-len(pairs) :]) / len(pairs)
         print(f"epoch {epoch}: training loss {mean:.4f}", flush=True)
     seconds = time.perf_counter() - started
-    target = out / ("model" if args.full else "adapter")
+    target = out / name
     model.save_pretrained(str(target))
     if args.full:
         tokenizer.save_pretrained(str(target))

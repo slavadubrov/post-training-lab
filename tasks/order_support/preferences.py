@@ -7,6 +7,7 @@ prefers a reply that gives the verdict first.
     python -m tasks.order_support.preferences build [--more | --flawed]
     python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train
     python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train --flawed
+    python -m tasks.order_support.preferences pairs --replies FILE [FILE ...] --split train --shorter
     python -m tasks.order_support.preferences report RUN [RUN ...]
 
 A program applies the rubric, so the experiment can be repeated. In a real project people
@@ -395,6 +396,44 @@ def contrast_pairs(rows: list[dict], pairs: list[dict]) -> list[dict]:
     return sorted(pairs + extra, key=lambda pair: pair["id"])
 
 
+def too_long(row: dict, texts: list[str], stats: Counter) -> list[tuple[dict, str]]:
+    """The accurate replies that promise nothing and run past the word limit, with their rubric."""
+    usable = []
+    for text in dict.fromkeys(texts):
+        verdict = judge_reply(row, text)
+        rules = verdict["preference"]
+        stats["replies"] += 1
+        if not verdict["passed"]:
+            stats["replies with a wrong fact or verdict"] += 1
+        elif rules["firm"]:
+            stats["replies that promise delivery"] += 1
+        elif rules["words"] <= WORD_LIMIT:
+            stats["replies within the word limit"] += 1
+        else:
+            usable.append((rules, text))
+    return usable
+
+
+def candidates_by_case(replies: list[dict]) -> dict[str, list[str]]:
+    by_case: dict[str, list[str]] = {}
+    for record in replies:
+        case = record["id"].partition("@")[0]
+        by_case.setdefault(case, []).extend(record["candidates"])
+    return by_case
+
+
+def new_pair(row: dict, letter: str, chosen: str, rejected: str, **notes) -> dict:
+    return {
+        "id": f"{row['id']}#{letter}",
+        "group": row["group"],
+        "messages": prompt_row(row)["messages"],
+        "tools": TOOLS,
+        "chosen": chosen,
+        "rejected": rejected,
+        **notes,
+    }
+
+
 def flawed_pairs(rows: list[dict], replies: list[dict], per_prompt: int = 2):
     """Pair two replies that break the same rule and differ in one point: where the verdict is.
 
@@ -403,26 +442,13 @@ def flawed_pairs(rows: list[dict], replies: list[dict], per_prompt: int = 2):
     No reply in the file follows every rule, so a model that copies the chosen replies
     cannot score 4. Partners are matched by length, so length does not separate them.
     """
-    by_case: dict[str, list[str]] = {}
-    for record in replies:
-        case = record["id"].partition("@")[0]
-        by_case.setdefault(case, []).extend(record["candidates"])
+    by_case = candidates_by_case(replies)
     pairs = []
     stats: Counter = Counter()
     for row in rows:
-        chosen, rejected = [], []
-        for text in dict.fromkeys(by_case.get(row["id"], [])):
-            verdict = judge_reply(row, text)
-            rules = verdict["preference"]
-            stats["replies"] += 1
-            if not verdict["passed"]:
-                stats["replies with a wrong fact or verdict"] += 1
-            elif rules["firm"]:
-                stats["replies that promise delivery"] += 1
-            elif rules["words"] <= WORD_LIMIT:
-                stats["replies within the word limit"] += 1
-            else:
-                (chosen if rules["verdict_first"] else rejected).append(text)
+        usable = too_long(row, by_case.get(row["id"], []), stats)
+        chosen = [text for rules, text in usable if rules["verdict_first"]]
+        rejected = [text for rules, text in usable if not rules["verdict_first"]]
         stats["usable chosen replies"] += len(chosen)
         stats["usable rejected replies"] += len(rejected)
         for letter in "ab"[:per_prompt]:
@@ -435,18 +461,50 @@ def flawed_pairs(rows: list[dict], replies: list[dict], per_prompt: int = 2):
             chosen.remove(better)
             rejected.remove(worse)
             pairs.append(
-                {
-                    "id": f"{row['id']}#{letter}",
-                    "group": row["group"],
-                    "messages": prompt_row(row)["messages"],
-                    "tools": TOOLS,
-                    "chosen": better,
-                    "rejected": worse,
-                    "chosen_score": 3,
-                    "rejected_score": 2,
-                    "chosen_source": "answer",
-                    "rejected_source": "report",
-                }
+                new_pair(
+                    row,
+                    letter,
+                    better,
+                    worse,
+                    chosen_score=3,
+                    rejected_score=2,
+                    chosen_source="answer",
+                    rejected_source="report",
+                )
+            )
+    stats["prompts with a pair"] = len({pair["group"] for pair in pairs})
+    return pairs, dict(sorted(stats.items()))
+
+
+def shorter_pairs(
+    rows: list[dict], replies: list[dict], per_prompt: int = 2, difference: int = 5
+):
+    """Pair a shorter and a longer reply that the current model wrote to the same question.
+
+    Both replies are accurate, open with the correct verdict and run past the word limit.
+    The rubric gives them the same score, and the shorter one is only better. A reply within
+    the limit is left out, so no reply in the file is good enough to copy.
+    """
+    by_case = candidates_by_case(replies)
+    pairs = []
+    stats: Counter = Counter()
+    for row in rows:
+        usable = []
+        for rules, text in too_long(row, by_case.get(row["id"], []), stats):
+            if rules["verdict_first"]:
+                usable.append((rules["words"], text))
+            else:
+                stats["replies that do not answer first"] += 1
+        stats["usable replies"] += len(usable)
+        usable.sort()
+        for letter in "ab"[:per_prompt]:
+            if len(usable) < 2 or usable[-1][0] - usable[0][0] < difference:
+                break
+            (short, better), (long, worse) = usable.pop(0), usable.pop()
+            pairs.append(
+                new_pair(
+                    row, letter, better, worse, chosen_words=short, rejected_words=long
+                )
             )
     stats["prompts with a pair"] = len({pair["group"] for pair in pairs})
     return pairs, dict(sorted(stats.items()))
@@ -532,7 +590,9 @@ def main() -> None:
     command = commands.add_parser("pairs")
     command.add_argument("--replies", nargs="+", required=True)
     command.add_argument("--split", choices=["train", "valid", "more"], required=True)
-    command.add_argument("--flawed", action="store_true")
+    kind = command.add_mutually_exclusive_group()
+    kind.add_argument("--flawed", action="store_true")
+    kind.add_argument("--shorter", action="store_true")
     command = commands.add_parser("report")
     command.add_argument("runs", nargs="+")
     command.add_argument("--out")
@@ -573,13 +633,18 @@ def main() -> None:
     elif args.command == "pairs":
         rows = read_rows(DATA / f"{args.split}.jsonl")
         replies = [r for path in args.replies for r in read_rows(path)]
-        name = f"{args.split}-flawed" if args.flawed else args.split
-        pairs, stats = (flawed_pairs if args.flawed else build_pairs)(rows, replies)
+        build, name = build_pairs, args.split
+        if args.flawed:
+            build, name = flawed_pairs, f"{args.split}-flawed"
+        elif args.shorter:
+            build, name = shorter_pairs, f"{args.split}-shorter"
+        pairs, stats = build(rows, replies)
         write_rows(DATA / f"{name}-pairs.jsonl", pairs)
         write_rows(DATA / f"{name}-chosen.jsonl", chosen_rows(pairs))
-        contrast = contrast_pairs(rows, pairs)
-        write_rows(DATA / f"{name}-pairs-contrast.jsonl", contrast)
-        print(f"{len(contrast)} pairs with the wrong-verdict pairs added")
+        if not args.shorter:
+            contrast = contrast_pairs(rows, pairs)
+            write_rows(DATA / f"{name}-pairs-contrast.jsonl", contrast)
+            print(f"{len(contrast)} pairs with the wrong-verdict pairs added")
         save_json(DATA / f"{name}-pairs-stats.json", stats)
         print(f"{len(pairs)} pairs from {len({p['group'] for p in pairs})} customers")
         print(json.dumps(stats, indent=2))

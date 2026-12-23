@@ -70,6 +70,11 @@ def main() -> None:
                 default=0,
                 help="also measure the validation pairs every N steps",
             )
+            command.add_argument(
+                "--keep-checkpoints",
+                action="store_true",
+                help="save the adapter at every validation point, as step-N",
+            )
         else:
             command.add_argument("--train", required=True)
         command.add_argument("--rank", type=int, default=16)

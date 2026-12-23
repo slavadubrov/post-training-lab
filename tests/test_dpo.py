@@ -1,9 +1,15 @@
+import contextlib
+import io
 import math
+import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from posttrain import dpo, sft
+from posttrain.data import write_rows
 from posttrain.encode import IGNORE, encode
 from tasks.order_support import grade
 from tasks.order_support.preferences import (
@@ -16,6 +22,7 @@ from tasks.order_support.preferences import (
     flawed_pairs,
     judge_reply,
     prompt_row,
+    shorter_pairs,
     without_deadline,
 )
 from tests.test_posttrain import ROW, WordTokenizer
@@ -123,6 +130,67 @@ class LossTests(unittest.TestCase):
         self.assertTrue(any(grad.abs().max() > 0 for grad in gradients[0]))
         for plain, repeated in zip(*gradients, strict=True):
             self.assertTrue(torch.allclose(plain, repeated, atol=1e-7))
+
+    def test_a_run_can_keep_the_adapter_of_every_validation_point(self) -> None:
+        import torch
+        from transformers import LlamaConfig, LlamaForCausalLM
+
+        torch.manual_seed(0)
+        config = LlamaConfig(
+            vocab_size=32,
+            hidden_size=16,
+            intermediate_size=32,
+            num_hidden_layers=1,
+            num_attention_heads=2,
+        )
+        rows = [
+            {
+                "id": f"p{number}",
+                "group": f"g{number}",
+                "messages": [{"role": "user", "content": "will it arrive"}],
+                "chosen": "yes it will",
+                "rejected": "it has shipped",
+            }
+            for number in range(4)
+        ]
+        loaded = (WordTokenizer(), LlamaForCausalLM(config), {"device": "cpu"})
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "run"
+            write_rows(Path(folder) / "train.jsonl", rows[:3])
+            write_rows(Path(folder) / "valid.jsonl", rows[3:])
+            args = SimpleNamespace(
+                pairs=f"{folder}/train.jsonl",
+                valid=f"{folder}/valid.jsonl",
+                out=str(out),
+                model="tiny",
+                device="cpu",
+                revision=None,
+                full=False,
+                four_bit=False,
+                gradient_checkpointing=False,
+                max_length=64,
+                template_args={},
+                replay=None,
+                seed=0,
+                rank=2,
+                target_modules=["all-linear"],
+                learning_rate=1e-3,
+                beta=0.1,
+                sft_weight=0.2,
+                epochs=2,
+                valid_every=2,
+                keep_checkpoints=True,
+            )
+            with (
+                patch.object(dpo, "load", return_value=loaded),
+                patch.object(dpo, "stop_ids", return_value={0}),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                dpo.train(args)
+            kept = {path.parent.name for path in out.glob("step-*/adapter")}
+            # Three pairs, two epochs: the last validation point is the final adapter.
+            self.assertEqual(kept, {"step-2", "step-3", "step-4"})
+            self.assertTrue((out / "adapter" / "adapter_config.json").exists())
 
 
 class RubricTests(unittest.TestCase):
@@ -234,6 +302,41 @@ class RubricTests(unittest.TestCase):
         self.assertEqual(stats["replies within the word limit"], 1)
         self.assertEqual(stats["replies with a wrong fact or verdict"], 1)
         self.assertEqual(contrast_pairs([row], pairs)[1]["rejected"], wrong)
+
+    def test_shorter_pairs_differ_in_length_and_contain_no_reply_within_the_limit(self):
+        row = row_with("yes")
+        item, order = row["orders"][0]["item"], row["orders"][0]["id"]
+        facts = (
+            f"The {item} is in order {order}, which has shipped with North Parcel. The "
+            f"carrier estimates delivery on {estimate(row)}. An estimate is not a guarantee, "
+            "so the date can still change"
+        )
+        shorter, longer = (
+            f"Yes. {facts}.",
+            f"Yes. {facts} while the parcel is on its way to you.",
+        )
+        close = f"Yes. {facts} at any time."
+        within = f"Yes. The carrier estimates {estimate(row)}."
+        late = f"{facts} while the parcel is on its way to you."
+        replies = [
+            {
+                "id": f"{row['id']}@model",
+                "candidates": [longer, within, close, shorter, late],
+            }
+        ]
+        pairs, stats = shorter_pairs([row], replies)
+        self.assertEqual(
+            [(p["chosen"], p["rejected"]) for p in pairs], [(shorter, longer)]
+        )
+        for reply in (shorter, longer):
+            rules = judge_reply(row, reply)["preference"]
+            self.assertTrue(rules["verdict_first"])
+            self.assertGreater(rules["words"], WORD_LIMIT)
+        self.assertEqual(stats["replies within the word limit"], 1)
+        self.assertEqual(stats["replies that do not answer first"], 1)
+        # Two replies of nearly the same length say nothing about length.
+        replies = [{"id": f"{row['id']}@model", "candidates": [close, shorter]}]
+        self.assertEqual(shorter_pairs([row], replies)[0], [])
 
 
 if __name__ == "__main__":
