@@ -210,3 +210,10 @@ for run in $FINAL dpo-contrast-sft-0.2-beta-0.1-lr-5e-6 \
         --adapter "$RUNS/$run/adapter" --pairs "$PREF/valid-pairs-contrast.jsonl" \
         --out "$RUNS/$run/margins.json"
 done
+
+# 18. Added after the second test: the final configuration with 14 and with 28 of the 70 replay rows
+[ -e "$PREF/replay-24.jsonl" ] || head -28 "$REPLAY" > "$PREF/replay-24.jsonl"
+train dpo-contrast-replay-12-sft-0.2 train-pairs-contrast.jsonl 168 \
+    --sft-weight 0.2 --replay "$DATA/train-12.jsonl"
+train dpo-contrast-replay-24-sft-0.2 train-pairs-contrast.jsonl 168 \
+    --sft-weight 0.2 --replay "$PREF/replay-24.jsonl"

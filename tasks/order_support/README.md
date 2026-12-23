@@ -133,6 +133,12 @@ The second test is not a first look at the test data. The ideas in step 4 came f
 
 The tables are in the [main README](../../README.md#results-of-part-2-a-preference-with-dpo). With replay, further SFT and DPO both reach 58 to 60 preferred replies of 60 and keep 59 or 60 part 1 conversations. DPO with wrong verdicts on the rejected side wrote no wrong verdict in any evaluation. SFT wrote one or two until it had three times the prompts.
 
+### How much replay is needed
+
+In the runs above, 140 of 644 steps (22%) repeat part 1 conversations. No smaller share was tested. Two more runs repeat the final configuration with fewer rows: the first 14 of `train-60.jsonl`, which is `train-12.jsonl` (5% of the steps), and the first 28, which is `preference/replay-24.jsonl` (10%). Every kind of conversation occurs two or four times in these files.
+
+Expectation, written before the runs: 5% is enough. With both files the model keeps at least 70 of the 72 part 1 validation conversations and writes at least 43 preferred replies of 45. A published comparison points the same way: in continued pretraining, [more than 5% to 10% of replay](https://arxiv.org/abs/2510.11842) was not needed to keep general knowledge.
+
 ## Part 2, second experiment: the better reply is not good enough to copy
 
 In the first experiment the chosen replies follow every rule, and further SFT solves the task as well as DPO does. That is the easy case. Often a team can only say which of two replies is better, and the better one still has a fault. This experiment uses such pairs. It asks two questions:
