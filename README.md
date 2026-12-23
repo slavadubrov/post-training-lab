@@ -275,7 +275,7 @@ What the runs show:
 
 ### When the better reply is not good enough to copy
 
-In the pairs above, every chosen reply follows all rules, so SFT can copy it. The [second experiment](tasks/order_support/README.md#part-2-second-experiment-the-better-reply-is-not-good-enough-to-copy) starts from a model that answers first and writes too much. It uses pairs of the model's own replies. Both replies of a pair are longer than the limit of 30 words, and the shorter one is chosen. Every run replays the part 1 conversations. Test: 60 new deadline questions and the 60 conversations of the part 1 test.
+In the pairs above, every chosen reply follows all rules, so SFT can copy it. The [second experiment](tasks/order_support/README.md#part-2-second-experiment-the-better-reply-is-not-good-enough-to-copy) starts from a model that answers first and writes too much. It uses pairs of the model's own replies. Both replies of a pair are longer than the limit of 30 words, and the shorter one is chosen. Every run replays the part 1 conversations. Test: 60 new deadline questions, which no run of the first experiment was tuned on, and the 60 conversations of the part 1 test.
 
 | Configuration | Preferred replies, of 60 | Over 30 words | Mean words | Part 1 conversations passed, of 60 |
 | --- | ---: | ---: | ---: | ---: |
@@ -319,7 +319,7 @@ Which one to use: on a Mac, Unsloth MLX for a plain DPO run. TRL when the run ne
 
 - Tested on Apple Silicon only. The NVIDIA path uses the same code. `--four-bit` and `--full` have unit tests on a small random model and no run on a real one.
 - Training uses one example per step and a constant learning rate. That is enough for a few hundred examples and slow for many thousands.
-- The first experiment of part 2 used its test set in two rounds, and the differences between its final configurations are one or two replies out of 60.
+- Part 2 used its test set in two rounds, and the differences between its final configurations are one or two replies out of 60.
 - The order-support data is synthetic, and no person has reviewed the full set. The adapters pass every validation and test conversation, so this task cannot show a gain from a later method. The next parts need harder cases.
 
 ## What the next parts add
