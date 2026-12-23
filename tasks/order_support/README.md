@@ -234,6 +234,29 @@ This control was added before its run and before the second seed was evaluated. 
 
 The control tests this directly. It starts from the same model as the three methods above and runs SFT with the same settings, but on the chosen replies of the first experiment and the 70 part 1 conversations (`train-chosen-replay.jsonl`). Expectation: at least 50 of the 60 new questions get a reply that follows every rule. SFT is then enough for this model too, as soon as good replies exist.
 
+#### Control: the same model with other instructions
+
+This control was added after all runs above. "An estimate is not a guarantee" is also a line of the policy that every model gets as its instructions (`prompts.py`). So why train the model instead of changing the instructions?
+
+Two earlier results say that the line is not the cause. The part 1 model gets the same policy, and it never wrote the sentence in its replies to the 45 validation questions and the 60 new ones. The starting model of this experiment learned the sentence from its SFT file. 120 of the 155 replies there have it, because the instructions for the long replies ask for it (`FLAWED_HINTS` in `preferences.py`).
+
+Five evaluations on the 45 validation questions test this without any training:
+
+| Variant | Instructions |
+| --- | --- |
+| `no_guarantee` | The policy without the line |
+| `rubric` | The policy with the line, and the rules of the rubric with the limit of 30 words |
+| `rubric_no_guarantee` | The policy without the line, the rules, and "Do not add that an estimate is not a guarantee" |
+
+All three run on the starting model. The first one also runs on the two DPO models with the SFT term after the second epoch, which wrote the sentence in 16 and 28 replies.
+
+Expectations, written before these evaluations:
+
+1. Without the line, the starting model still writes the sentence in at least 30 of 45 replies. With the line it is 37.
+2. With the rules, at most 10 of 45 replies follow all of them. The part 1 model ignored the same rules: none of its 60 test replies followed them.
+3. For the instructions that forbid the sentence there is no firm expectation.
+4. Without the line, each of the two DPO models still writes the sentence in at least 10 replies.
+
 #### Outcome: DPO goes below every reply in its pairs, SFT does not
 
 Validation, 45 questions. One epoch has 134 pairs. The loss and the gains are averages over the held-out pairs.

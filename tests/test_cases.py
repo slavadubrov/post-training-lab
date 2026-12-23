@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import replace
 
 from tasks.order_support.cases import TOOLS, cases, demonstration, dispatch
+from tasks.order_support.prompts import prefix
 
 
 class FixtureTests(unittest.TestCase):
@@ -152,6 +153,28 @@ class FixtureTests(unittest.TestCase):
         for split in ("dev", "test", "confirm"):
             with self.assertRaises(ValueError):
                 demonstration(cases(split)[0])
+
+
+class PromptTests(unittest.TestCase):
+    def test_only_two_variants_leave_out_the_line_on_guarantees(self):
+        line = "An estimate is not a guarantee."
+        for variant, has_line in (
+            ("explicit", True),
+            ("rubric", True),
+            ("no_guarantee", False),
+            ("rubric_no_guarantee", False),
+        ):
+            with self.subTest(variant):
+                system = prefix(variant)[0]["content"]
+                self.assertEqual(line in system, has_line)
+                self.assertIn("when available. ", system)
+                self.assertIn("When there is no estimate, say so.", system)
+                self.assertEqual("at most 30 words" in system, "rubric" in variant)
+        self.assertTrue(
+            prefix("rubric_no_guarantee")[0]["content"].endswith(
+                "Do not add that an estimate is not a guarantee."
+            )
+        )
 
 
 if __name__ == "__main__":

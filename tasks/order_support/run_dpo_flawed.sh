@@ -170,3 +170,17 @@ pref report "$RUNS/fresh-start" "$RUNS/fresh-$FIRST_SFT" "$RUNS/fresh-$FIRST_DPO
 for replies in valid-start-samples valid-shorter-replies; do
     pref samples --split valid --replies "$PREF/$replies.jsonl"
 done
+
+# 11. Would other instructions be enough, without training? This control was added after the runs.
+# prompted NAME VARIANT [RUN]
+prompted() {
+    [ -e "$RUNS/$1" ] || pt eval --model "$LONG" --task tasks.order_support --variant "$2" \
+        --template-args "$ANSWER" --data "$PREF/valid.jsonl" --out "$RUNS/$1" \
+        ${3:+--adapter "$RUNS/$3/adapter"}
+}
+for variant in no_guarantee rubric rubric_no_guarantee; do
+    prompted "valid-shorter-start-$variant" "$variant"
+done
+for run in shorter-dpo-replay-sft-0.2 shorter-dpo-replay-sft-0.2-seed-7; do
+    prompted "valid-$run-no_guarantee" no_guarantee "$run"
+done
