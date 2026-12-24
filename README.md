@@ -298,7 +298,7 @@ In the pairs above, every chosen reply follows all rules, so SFT can copy it. Th
 
 ### Instructions alone are enough for this behavior
 
-Every training run above keeps the instructions of part 1, which do not say how to answer a deadline question. A later control wrote the rules into the instructions and trained nothing. The test is the same: 60 new questions and the 60 conversations of the part 1 test.
+Every training run above keeps the instructions of part 1, which do not say how to answer a deadline question. A later control wrote the rules into the instructions and trained nothing. The test is the same: the 60 deadline questions and the 60 conversations of the part 1 test. One limit: the full rules were written after reading replies to these 60 questions under shorter rules, so the questions were not new for the instructions.
 
 | Model | Instructions | Preferred replies, of 60 | Part 1 conversations passed, of 60 |
 | --- | --- | ---: | ---: |
