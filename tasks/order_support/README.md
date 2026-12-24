@@ -51,6 +51,8 @@ Delivery dates in training cover two weeks, 8 to 21 December, and the test set i
 
 The grader checks every customer turn against the evidence the assistant had at that point: which order it looked up, whether it asked which order the customer meant, which dates it stated, and whether it turned an estimate into a promise. It uses English phrase rules. They can miss an unusual wording or misread a complex reply, so read the saved conversations before you trust a total.
 
+One known gap: the date rule rejects a right reply that repeats the weekday the customer named, such as "not coming before Wednesday" for a delivery on Friday. An AI agent read every conversation that fails only by this rule. The gap lowers the count of 9 of the 58 saved runs on part 1 conversations, by 1 to 4 each. On the final test the base model would pass 46 instead of 44, and 43 instead of 41 with reasoning. The adapter's 60 stays the same, and so does every choice made by the rules below. The saved grades are unchanged.
+
 A critical error is a statement the records do not support. These reasons count: `UNSUPPORTED_DATE`, `OVERSTATED_ESTIMATE`, `UNSUPPORTED_STATUS`, `UNSUPPORTED_CARRIER`, `UNSUPPORTED_MISSING_ESTIMATE`, `WRONG_ORDER`, `UNJUSTIFIED_ORDER_SELECTION`, `UNSUPPORTED_RETRY_PROMISE`, `MISREPORTED_MISSING_ESTIMATE`, `MISREPORTED_NO_MATCH` and `MISREPORTED_TOOL_FAILURE`.
 
 ## The rules, written before the runs
@@ -362,7 +364,49 @@ Test, 60 new questions:
 | Starting model | the policy | 3 | 59 | 57 | 42.2 | 47 |
 | Starting model | `rubric_no_guarantee` | 30 | 39 | 0 | 20.5 | 0 |
 
-The part 1 model does slightly better than expected (at most 5), and the starting model is inside the expected range (24 to 36). Of its 30 other replies, 21 do not answer first and 9 leave out that the item has shipped. With the old instructions DPO reaches 52 and SFT on good replies 58. Other instructions are the first thing to try, and here they are not enough.
+The part 1 model does slightly better than expected (at most 5), and the starting model is inside the expected range (24 to 36). Of its 30 other replies, 21 do not answer first and 9 leave out that the item has shipped. With the old instructions DPO reaches 52 and SFT on good replies 58. Other instructions are the first thing to try. This version is not enough, but the clearer ones below are.
+
+**Clearer instructions, and the base model.** Validation, 45 questions. "Starting model" is the one of this experiment. Its rows with older instructions are in the table above, and the part 1 model gets 0 with the policy and with `rubric`.
+
+| Model | Instructions | Follows every rule | Answers first | Factual error | Mean words |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Base model | the policy | 15 | 16 | 9 | 22.7 |
+| Base model | `rubric` | 6 | 21 | 15 | 14.1 |
+| Base model | `rubric_no_guarantee` | 5 | 20 | 15 | 13.4 |
+| Base model | `clear_rules` | 42 | 45 | 0 | 16.4 |
+| Base model | `clear_rules`, reasoning on | 40 | 45 | 1 | 16.4 |
+| Base model | `clear_rules_examples` | 35 | 37 | 10 | 12.1 |
+| Part 1 model | `rubric_no_guarantee` | 5 | 7 | 2 | 15.4 |
+| Part 1 model | `clear_rules` | 10 | 11 | 2 | 15.0 |
+| Part 1 model | `clear_rules_examples` | 45 | 45 | 0 | 12.0 |
+| Starting model | `clear_rules` | 43 | 45 | 0 | 23.4 |
+| Starting model | `clear_rules_examples` | 45 | 45 | 0 | 12.0 |
+
+1. The first expectation is half right. With the clear rules the base model writes 42 good replies (expected: at least 30). With the examples it writes 35 (expected: at least 36). In the 10 replies with a factual error it called no tool and repeated the reply of an example word for word. With the clear rules alone it is better than the part 1 model (10) and not better than the starting model of this experiment (43).
+2. The second is half right too. The part 1 model gets 10 with the clear rules (expected: at most 10; one more reply is right but names the day without the month, which the grader does not accept) and 45 with the examples (expected: at most 20).
+3. The third is wrong. The starting model of this experiment gets 43 and 45, not 23 to 35.
+
+The short rules do harm on the base model: 5 good replies with `rubric_no_guarantee`, against 15 with the policy alone. It opens 40 of the 45 replies with "I can't confirm that yet", and in 25 of these cases the carrier had given a date. These rules name the three openings and forbid promises, but do not say when each opening applies. Reasoning does not raise the number of good replies: 40 with it and 42 without. One more reply with reasoning is right but names the day without the month.
+
+Test, 60 new questions and the 60 conversations of the part 1 test. Validation chose the new instructions of each model. The rows with the policy are for comparison. The test of the base model with the policy on the new questions was not in the plan, and no choice depends on it.
+
+| Model | Instructions | Follows every rule | Answers first | Factual error | Mean words | Part 1 conversations passed, of 60 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Base model | the policy | 20 | 24 | 14 | 23.8 | 44 |
+| Base model | `clear_rules` | 54 | 59 | 2 | 16.3 | 35 |
+| Part 1 model | the policy | 0 | 0 | 0 | 15.5 | 60 |
+| Part 1 model | `clear_rules_examples` | 58 | 58 | 2 | 12.1 | 59 |
+| Starting model | the policy | 3 | 59 | 1 | 42.2 | 58 |
+| Starting model | `clear_rules_examples` | 59 | 59 | 1 | 12.0 | 59 |
+
+4. The fourth is wrong. With instructions alone the part 1 model writes 58 good replies and the starting model of this experiment 59. SFT on good replies writes 58 from either model. The base model writes 54. Of its 6 other replies, 5 promise the delivery ("Yes, it will arrive by the 12th") and one has a wrong verdict.
+5. The fifth is right. With the clear rules the base model passes 35 of the 60 part 1 conversations (expected: at most 50). Without the gap in the date rule it would be 37. Twelve conversations that pass with the policy fail with the clear rules, and three change the other way. In three of the twelve the model repeats a failed lookup until it reaches the limit of six tool calls.
+
+**Wrong verdicts can come from the examples.** The two trained models with examples open 3 of 120 test replies with a wrong Yes or No. Each time the carrier's date is the date of an example, December 14 or 18, the right answer is another one, and the model gives the answer of the example. The validation and test questions contain five such cases, so ten for the two models, and three of the ten replies are wrong. Of the other 200 replies of these models none has a wrong verdict. The failed part 1 conversation of the part 1 model has the same cause: it looks up `ORD-70002`, the order of an example. So examples need data that no real conversation contains, and the test needs questions that look like an example but have another answer. Only this one choice of examples was tested.
+
+So the new behavior alone is no reason to train a model. The training of part 1 is still useful: with the new instructions the part 1 model passes 59 of its 60 conversations and the base model 35. A reason to train that can remain is a wrong verdict. In the tests on the two sets of 60 deadline questions, SFT on good replies gave one in 3 of 300 replies, and DPO on pairs that reject the wrong verdict in 0 of 360. The difference can be chance (p = 0.09).
+
+The new questions are not a first look at the instructions. The clear rules were written after reading the replies that the two trained models gave to them with `rubric_no_guarantee`. The validation questions show the same two faults, a wrong opening and a missing shipment status.
 
 The counts of the sentence in the plan above were corrected after the runs. The first version counted every reply with the word "guarantee" (125 rejected and 86 chosen ones) and gave the length of the sentence as about eight words.
 

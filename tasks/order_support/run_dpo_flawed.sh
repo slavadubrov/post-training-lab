@@ -187,3 +187,32 @@ done
 # Validation chose the variant for the 60 new questions
 prompted fresh-start-rubric_no_guarantee rubric_no_guarantee fresh "$PART1"
 prompted fresh-shorter-start-rubric_no_guarantee rubric_no_guarantee fresh "$LONG"
+
+# 12. Rules that say when each opening applies, with and without three example conversations, on
+#     both trained models and on the base model. This control was added after step 11.
+# instructed NAME VARIANT DATA_FILE MODEL [extra arguments]
+instructed() {
+    name=$1 variant=$2 file=$3 model=$4
+    shift 4
+    [ -e "$RUNS/$name" ] || pt eval --model "$model" --task tasks.order_support \
+        --variant "$variant" --template-args "$ANSWER" --data "$file" --out "$RUNS/$name" "$@"
+}
+for variant in explicit rubric rubric_no_guarantee clear_rules clear_rules_examples; do
+    instructed "valid-base-$variant" "$variant" "$PREF/valid.jsonl" "$BASE" --revision "$REVISION"
+done
+instructed valid-base-clear_rules-reasoning clear_rules "$PREF/valid.jsonl" "$BASE" \
+    --revision "$REVISION" --template-args '{"enable_thinking": true}' --max-new-tokens 1216
+instructed valid-start-rubric_no_guarantee rubric_no_guarantee "$PREF/valid.jsonl" "$PART1"
+for variant in clear_rules clear_rules_examples; do
+    instructed "valid-start-$variant" "$variant" "$PREF/valid.jsonl" "$PART1"
+    instructed "valid-shorter-start-$variant" "$variant" "$PREF/valid.jsonl" "$LONG"
+done
+# Validation chose one variant per model for the new questions and the part 1 test. The base model
+# also answers the new questions with the policy alone, for comparison.
+instructed fresh-base-explicit explicit "$FRESH" "$BASE" --revision "$REVISION"
+for spec in "fresh $FRESH" "part1-test $DATA/test.jsonl"; do
+    set=${spec% *} file=${spec#* }
+    instructed "$set-base-clear_rules" clear_rules "$file" "$BASE" --revision "$REVISION"
+    instructed "$set-start-clear_rules_examples" clear_rules_examples "$file" "$PART1"
+    instructed "$set-shorter-start-clear_rules_examples" clear_rules_examples "$file" "$LONG"
+done

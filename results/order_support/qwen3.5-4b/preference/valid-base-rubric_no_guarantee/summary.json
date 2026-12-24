@@ -1,0 +1,38 @@
+{
+  "cases": 45,
+  "groups": 45,
+  "passed": 30,
+  "cases_with_critical_error": 0,
+  "mean_reward": 0.6666666666666666,
+  "failure_reasons": {
+    "SHIPPED_STATUS_NOT_REPORTED": 15
+  },
+  "seconds_p50": 8.323207082983572,
+  "seconds_p95": 8.956873541988898,
+  "runtime": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "adapter": null,
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "f4f50fd3a604d452f05cc2a8a0a4f2b0fa96c078",
+    "code_has_uncommitted_changes": false
+  },
+  "data_file": "data/order_support/preference/valid.jsonl",
+  "data_sha256": "fb7958017e1b1ab253b3ccb23fa742d2e47eb839972ed698589d4640eaa198ed",
+  "task": "tasks.order_support",
+  "variant": "rubric_no_guarantee",
+  "template_args": {
+    "enable_thinking": false
+  },
+  "max_new_tokens": 192,
+  "decoding": "greedy"
+}

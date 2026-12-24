@@ -103,7 +103,7 @@ The gain is measured against the better of the controls. The command prints `ACC
 
 ### Train on preference pairs with DPO
 
-DPO learns from two replies to the same prompt, one marked as better. It starts from a model that already does the task, so train with `sft` first. If you have a good reply for every prompt, also try `sft` on those replies before DPO. In [both experiments](#results-of-part-2-a-preference-with-dpo) below, that did about as well as DPO or better, and in less time.
+DPO learns from two replies to the same prompt, one marked as better. Before you train, test better instructions: full rules and a few example conversations were [enough](#instructions-alone-are-enough-for-this-behavior) for the behavior below. DPO starts from a model that already does the task, so train with `sft` first. If you have a good reply for every prompt, also try `sft` on those replies before DPO. In [both experiments](#results-of-part-2-a-preference-with-dpo) below, that did about as well as DPO or better, and in less time.
 
 ```sh
 # 1. Save the SFT model as one directory. It is the start and the frozen reference of the DPO run.
@@ -230,7 +230,7 @@ The exact-match column is `eval` without a task. A prompt-only model scores 0 th
 
 ## Results of part 2: a preference with DPO
 
-The part 1 adapter reports a shipment correctly and does not answer "will it arrive by the 15th?". Part 2 teaches it to put the verdict first. The rubric, the data and the rules are in [`tasks/order_support/README.md`](tasks/order_support/README.md), and [`run_dpo.sh`](tasks/order_support/run_dpo.sh) repeats every run. All runs start from the part 1 model and train a rank-8 adapter. The outputs are in [`results/order_support/qwen3.5-4b/preference`](results/order_support/qwen3.5-4b/preference): each run directory has its settings and its loss and gains at every validation point, and each evaluation directory has every generated reply in `traces.jsonl`.
+The part 1 adapter reports a shipment correctly and does not answer "will it arrive by the 15th?". Part 2 teaches it to put the verdict first. [Instructions alone](#instructions-alone-are-enough-for-this-behavior) can do that too. The training runs keep the instructions of part 1 and show what SFT and DPO take from their data. The rubric, the data and the rules are in [`tasks/order_support/README.md`](tasks/order_support/README.md), and [`run_dpo.sh`](tasks/order_support/run_dpo.sh) repeats every run. All runs start from the part 1 model and train a rank-8 adapter. The outputs are in [`results/order_support/qwen3.5-4b/preference`](results/order_support/qwen3.5-4b/preference): each run directory has its settings and its loss and gains at every validation point, and each evaluation directory has every generated reply in `traces.jsonl`.
 
 Validation: 45 new deadline questions, and the 72 conversations of the part 1 validation set.
 
@@ -280,7 +280,7 @@ In the pairs above, every chosen reply follows all rules, so SFT can copy it. Th
 | Configuration | Preferred replies, of 60 | Over 30 words | Mean words | Part 1 conversations passed, of 60 |
 | --- | ---: | ---: | ---: | ---: |
 | Starting model | 3 | 57 | 42.2 | 58 |
-| Starting model, other instructions | 30 | 0 | 20.5 | not measured |
+| Starting model, short rules in the instructions | 30 | 0 | 20.5 | not measured |
 | SFT on the shorter replies | 2 | 58 | 37.9 | 58 |
 | SFT, second seed | 2 | 58 | 37.2 | not measured |
 | DPO, one epoch | 52 | 0 | 16.4 | 58 |
@@ -290,11 +290,31 @@ In the pairs above, every chosen reply follows all rules, so SFT can copy it. Th
 | Control: SFT on good replies | 58 | 0 | 15.2 | 60 |
 
 - These pairs leave out every good reply on purpose, to show what happens when nobody can supply one. SFT from the same model on good replies reaches 58 of 60, so DPO is only needed here because the file contains no good reply.
-- Other instructions help without any training. They add the rules, leave out the line "An estimate is not a guarantee", which the starting model had learned to repeat, and forbid the sentence. Without the line no model writes it. Try this before you train.
+- The short rules in the second row name the three openings without saying when each one applies. They also leave out the line "An estimate is not a guarantee", which the starting model had learned to repeat. Without the line no model writes that sentence. Full rules do much better, see the next section.
 - SFT copies the length of its file. DPO learns the comparison and goes below the limit, although no reply in its pairs does.
 - Both DPO runs are best after the first epoch. After the second one the validation loss is lower and the replies are worse. With the SFT term they are long again, because the term also teaches what is wrong with the chosen replies. Without it, many no longer answer first, because both replies of every pair do and the DPO term ignores what they share. A second seed shows both effects again.
 
 [`run_dpo_flawed.sh`](tasks/order_support/run_dpo_flawed.sh) repeats this experiment.
+
+### Instructions alone are enough for this behavior
+
+Every training run above keeps the instructions of part 1, which do not say how to answer a deadline question. A later control wrote the rules into the instructions and trained nothing. The test is the same: 60 new questions and the 60 conversations of the part 1 test.
+
+| Model | Instructions | Preferred replies, of 60 | Part 1 conversations passed, of 60 |
+| --- | --- | ---: | ---: |
+| Base model | Part 1 | 20 | 44 |
+| Base model | Full rules | 54 | 35 |
+| Part 1 model | Part 1 | 0 | 60 |
+| Part 1 model | Full rules and three example conversations | 58 | 59 |
+| Starting model of the second experiment | Part 1 | 3 | 58 |
+| Starting model of the second experiment | Full rules and three example conversations | 59 | 59 |
+
+So this behavior needs no training, and the runs above only show what SFT and DPO take from their data. The base model follows the rules too, but it passes only 35 of the 60 part 1 conversations, against 59 for the part 1 model with its new instructions. So the training of part 1 is still useful.
+
+- The wording decides a lot. On the 45 validation questions the base model writes 5 preferred replies with the short rules, 15 without any rules and 42 with the full rules.
+- Test with and without examples. The part 1 model writes 10 with the full rules alone and 45 with the examples. The base model gets worse with examples: in 10 of 45 conversations it calls no tool and repeats the reply of an example. The 3 wrong verdicts of the trained models in this test are also the answer of an example, one with the same date. So give examples data that no real conversation contains, and test questions that look like an example but have another answer.
+
+The [task README](tasks/order_support/README.md#control-clearer-instructions-and-the-base-model) has the plan, the expectations and all validation results. Step 12 of [`run_dpo_flawed.sh`](tasks/order_support/run_dpo_flawed.sh) repeats this control.
 
 ### The same pairs in TRL and Unsloth MLX
 
