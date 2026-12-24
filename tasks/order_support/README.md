@@ -135,7 +135,7 @@ The second test is not a first look at the test data. The ideas in step 4 came f
 
 ### Outcome
 
-The tables are in the [main README](../../README.md#results-of-part-2-a-preference-with-dpo). With replay, further SFT and DPO both reach 58 to 60 preferred replies of 60 and keep 59 or 60 part 1 conversations. DPO with wrong verdicts on the rejected side wrote no wrong verdict in any evaluation. SFT wrote one or two until it had three times the prompts.
+The tables are in the [main README](../../README.md#results-of-part-2-a-preference-with-dpo). With replay, further SFT and DPO both reach 58 to 60 preferred replies of 60 and keep 59 or 60 part 1 conversations. With wrong verdicts on the rejected side, this lab's DPO runs wrote no wrong verdict in any evaluation of this experiment. TRL and Unsloth MLX, trained on the same pairs, wrote one each on validation and on the test. SFT wrote one or two until it had three times the prompts.
 
 ### How much replay is needed
 
@@ -382,7 +382,7 @@ The part 1 model does slightly better than expected (at most 5), and the startin
 | Starting model | `clear_rules` | 43 | 45 | 0 | 23.4 |
 | Starting model | `clear_rules_examples` | 45 | 45 | 0 | 12.0 |
 
-1. The first expectation is half right. With the clear rules the base model writes 42 good replies (expected: at least 30). With the examples it writes 35 (expected: at least 36). In the 10 replies with a factual error it called no tool and repeated the reply of an example word for word. With the clear rules alone it is better than the part 1 model (10) and not better than the starting model of this experiment (43).
+1. The first expectation is half right. With the clear rules the base model writes 42 good replies (expected: at least 30). With the examples it writes 35 (expected: at least 36). In the 10 replies with a factual error it called no tool and took its reply from an example, 8 times word for word. The other two combine the answer of one example with the date of another. With the clear rules alone it is better than the part 1 model (10) and not better than the starting model of this experiment (43).
 2. The second is half right too. The part 1 model gets 10 with the clear rules (expected: at most 10; one more reply is right but names the day without the month, which the grader does not accept) and 45 with the examples (expected: at most 20).
 3. The third is wrong. The starting model of this experiment gets 43 and 45, not 23 to 35.
 
@@ -404,7 +404,7 @@ Test, 60 new questions and the 60 conversations of the part 1 test. Validation c
 
 **Wrong verdicts can come from the examples.** The two trained models with examples open 3 of 120 test replies with a wrong Yes or No. Each time the carrier's date is the date of an example, December 14 or 18, the right answer is another one, and the model gives the answer of the example. The validation and test questions contain five such cases, so ten for the two models, and three of the ten replies are wrong. Of the other 200 replies of these models none has a wrong verdict. The failed part 1 conversation of the part 1 model has the same cause: it looks up `ORD-70002`, the order of an example. So examples need data that no real conversation contains, and the test needs questions that look like an example but have another answer. Only this one choice of examples was tested.
 
-So the new behavior alone is no reason to train a model. The training of part 1 is still useful: with the new instructions the part 1 model passes 59 of its 60 conversations and the base model 35. A reason to train that can remain is a wrong verdict. In the tests on the two sets of 60 deadline questions, SFT on good replies gave one in 3 of 300 replies, and DPO on pairs that reject the wrong verdict in 0 of 360. The difference can be chance (p = 0.09).
+So the new behavior alone is no reason to train a model. The training of part 1 is still useful: with the new instructions the part 1 model passes 59 of its 60 conversations and the base model 35. A reason to train that can remain is a wrong verdict. These tests are too small to show whether DPO helps against it. On the two sets of 60 deadline questions, SFT on good replies gave a wrong verdict in 3 of 300 replies. DPO on pairs with good chosen replies, including pairs that reject the wrong verdict, gave one in 2 of 540: 0 of 360 with this lab's loop, and 2 of 180 with TRL and Unsloth MLX. Four of these five replies answer the same question (`te030-yes`, "by the 12th, yes or no?").
 
 The new questions are not a first look at the instructions. The clear rules were written after reading the replies that the two trained models gave to them with `rubric_no_guarantee`. The validation questions show the same two faults, a wrong opening and a missing shipment status.
 

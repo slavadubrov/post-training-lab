@@ -269,8 +269,8 @@ Test: 60 new deadline questions and the 60 conversations of the part 1 test. The
 What the runs show:
 
 - With replay, SFT and DPO both learn the new replies and keep the earlier conversations. SFT with replay trains in 11 minutes and the final DPO configuration in 40.
-- Every SFT run on the first 85 prompts wrote one or two wrong verdicts. No DPO run with wrong verdicts on the rejected side wrote any. SFT reached zero with three times the prompts.
-- The rejected side decides what DPO avoids. The run on 168 pairs ranked the chosen reply first in 98% of validation pairs and wrote a wrong "Yes" in 31 of 60 test replies, because no pair rejected a wrong verdict.
+- On validation and on this test, every SFT run on the first 85 prompts wrote one or two wrong verdicts, and SFT reached zero with three times the prompts. With wrong verdicts on the rejected side, this lab's DPO runs wrote none. TRL and Unsloth MLX wrote one on each set with the [same pairs](#the-same-pairs-in-trl-and-unsloth-mlx). Nine of these eleven replies answer the same question of their set, `va030-yes` or `te030-yes`, so the counts do not show that DPO prevents wrong verdicts better than SFT.
+- The rejected side decides what DPO avoids. The run on 168 pairs ranked the chosen reply first in 98% of validation pairs and wrote a wrong "Yes" in 31 of 60 test replies. Only 2 of its pairs reject a wrong "Yes", and 13 reject a wrong "No". The file with 252 pairs has 56 and 43 of them, and the run on it wrote no wrong verdict.
 - Replay rows train toward the earlier replies directly. DPO needs the SFT term on the chosen reply to hold the new behavior against them.
 
 ### When the better reply is not good enough to copy
@@ -312,7 +312,7 @@ Every training run above keeps the instructions of part 1, which do not say how 
 So this behavior needs no training, and the runs above only show what SFT and DPO take from their data. The base model follows the rules too, but it passes only 35 of the 60 part 1 conversations, against 59 for the part 1 model with its new instructions. So the training of part 1 is still useful.
 
 - The wording decides a lot. On the 45 validation questions the base model writes 5 preferred replies with the short rules, 15 without any rules and 42 with the full rules.
-- Test with and without examples. The part 1 model writes 10 with the full rules alone and 45 with the examples. The base model gets worse with examples: in 10 of 45 conversations it calls no tool and repeats the reply of an example. The 3 wrong verdicts of the trained models in this test are also the answer of an example, one with the same date. So give examples data that no real conversation contains, and test questions that look like an example but have another answer.
+- Test with and without examples. The part 1 model writes 10 with the full rules alone and 45 with the examples. The base model gets worse with examples: in 10 of 45 conversations it calls no tool and takes its reply from an example. The 3 wrong verdicts of the trained models in this test are also the answer of an example, one with the same date. So give examples data that no real conversation contains, and test questions that look like an example but have another answer.
 
 The [task README](tasks/order_support/README.md#control-clearer-instructions-and-the-base-model) has the plan, the expectations and all validation results. Step 12 of [`run_dpo_flawed.sh`](tasks/order_support/run_dpo_flawed.sh) repeats this control.
 
