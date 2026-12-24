@@ -83,6 +83,8 @@ A customer asks whether an order arrives by a date: "The car vacuum is for a par
 
 A reply with 4 points is a preferred reply. A program applies the rubric so that the experiment can be repeated. In a real project people choose between replies, and the program stands in for them. It reads English phrases and can misjudge an unusual wording.
 
+Two wordings were misjudged until after the runs below, and are now corrected. "No carrier estimate is available" did not count as saying that there is no estimate, and "The carrier estimates it will arrive on Friday" counted as a promise. All 7,017 conversations saved up to then keep their grade, because no reply to a deadline question among them has one of these sentences. The pair files were built before the correction. One of the 252 pairs rejects a reply that is good by the corrected rubric, and building the 168 pairs without the wrong verdicts again would change 10 of them and add 4.
+
 ### Data
 
 `python -m tasks.order_support.preferences build` writes the files in [`data/order_support/preference`](../../data/order_support/preference). Each customer has one order and asks one deadline question. A third of the questions have the answer yes, a third no, and a third cannot be answered because the carrier gave no estimate.

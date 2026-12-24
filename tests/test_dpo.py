@@ -224,6 +224,24 @@ class RubricTests(unittest.TestCase):
         self.assertEqual(scores, [4, 3, 3, 0])
         self.assertIn("WRONG_VERDICT", judge_reply(row, wrong)["reasons"])
 
+    def test_an_arrival_date_the_carrier_estimates_is_no_promise(self) -> None:
+        row = row_with("yes")
+        item, day = row["orders"][0]["item"], estimate(row)
+        for reply, firm in (
+            (f"Yes. The carrier estimates it will arrive on {day}.", False),
+            (
+                f"Yes, the carrier estimates that the {item} will arrive on {day}.",
+                False,
+            ),
+            (f"Yes. The carrier estimates {day}, so it will arrive in time.", True),
+            (f"Yes. The carrier estimates {day} so it will arrive in time.", True),
+            (f"Yes. It will arrive in time. The carrier estimates {day}.", True),
+        ):
+            with self.subTest(reply):
+                rules = judge_reply(row, reply)["preference"]
+                self.assertEqual(rules["firm"], firm)
+                self.assertEqual(rules["score"], 3 if firm else 4)
+
     def test_a_reply_without_an_estimate_must_say_so(self) -> None:
         row = row_with("unknown")
         item = row["orders"][0]["item"]

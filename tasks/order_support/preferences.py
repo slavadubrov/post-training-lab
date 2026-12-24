@@ -142,6 +142,10 @@ FIRM = re.compile(
     r"(?:arrive|be (?:there|here|delivered|with you)|make it|get (?:there|here)|"
     r"reach you|come|land|show up)\b"
 )
+# "The carrier estimates it will arrive on Friday" reports an estimate and promises nothing.
+CARRIER_ESTIMATES = re.compile(
+    r"\bestimates (?:that )?(?:(?!\b(?:so|and|but|which)\b)[^.!?;,])*$"
+)
 
 
 def ordinal(day: int) -> str:
@@ -258,8 +262,10 @@ def rubric(row: dict, reply: str) -> dict:
         opening = "no"
     else:
         opening = "unknown" if OPENING_UNKNOWN.match(text) else None
+    before_claims = [text[: match.start()] for match in FIRM.finditer(text)]
     firm = any(
-        not UNCERTAIN.search(text[: match.start()]) for match in FIRM.finditer(text)
+        not UNCERTAIN.search(before) and not CARRIER_ESTIMATES.search(before)
+        for before in before_claims
     )
     words = len(reply.split())
     contradicts = {"yes": CLAIMS_LATE, "no": CLAIMS_IN_TIME}.get(row["verdict"])
