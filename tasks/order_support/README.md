@@ -13,7 +13,7 @@ All customers, orders and conversations are synthetic. A coding agent wrote them
 | [`__init__.py`](__init__.py) | The task interface `posttrain` reads: `TOOLS`, `start`, `call_tool`, `grade` |
 | [`cases.py`](cases.py) | The tools and the code that writes a reference conversation for a case |
 | [`grading.py`](grading.py) | The grader |
-| [`prompts.py`](prompts.py) | Three prompt variants: `default`, `explicit` (the one used everywhere else), `few_shot` |
+| [`prompts.py`](prompts.py) | The prompt variants: `default`, `explicit` (the one used everywhere else) and `few_shot` for part 1, and the variants with the rules of part 2 |
 | [`build.py`](build.py) | Writes the data files from the source packs: `python -m tasks.order_support.build` |
 | [`run.sh`](run.sh) | Repeats the whole experiment |
 | [`run_second_model.sh`](run_second_model.sh) | Runs the same commands with Gemma 4 E4B |
@@ -260,6 +260,29 @@ Expectations, written before these evaluations:
 4. Without the line, each of the two DPO models still writes the sentence in at least 10 replies.
 
 Added when these five evaluations were done: `rubric_no_guarantee` gave the most good replies, so it also answers the 60 new questions, on both starting models. Expectation: at most 5 good replies from the part 1 model, which ignored the rules before, and 24 to 36 from the model of this experiment.
+
+#### Control: clearer instructions, and the base model
+
+This control was added after the one above, which left two questions open. Its instructions name the three openings, but not when each one applies. And only trained models got them, although the base model wrote almost all chosen replies of the first experiment with such rules in its instructions. So does this behavior need training at all?
+
+The samples of the base model for the 90 training questions show what the instructions leave open. With the wording of the second round, which gave most of the chosen replies, 223 of 360 samples follow every rule. In 64 of the 137 others the model writes "I can't confirm that yet" although the carrier gave a date.
+
+| Variant | Instructions |
+| --- | --- |
+| `clear_rules` | The policy without the line on guarantees, and the rules in full: when each opening applies, what a reply without an estimate has to say, and no sentence on guarantees |
+| `clear_rules_examples` | The same, followed by three training conversations with a good reply, one for each opening |
+
+Three models answer the 45 validation questions with both variants: the base model, the part 1 model and the starting model of this experiment. The base model also gets the policy alone and the two older variants with the rules, and the part 1 model gets `rubric_no_guarantee`. The better of the two new variants is repeated with reasoning on for the base model. For each model, the instructions with the most good replies go to the 60 new questions and to the 60 conversations of the part 1 test. With equal counts the shorter instructions are taken, without reasoning.
+
+Expectations, written before these runs:
+
+1. The base model follows the clear rules better than the two trained models. At least 30 of its 45 validation replies are good, and at least 36 with the examples.
+2. The part 1 model keeps its trained style: at most 10 good replies with the clear rules and at most 20 with the examples.
+3. The starting model of this experiment is between the two, with 23 to 35 good replies. It had 23 with the older instructions.
+4. On the 60 new questions no model reaches 58 good replies with instructions alone. That is the result of SFT on good replies.
+5. With its best instructions the base model passes at most 50 of the 60 part 1 conversations. With the policy it passes 44, and the part 1 model passes 60.
+
+If the fourth expectation is wrong, the new behavior alone is no reason to train a model. If the fifth is right, the training of part 1 is still needed, and the question is how to add the new behavior to a model that has had it.
 
 #### Outcome: DPO goes below every reply in its pairs, SFT does not
 

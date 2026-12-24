@@ -3,8 +3,10 @@ import unittest
 from collections import Counter
 from dataclasses import replace
 
+from posttrain.data import read_rows
 from tasks.order_support.cases import TOOLS, cases, demonstration, dispatch
-from tasks.order_support.prompts import prefix
+from tasks.order_support.preferences import DATA, judge_reply
+from tasks.order_support.prompts import EXAMPLES, prefix
 
 
 class FixtureTests(unittest.TestCase):
@@ -175,6 +177,41 @@ class PromptTests(unittest.TestCase):
                 "Do not add that an estimate is not a guarantee."
             )
         )
+
+    def test_clear_rules_say_when_each_opening_applies(self):
+        system = prefix("clear_rules")[0]["content"]
+        self.assertNotIn("An estimate is not a guarantee.", system)
+        for part in (
+            "Yes if the estimate is before",
+            "No if it is after",
+            "I can't confirm that yet if there is no estimate",
+            "say that the order has shipped",
+            "at most 30 words",
+        ):
+            self.assertIn(part, system)
+
+    def test_examples_are_good_replies_to_three_training_customers(self):
+        system, *examples = prefix("clear_rules_examples")
+        self.assertEqual([system], prefix("clear_rules"))
+        questions = [m["content"] for m in examples if m["role"] == "user"]
+        replies = [
+            m["content"]
+            for m in examples
+            if m["role"] == "assistant" and not m.get("tool_calls")
+        ]
+        rows = {row["turns"][0]: row for row in read_rows(DATA / "train.jsonl")}
+        self.assertEqual(
+            [rows[question]["verdict"] for question in questions],
+            ["yes", "no", "unknown"],
+        )
+        for question, reply in zip(questions, replies, strict=True):
+            verdict = judge_reply(rows[question], reply)
+            self.assertEqual(verdict["preference"]["score"], 4)
+        used = {name.partition("#")[0] for name in EXAMPLES}
+        for split in ("valid", "test", "fresh"):
+            self.assertTrue(
+                used.isdisjoint(row["id"] for row in read_rows(DATA / f"{split}.jsonl"))
+            )
 
 
 if __name__ == "__main__":
