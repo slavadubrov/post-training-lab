@@ -42,6 +42,9 @@ def fit(
             weights, 1.0, error_if_nonfinite=True, foreach=False
         )
         optimizer.step()
+        if device == "mps":
+            # MPS keeps a buffer for every new sequence length, and memory grows each step.
+            torch.mps.empty_cache()
         losses.append(loss.item())
     return losses
 
@@ -74,6 +77,7 @@ def check(args) -> None:
         revision=args.revision,
         full_precision=args.full,
         four_bit=args.four_bit,
+        gradient_checkpointing=args.gradient_checkpointing,
     )
     device = info["device"]
     stops = stop_ids(tokenizer, model)
@@ -126,6 +130,7 @@ def train(args) -> None:
         revision=args.revision,
         full_precision=args.full,
         four_bit=args.four_bit,
+        gradient_checkpointing=args.gradient_checkpointing,
     )
     device = info["device"]
     stops = stop_ids(tokenizer, model)
@@ -177,6 +182,7 @@ def train(args) -> None:
             "target_modules": None if args.full else args.target_modules,
             "trainable_weights": weights,
             "learning_rate": args.learning_rate,
+            "gradient_checkpointing": args.gradient_checkpointing,
             "seed": args.seed,
             "template_args": args.template_args,
             "steps": len(examples) * args.epochs,

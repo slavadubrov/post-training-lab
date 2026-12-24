@@ -1,0 +1,38 @@
+{
+  "cases": 72,
+  "groups": 70,
+  "passed": 71,
+  "cases_with_critical_error": 0,
+  "mean_reward": 0.9861111111111112,
+  "failure_reasons": {
+    "MISSED_CLARIFICATION": 1
+  },
+  "seconds_p50": 2.716827999916859,
+  "seconds_p95": 3.8044145830208436,
+  "runtime": {
+    "model": "results/order_support/qwen3.5-4b/sft-checkpoint/model",
+    "revision": null,
+    "adapter": "results/order_support/qwen3.5-4b/preference/dpo-contrast-replay-sft-0.0-beta-0.1-lr-5e-6/adapter",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "7a1140b4f4257a4644e47acf88d2fd86e4b0f835",
+    "code_has_uncommitted_changes": true
+  },
+  "data_file": "data/order_support/valid.jsonl",
+  "data_sha256": "574759ff9cba8fa8e9ac44b6b30fb06b804ba19b74e3565967204b96d2cc3545",
+  "task": "tasks.order_support",
+  "variant": null,
+  "template_args": {
+    "enable_thinking": false
+  },
+  "max_new_tokens": 192,
+  "decoding": "greedy"
+}

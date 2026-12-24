@@ -4,7 +4,7 @@ Code for the series "Post-training an open language model". It trains a released
 
 - It works with any Hugging Face chat model that has a chat template.
 - It works with any task. A task is your data in JSON lines, plus an optional Python file that runs your tools and grades answers.
-- Part 1 of the series, supervised fine-tuning (SFT), is implemented. DPO, GRPO and distillation are the next parts, and [the last section](#what-the-next-parts-add) says where they attach.
+- Part 1 of the series, supervised fine-tuning (SFT), and part 2, direct preference optimization (DPO), are implemented. GRPO and distillation are the next parts, and [the last section](#what-the-next-parts-add) says where they attach.
 
 [`tasks/order_support`](tasks/order_support) is the worked example from the series: an assistant that answers delivery questions with two lookup tools. Its data, grader and the saved outputs of every run are in this repository.
 
@@ -12,7 +12,7 @@ Code for the series "Post-training an open language model". It trains a released
 
 The series covers four methods. They differ in what the model learns from, and each one can train a LoRA adapter or all weights.
 
-![Four post-training methods: SFT learns from reference answers and is implemented; distillation learns from a teacher's answers and works with the answers and sft commands; DPO learns from a chosen and a rejected answer and GRPO from a reward per sample, both planned; each can train a LoRA adapter or all weights](docs/methods.svg)
+![Four post-training methods: SFT learns from reference answers and is implemented; distillation learns from a teacher's answers and works with the answers and sft commands; DPO learns from a chosen and a rejected answer and is implemented; GRPO learns from a reward per sample and is planned; each can train a LoRA adapter or all weights](docs/methods.svg)
 
 ## Train and evaluate on your own data
 
@@ -101,34 +101,89 @@ uv run python -m posttrain compare --candidate run/test-tuned \
 
 The gain is measured against the better of the controls. The command prints `ACCEPT` or `KEEP THE CONTROL`.
 
+### Train on preference pairs with DPO
+
+DPO learns from two replies to the same prompt, one marked as better. Before you train, test better instructions: full rules and a few example conversations were [enough](#instructions-alone-are-enough-for-this-behavior) for the behavior below. DPO starts from a model that already does the task, so train with `sft` first. If you have a good reply for every prompt, also try `sft` on those replies before DPO. In [both experiments](#results-of-part-2-a-preference-with-dpo) below, that did about as well as DPO or better, and in less time.
+
+```sh
+# 1. Save the SFT model as one directory. It is the start and the frozen reference of the DPO run.
+uv run python -m posttrain merge --model MODEL --adapter run/sft/adapter --out run/sft-model
+
+# 2. Optional: sample several replies to each prompt, as raw material for pairs
+uv run python -m posttrain sample --model run/sft-model --data prompts.jsonl \
+    --samples 4 --temperature 0.8 --out replies.jsonl
+
+# 3. Train. Prints the validation loss, the two gains and how often the chosen reply ranks first,
+#    and saves the adapter each time as run/dpo/step-N.
+uv run python -m posttrain dpo --model run/sft-model --pairs pairs.jsonl --valid valid-pairs.jsonl \
+    --rank 8 --beta 0.1 --learning-rate 5e-6 --valid-every 50 --keep-checkpoints --out run/dpo
+
+# 4. Evaluate complete answers as before, and compare with the starting model. The loss does not
+#    show which checkpoint is best, so evaluate several (here step 50) and the last one.
+uv run python -m posttrain eval --model run/sft-model --data valid.jsonl --out run/start
+uv run python -m posttrain eval --model run/sft-model --data valid.jsonl --out run/dpo-50 \
+    --adapter run/dpo/step-50/adapter
+uv run python -m posttrain eval --model run/sft-model --data valid.jsonl --out run/dpo-last \
+    --adapter run/dpo/adapter
+uv run python -m posttrain compare --control run/start --candidate run/dpo-50
+
+# 5. Measure what any adapter did to the chosen and the rejected replies of a pair file
+uv run python -m posttrain margins --model run/sft-model --adapter run/dpo/adapter \
+    --pairs valid-pairs.jsonl --out run/dpo-margins.json
+```
+
+A pair row holds the prompt as `messages`, ending before the reply, and the two replies as text. `tools`, `id` and `group` work as in a training row.
+
+```json
+{"id": "q-17", "group": "customer-17", "messages": [{"role": "user", "content": "Will my order arrive before the 16th? ..."}], "chosen": "No. The carrier estimates delivery on Friday, December 18.", "rejected": "Your order has shipped. The carrier estimates delivery on Friday, December 18."}
+```
+
+- The loss of a pair is `-log sigmoid(beta * margin)`. The margin is the gain of the chosen reply minus the gain of the rejected one, and a gain is a reply's log-probability under the trained model minus its log-probability under the starting model.
+- The starting model's log-probabilities are computed once before training, so no second model is held in memory.
+- Only the reply is scored. Tool calls in `messages` are part of the prompt.
+- The first validation line must show a loss of 0.693 and gains of 0. `--beta` defaults to 0.1; a higher value keeps the model closer to the starting model.
+- `margins` works with an adapter from `sft` too. It shows what further SFT on the chosen replies did to the rejected ones.
+- Take the pairs from replies of the starting model. Pairs that it would never write improve the loss and leave its replies as they were, as [the second experiment](tasks/order_support/README.md#outcome-these-pairs-do-not-change-the-replies) shows.
+
+Two flags change what a DPO run learns:
+
+| Flag | What it adds | Use it when |
+| --- | --- | --- |
+| `--sft-weight 0.2` | The SFT loss of the chosen reply, times this weight, in every pair step | The chosen replies are good enough to copy. Leave it out when they are only better than the rejected ones |
+| `--replay old.jsonl` | The rows of an SFT training file, mixed into the shuffled steps and trained with the SFT loss | The model has earlier behavior that the pairs do not cover |
+
+In the first experiment below, where the chosen replies are good, replay without the SFT term kept the earlier behavior and lost a third of the new one. With both flags the run kept both. It needed 70 replay rows for 252 pairs: [with 14 or 28 rows](tasks/order_support/README.md#outcome-5-and-10-are-not-enough-here), more of the earlier conversations failed.
+
 ### Settings
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `--rank` | 16 | Size of the LoRA matrices. Alpha is twice the rank. |
 | `--target-modules` | `all-linear` | Layers that get an adapter. Name modules to train fewer. |
-| `--learning-rate` | 1e-4 | Constant, with AdamW and gradient clipping at 1.0. |
+| `--learning-rate` | 1e-4, for `dpo` 5e-6 | Constant, with AdamW and gradient clipping at 1.0. DPO with 1e-4 or 2e-5 did worse in the task below. |
 | `--epochs` | 2 | Passes over the training file, one example per step. |
 | `--seed` | 42 | Fixes the adapter's starting values and the order of examples. |
 | `--full` | off | Train all weights in 32-bit precision and save a whole model. |
 | `--four-bit` | off | Load the base model in 4-bit precision (QLoRA). NVIDIA only. |
+| `--gradient-checkpointing` | off | Compute most activations again in the backward pass instead of keeping them. The gradients are the same. The DPO runs of the task below then need 13 GB, and 16 GB at the peak, instead of 40. |
 | `--max-new-tokens` | 192 | Limit for one generated message at evaluation. |
 
 Every `sft` and `eval` run writes a record next to its output: the model and its commit, the hash of the chat template, the data file and its hash, the settings, the package versions and the commit of this code.
 
 ## Inside the package
 
-![Component view of the posttrain package: __main__.py parses five commands; sft.py trains and uses encode.py for labels; evaluate.py uses rollout.py for generation and tasks.py for your task file; models.py loads the model and data.py reads and writes files](docs/components.svg)
+![Component view of the posttrain package: __main__.py parses nine commands; sft.py trains and uses encode.py for labels; evaluate.py uses rollout.py for generation and tasks.py for your task file; models.py loads the model and data.py reads and writes files](docs/components.svg)
 
 | Module | What it does |
 | --- | --- |
-| [`__main__.py`](posttrain/__main__.py) | The five commands and the model options they share |
+| [`__main__.py`](posttrain/__main__.py) | The commands and the model options they share |
 | [`sft.py`](posttrain/sft.py) | The three checks and the training loop, for an adapter or for all weights |
-| [`evaluate.py`](posttrain/evaluate.py) | Runs an evaluation, writes totals, pairs two runs and applies the rule |
+| [`dpo.py`](posttrain/dpo.py) | The DPO loss, its training loop and the `margins` measurement |
+| [`evaluate.py`](posttrain/evaluate.py) | Runs an evaluation, writes totals, pairs two runs and applies the rule; samples replies |
 | [`encode.py`](posttrain/encode.py) | Turns a row into token IDs and labels with the model's chat template |
 | [`rollout.py`](posttrain/rollout.py) | Generates a message, reads tool calls and runs the tool loop |
 | [`tasks.py`](posttrain/tasks.py) | Loads your task file and supplies exact match when it has no grader |
-| [`models.py`](posttrain/models.py) | Picks the device, loads the model, adds LoRA, finds the end-of-turn tokens |
+| [`models.py`](posttrain/models.py) | Picks the device, loads the model, adds LoRA, merges an adapter, finds the end-of-turn tokens |
 | [`data.py`](posttrain/data.py) | Reads and writes JSON lines and hashes data files |
 
 ## Results on the order-support task
@@ -173,20 +228,129 @@ The adapter fixed 16 conversations and broke none against the prompt-only model.
 
 The exact-match column is `eval` without a task. A prompt-only model scores 0 there because a correct answer in other words does not equal the reference. Use exact match for extraction and classification, and write a grader for free text.
 
+## Results of part 2: a preference with DPO
+
+The part 1 adapter reports a shipment correctly and does not answer "will it arrive by the 15th?". Part 2 teaches it to put the verdict first. [Instructions alone](#instructions-alone-are-enough-for-this-behavior) can do that too. The training runs keep the instructions of part 1 and show what SFT and DPO take from their data. The rubric, the data and the rules are in [`tasks/order_support/README.md`](tasks/order_support/README.md), and [`run_dpo.sh`](tasks/order_support/run_dpo.sh) repeats every run. All runs start from the part 1 model and train a rank-8 adapter. The outputs are in [`results/order_support/qwen3.5-4b/preference`](results/order_support/qwen3.5-4b/preference): each run directory has its settings and its loss and gains at every validation point, and each evaluation directory has every generated reply in `traces.jsonl`.
+
+Validation: 45 new deadline questions, and the 72 conversations of the part 1 validation set.
+
+| Run directory | Configuration | Preferred replies, of 45 | Part 1 conversations passed, of 72 |
+| --- | --- | ---: | ---: |
+| `valid-start` | Starting model | 0 | 71 |
+| `sft-lr-2e-5` | Further SFT on the chosen replies | 44 | 64 |
+| `dpo-beta-0.1-lr-5e-6` | DPO, 168 pairs | 23 | not measured |
+| `dpo-contrast-beta-0.1-lr-5e-6` | DPO, 252 pairs that also reject the wrong verdict | 42 | 66 |
+| `dpo-contrast-sft-1.0-beta-0.1-lr-5e-6` | + SFT term 1.0 | 45 | 59 |
+| `dpo-contrast-sft-0.2-beta-0.1-lr-5e-6` | + SFT term 0.2 | 45 | 63 |
+| `dpo-contrast-replay-sft-0.0-beta-0.1-lr-5e-6` | + replay of 70 part 1 conversations, no SFT term | 30 | 71 |
+| `dpo-contrast-replay-sft-0.2-beta-0.1-lr-5e-6` | + SFT term 0.2 and replay: the final configuration | 45 | 71 |
+| `dpo-contrast-replay-sft-0.2-seed-7` | The final configuration, second seed | 45 | 72 |
+| `sft-replay-lr-2e-5` | SFT with replay | 42 | 72 |
+| `sft-large-replay-lr-2e-5` | SFT with replay, three times the prompts | 44 | 72 |
+| `dpo-large-replay-sft-0.2` | The final configuration, 766 pairs | 45 | 72 |
+
+DPO with a learning rate of 1e-4 or 2e-5 did worse than every row above. The four runs are in the same directory.
+
+Test: 60 new deadline questions and the 60 conversations of the part 1 test. The first five rows are the first test round. The other rows were run after it, and their configurations were designed after reading the replies of the first round.
+
+| Configuration | Preferred replies, of 60 | Wrong verdict | Part 1 conversations passed, of 60 |
+| --- | ---: | ---: | ---: |
+| Starting model | 0 | 0 | 60 |
+| Starting model, rubric in the prompt | 0 | 0 | 56 |
+| Further SFT on the chosen replies | 59 | 1 | 55 |
+| DPO, 168 pairs | 28 | 31 | not measured |
+| DPO, 252 pairs that also reject the wrong verdict | 52 | 0 | 58 |
+| SFT with replay | 58 | 2 | 60 |
+| Final configuration: DPO + SFT term 0.2 + replay | 59 | 0 | 59 |
+| Final configuration, second seed | 60 | 0 | 60 |
+| SFT with replay, three times the prompts | 60 | 0 | 60 |
+| Final configuration, 766 pairs | 59 | 0 | 60 |
+
+What the runs show:
+
+- With replay, SFT and DPO both learn the new replies and keep the earlier conversations. SFT with replay trains in 11 minutes and the final DPO configuration in 40.
+- On validation and on this test, every SFT run on the first 85 prompts wrote one or two wrong verdicts, and SFT reached zero with three times the prompts. With wrong verdicts on the rejected side, this lab's DPO runs wrote none. TRL and Unsloth MLX wrote one on each set with the [same pairs](#the-same-pairs-in-trl-and-unsloth-mlx). Nine of these eleven replies answer the same question of their set, `va030-yes` or `te030-yes`, so the counts do not show that DPO prevents wrong verdicts better than SFT.
+- The rejected side decides what DPO avoids. The run on 168 pairs ranked the chosen reply first in 98% of validation pairs and wrote a wrong "Yes" in 31 of 60 test replies. Only 2 of its pairs reject a wrong "Yes", and 13 reject a wrong "No". The file with 252 pairs has 56 and 43 of them, and the run on it wrote no wrong verdict.
+- Replay rows train toward the earlier replies directly. DPO needs the SFT term on the chosen reply to hold the new behavior against them.
+
+### When the better reply is not good enough to copy
+
+In the pairs above, every chosen reply follows all rules, so SFT can copy it. The [second experiment](tasks/order_support/README.md#part-2-second-experiment-the-better-reply-is-not-good-enough-to-copy) starts from a model that answers first and writes too much. It uses pairs of the model's own replies. Both replies of a pair are longer than the limit of 30 words, and the shorter one is chosen. Every run replays the part 1 conversations. Test: 60 new deadline questions, which no choice of pairs or checkpoints was based on, and the 60 conversations of the part 1 test.
+
+| Configuration | Preferred replies, of 60 | Over 30 words | Mean words | Part 1 conversations passed, of 60 |
+| --- | ---: | ---: | ---: | ---: |
+| Starting model | 3 | 57 | 42.2 | 58 |
+| Starting model, short rules in the instructions | 30 | 0 | 20.5 | not measured |
+| SFT on the shorter replies | 2 | 58 | 37.9 | 58 |
+| SFT, second seed | 2 | 58 | 37.2 | not measured |
+| DPO, one epoch | 52 | 0 | 16.4 | 58 |
+| DPO, second seed | 51 | 0 | 16.3 | not measured |
+| DPO + SFT term 0.2, one epoch | 52 | 6 | 21.9 | 59 |
+| DPO + SFT term 0.2, second seed | 49 | 8 | 20.7 | not measured |
+| Control: SFT on good replies | 58 | 0 | 15.2 | 60 |
+
+- These pairs leave out every good reply on purpose, to show what happens when nobody can supply one. SFT from the same model on good replies reaches 58 of 60, so DPO is only needed here because the file contains no good reply.
+- The short rules in the second row name the three openings without saying when each one applies. They also leave out the line "An estimate is not a guarantee", which the starting model had learned to repeat. Without the line no model writes that sentence. Full rules do much better, see the next section.
+- SFT copies the length of its file. DPO learns the comparison and goes below the limit, although no reply in its pairs does.
+- Both DPO runs are best after the first epoch. After the second one the validation loss is lower and the replies are worse. With the SFT term they are long again, because the term also teaches what is wrong with the chosen replies. Without it, many no longer answer first, because both replies of every pair do and the DPO term ignores what they share. A second seed shows both effects again.
+
+[`run_dpo_flawed.sh`](tasks/order_support/run_dpo_flawed.sh) repeats this experiment.
+
+### Instructions alone are enough for this behavior
+
+Every training run above keeps the instructions of part 1, which do not say how to answer a deadline question. A later control wrote the rules into the instructions and trained nothing. The test is the same: the 60 deadline questions and the 60 conversations of the part 1 test. One limit: the full rules were written after reading replies to these 60 questions under shorter rules, so the questions were not new for the instructions.
+
+| Model | Instructions | Preferred replies, of 60 | Part 1 conversations passed, of 60 |
+| --- | --- | ---: | ---: |
+| Base model | Part 1 | 20 | 44 |
+| Base model | Full rules | 54 | 35 |
+| Part 1 model | Part 1 | 0 | 60 |
+| Part 1 model | Full rules and three example conversations | 58 | 59 |
+| Starting model of the second experiment | Part 1 | 3 | 58 |
+| Starting model of the second experiment | Full rules and three example conversations | 59 | 59 |
+
+So this behavior needs no training, and the runs above only show what SFT and DPO take from their data. The base model follows the rules too, but it passes only 35 of the 60 part 1 conversations, against 59 for the part 1 model with its new instructions. So the training of part 1 is still useful.
+
+- The wording decides a lot. On the 45 validation questions the base model writes 5 preferred replies with the short rules, 15 without any rules and 42 with the full rules.
+- Test with and without examples. The part 1 model writes 10 with the full rules alone and 45 with the examples. The base model gets worse with examples: in 10 of 45 conversations it calls no tool and takes its reply from an example. The 3 wrong verdicts of the trained models in this test are also the answer of an example, one with the same date. So give examples data that no real conversation contains, and test questions that look like an example but have another answer.
+
+The [task README](tasks/order_support/README.md#control-clearer-instructions-and-the-base-model) has the plan, the expectations and all validation results. Step 12 of [`run_dpo_flawed.sh`](tasks/order_support/run_dpo_flawed.sh) repeats this control.
+
+### The same pairs in TRL and Unsloth MLX
+
+[`frameworks/`](frameworks) trains the same 252 pairs with two libraries: [Hugging Face TRL](frameworks/trl/README.md) 1.19 on PyTorch MPS and [Unsloth's MLX trainer](frameworks/unsloth_mlx/README.md). All rows use the same model, rank-8 adapter, β 0.1, learning rate 5e-6, seed and 504 steps. Time and peak memory come from `/usr/bin/time -l` on a MacBook Pro M5 Max with 64 GB and include loading, the reference scores, training and pair validation. The records and every generated reply are in [`results/order_support/qwen3.5-4b/frameworks`](results/order_support/qwen3.5-4b/frameworks).
+
+| Trainer | Loss | Minutes | Peak memory, GB | Preferred, of 45 / of 60 | Part 1 passed, of 72 / of 60 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| TRL | DPO | 39.5 | 58.0 | 43 / 58 | 64 / 53 |
+| Unsloth MLX | DPO | 16.6 | 48.7 | 42 / 57 | 64 / 56 |
+| This lab | DPO | 38.3 | 39.7 | 42 / 52 | 66 / 58 |
+| TRL | DPO + SFT term 0.2 | 37.7 | 54.3 | 45 / 60 | 62 / 53 |
+| This lab | DPO + SFT term 0.2 + replay | 40.0 | 39.6 | 45 / 59 | 71 / 59 |
+
+The quality columns of the two lab rows come from the runs in the tables above, which use the same settings. In each pair of numbers the first is validation and the second is the test.
+
+- The three trainers agree on plain DPO within the noise of this test: validation differs by one reply, and each library wrote one wrong verdict on each set.
+- MLX is 2.3 times faster than the two PyTorch trainers, which take the same time.
+- TRL has the SFT term (`loss_type=["sigmoid", "sft"]`, here `--sft-weight 0.2`). Unsloth's MLX trainer does not, in `unsloth-zoo` 2026.11.13 (used here) or 2026.12.5. With the term TRL wrote 45 of 45 and 60 of 60 preferred replies, the best new-behavior result of the library runs. Neither library mixes replay rows into a DPO run, so neither keeps the part 1 conversations: 62 to 64 of 72 against 71 with replay.
+- TRL needs 54 to 58 GB here. With Docker holding memory on the same machine the first TRL run wrote memory to disk and took 8 hours for the same adapter; that record is `trl-dpo/time-with-docker-running.txt`. Close other large programs before a TRL run on a 64 GB Mac.
+
+Which one to use: on a Mac, Unsloth MLX for a plain DPO run. TRL when the run needs the SFT term, or will move to an NVIDIA GPU. A loop of your own, like [`posttrain/dpo.py`](posttrain/dpo.py), when the model must keep earlier behavior and you need replay rows inside the DPO run.
+
 ## Limits
 
 - Tested on Apple Silicon only. The NVIDIA path uses the same code. `--four-bit` and `--full` have unit tests on a small random model and no run on a real one.
 - Training uses one example per step and a constant learning rate. That is enough for a few hundred examples and slow for many thousands.
+- Part 2 used its test set in two rounds, and the differences between its final configurations are one or two replies out of 60.
 - The order-support data is synthetic, and no person has reviewed the full set. The adapters pass every validation and test conversation, so this task cannot show a gain from a later method. The next parts need harder cases.
 
 ## What the next parts add
 
-Only SFT is implemented. The other three methods need the parts below, and each one reuses what is already here.
+SFT and DPO are implemented. The other two methods need the parts below, and each one reuses what is already here.
 
 | Method | Learns from | Already here | Still to add |
 | --- | --- | --- | --- |
 | Distillation | Answers of a larger model | `answers` runs any model on your cases and writes the conversations that pass the grader as training rows for `sft` | Nothing for answer-level distillation |
-| DPO | A preferred and a rejected answer to the same prompt | `encode.py` builds the prompt and scores an answer; `eval` traces hold passing and failing answers to the same case | A pair file format and a training step with the DPO loss and a frozen reference model |
 | GRPO | A numeric reward for sampled answers | `grade` returns `reward`; `rollout.responder` takes a `temperature` and returns the generated token IDs | Sampling a group of answers per case and a policy-gradient training step |
 
 ```sh

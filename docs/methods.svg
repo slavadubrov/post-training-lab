@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="622" viewBox="0 0 960 622" role="img" aria-labelledby="title desc">
 <title id="title">Four ways to train a released model further</title>
-<desc id="desc">Four post-training methods. SFT learns from reference answers and is implemented. Distillation learns from the answers of a larger model and works with the answers and sft commands. DPO learns from a preferred and a rejected answer, and GRPO learns from a numeric reward; both are planned, and the parts they reuse are already in the repository.</desc>
+<desc id="desc">Four post-training methods. SFT learns from reference answers and is implemented. Distillation learns from the answers of a larger model and works with the answers and sft commands. DPO learns from a preferred and a rejected answer and is implemented with the merge and dpo commands. GRPO learns from a numeric reward and is planned; the parts it reuses are already in the repository.</desc>
 <style>
 :root {
   --bg: #f6f8fa;
@@ -226,12 +226,11 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <text x="506" y="323" class="b">over the rejected one.</text>
 <path d="M506 342 H679" class="hair"/>
 <text x="506" y="364" class="cap">IN THIS REPOSITORY</text>
-<rect x="506" y="374" width="79.2" height="22" rx="11" class="f-amber"/>
-<use href="#i-flag" x="514" y="379" width="12" height="12" class="i-amber"/>
-<text x="532" y="389" class="m x-amber bold" style="font-size:10.5px">planned</text>
-<text x="506" y="420" class="s" style="font-size:11px">here: traces with passing</text>
-<text x="506" y="437" class="s" style="font-size:11px">and failing answers</text>
-<text x="506" y="454" class="s" style="font-size:11px">to add: pair file, DPO loss</text>
+<rect x="506" y="374" width="104.5" height="22" rx="11" class="f-green"/>
+<use href="#i-check" x="514" y="379" width="12" height="12" class="i-green"/>
+<text x="532" y="389" class="m x-green bold" style="font-size:10.5px">implemented</text>
+<text x="506" y="422" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain merge</tspan></text>
+<text x="506" y="442" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain dpo</tspan></text>
 <rect x="715" y="128" width="205" height="344" rx="12" class="panel sh"/>
 <rect x="731" y="144" width="30" height="30" rx="8.4" class="f-amber"/><use href="#i-coins" x="737.6" y="150.6" width="16.8" height="16.8" class="i-amber"/>
 <text x="773" y="158" class="h2">GRPO</text>
