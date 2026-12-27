@@ -2,13 +2,20 @@
 
 Code for the series "Post-training an open language model". It trains a released chat model further and measures whether the result is better than the model you started from.
 
+![Measure how training affects a chat model. Task, training, comparison.](docs/overview.svg)
+
+With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default. The tests use local fixtures. Only pass trusted Python files to `--task`.
+
+```sh
+make setup
+make test
+```
+
 - It works with any Hugging Face chat model that has a chat template.
 - It works with any task. A task is your data in JSON lines, plus an optional Python file that runs your tools and grades answers.
 - Part 1 of the series, supervised fine-tuning (SFT), is implemented. DPO, GRPO and distillation are the next parts, and [the last section](#what-the-next-parts-add) says where they attach.
 
 [`tasks/order_support`](tasks/order_support) is the worked example from the series: an assistant that answers delivery questions with two lookup tools. Its data, grader and the saved outputs of every run are in this repository.
-
-![Post-training lab at a glance: you bring examples as JSON lines, a Hugging Face chat model and an optional task file; posttrain checks, trains, evaluates and compares; you get an adapter with its record, graded conversations and a decision](docs/overview.svg)
 
 The series covers four methods. They differ in what the model learns from, and each one can train a LoRA adapter or all weights.
 

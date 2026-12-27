@@ -2,6 +2,7 @@
 
 import json
 import math
+from decimal import Decimal
 from pathlib import Path
 
 from .data import read_rows, save_json, sha256, write_rows
@@ -156,9 +157,10 @@ def decide(
     best = max(sum(v["passed"] for v in control.values()) for control in controls)
     checks = {}
     if min_pass_rate is not None:
-        checks[f"passes at least {math.ceil(min_pass_rate * len(candidate))}"] = (
-            passed >= math.ceil(min_pass_rate * len(candidate))
-        )
+        if not 0 <= min_pass_rate <= 1:
+            raise SystemExit("--min-pass-rate must be between 0 and 1")
+        required = math.ceil(Decimal(str(min_pass_rate)) * len(candidate))
+        checks[f"passes at least {required}"] = passed >= required
     if min_gain is not None:
         checks[f"at least {min_gain} more than the best control"] = (
             passed - best >= min_gain
@@ -170,7 +172,18 @@ def decide(
 
 def verdicts(directory: str) -> dict[str, dict]:
     lines = (Path(directory) / "traces.jsonl").read_text().splitlines()
-    return {t["id"]: t["verdict"] for t in map(json.loads, lines)}
+    cases = json.loads((Path(directory) / "summary.json").read_text())["cases"]
+    if not lines or len(lines) != cases:
+        raise SystemExit(
+            f"{directory}: expected {cases} cases, found {len(lines)} traces"
+        )
+    results = {}
+    for trace in map(json.loads, lines):
+        case = trace.get("id")
+        if not isinstance(case, str) or not case.strip() or case in results:
+            raise SystemExit(f"{directory}: missing or duplicate trace id")
+        results[case] = trace["verdict"]
+    return results
 
 
 def data_hash(directory: str) -> str:

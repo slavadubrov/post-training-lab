@@ -1,7 +1,7 @@
 [project]
 name = "post-training-lab"
 version = "0.1.0"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.12"
 dependencies = ["torch>=2.8.0", "transformers>=5.0", "peft>=0.22", "torchvision", "pillow"]
 
 [project.optional-dependencies]
@@ -16,8 +16,6 @@ dev = [
 
 [tool.uv]
 exclude-newer = "7 days"
-# The pilot used younger releases of these packages. Remove these dates after 2026-12-11.
-exclude-newer-package = { filelock = "2026-12-06T00:00:00Z", idna = "2026-12-06T00:00:00Z", regex = "2026-12-06T00:00:00Z" }
 environments = [
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
