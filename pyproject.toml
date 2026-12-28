@@ -17,8 +17,8 @@ dev = [
 [tool.uv]
 exclude-newer = "7 days"
 environments = [
-    "sys_platform == 'darwin' and platform_machine == 'arm64'",
-    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64' and platform_python_implementation == 'CPython'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64' and platform_python_implementation == 'CPython'",
 ]
 
 [tool.ruff.lint]
@@ -29,3 +29,7 @@ project-includes = ["**/*.py"]
 
 [tool.skylos.gate]
 max_high = 0
+
+# Upstream fix for GHSA-rr9w-vmjp-9cg9. Switch back to PyPI after the fixed release.
+[tool.uv.sources]
+pillow = { git = "https://github.com/python-pillow/Pillow.git", rev = "f1d7ae17507a9131ee5f7599dd045a6ef4d40e08" }
