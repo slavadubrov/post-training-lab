@@ -1,6 +1,6 @@
 .PHONY: setup format lint types scan scan-advice scan-security test check
 
-SKYLOS = SKYLOS_NO_TELEMETRY=1 uv run --locked skylos . --no-upload --no-clipboard
+SKYLOS = SKYLOS_NO_TELEMETRY=1 uv run --locked skylos . --exclude .skylos/cache --no-upload --no-clipboard
 
 setup:
 	uv sync --locked
