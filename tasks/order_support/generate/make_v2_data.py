@@ -1,4 +1,6 @@
-"""Write data/study-v2.json and data/final-test-b.json. Run once: python scripts/make_v2_data.py
+"""Write study-v2.json and final-test-b.json to data/order_support/source.
+
+Run once: uv run python tasks/order_support/generate/make_v2_data.py
 
 study-v2: the 50 training customers with delivery dates spread over two weeks, and a
 validation set made of the 10 earlier validation customers plus the 60 customers of

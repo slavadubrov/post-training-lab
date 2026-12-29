@@ -36,7 +36,7 @@ def chat_rows(cohort: list[Case]) -> list[dict]:
             for i, m in enumerate(messages)
             if i >= len(context) and m["role"] == "user"
         ]
-        for n, start in enumerate(questions):
+        for n in range(len(questions)):
             last = n == len(questions) - 1
             stop = len(messages) if last else questions[n + 1]
             rows.append(

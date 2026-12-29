@@ -180,14 +180,14 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <text x="50" y="191" class="ms" style="font-size:10.5px">+ tool definitions</text>
 <rect x="190" y="150" width="144" height="78" rx="8" class="f-slate" style="stroke-width:1"/>
 <text x="200" y="170" class="cap x-slate">user</text>
-<text x="200" y="191" class="ms" style="font-size:10.5px">Will my order get</text>
-<text x="200" y="206" class="ms" style="font-size:10.5px">here on Friday?</text>
+<text x="200" y="191" class="ms" style="font-size:10.5px">…Can I count on</text>
+<text x="200" y="206" class="ms" style="font-size:10.5px">getting it Friday?</text>
 <rect x="340" y="150" width="112" height="78" rx="8" class="f-green" style="stroke-width:1"/>
 <text x="350" y="170" class="cap x-green">assistant</text>
 <text x="350" y="191" class="ms" style="font-size:10.5px">list_orders()</text>
 <rect x="458" y="150" width="90" height="78" rx="8" class="f-slate" style="stroke-width:1"/>
 <text x="468" y="170" class="cap x-slate">tool result</text>
-<text x="468" y="191" class="ms" style="font-size:10.5px">2 orders</text>
+<text x="468" y="191" class="ms" style="font-size:10.5px">1 order</text>
 <rect x="554" y="150" width="128" height="78" rx="8" class="f-green" style="stroke-width:1"/>
 <text x="564" y="170" class="cap x-green">assistant</text>
 <text x="564" y="191" class="ms" style="font-size:10.5px">get_shipment(…)</text>
@@ -197,7 +197,8 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <rect x="784" y="150" width="130" height="78" rx="8" class="f-green" style="stroke-width:1"/>
 <text x="794" y="170" class="cap x-green">assistant</text>
 <text x="794" y="191" class="ms" style="font-size:10.5px">“…hasn’t given a</text>
-<text x="794" y="206" class="ms" style="font-size:10.5px">delivery estimate…”</text>
+<text x="794" y="206" class="ms" style="font-size:10.5px">delivery estimate</text>
+<text x="794" y="221" class="ms" style="font-size:10.5px">yet…”</text>
 <text x="40" y="262" class="cap">LABELS</text>
 <rect x="40" y="272" width="144" height="24" rx="6" class="code"/>
 <text x="112.0" y="288" class="ms t3" text-anchor="middle" style="font-size:10.5px">−100</text>

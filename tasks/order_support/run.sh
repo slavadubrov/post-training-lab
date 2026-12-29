@@ -2,12 +2,14 @@
 # Repeat the order-support experiment: prompts, controls, adapters, learning curve, final test.
 # Run from the repository root: sh tasks/order_support/run.sh
 # A step whose output directory exists is skipped, so an interrupted run can continue.
+# The published outputs are in the default folder. To repeat the runs, name a new one:
+# OUT=run/order-support sh tasks/order_support/run.sh
 set -eu
 
 MODEL="Qwen/Qwen3.5-4B"
 REVISION="851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
 DATA=data/order_support
-OUT=results/order_support/qwen3.5-4b
+OUT=${OUT:-results/order_support/qwen3.5-4b}
 ANSWER='{"enable_thinking": false}'
 REASON='{"enable_thinking": true}'
 
