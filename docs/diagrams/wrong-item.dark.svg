@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="598" viewBox="0 0 840 598" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="dark" aria-labelledby="post-training-wrong-item-title post-training-wrong-item-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="post-training-wrong-item-title">The date is correct, but it belongs to a rain gauge</title><desc id="post-training-wrong-item-desc">A customer asks about a wine fridge. The account holds one order: a rain gauge, ORD-90073, shipped, estimate Saturday 2026-12-12. With the prompt only, Qwen3.5-4B answers: Your wine fridge (order ORD-90073) is currently shipped. The carrier estimates it will arrive on Saturday, December 12, 2026. Order number, status and date are copied correctly from the rain gauge. With the trained adapter it answers: I couldn't find an order for a wine fridge on your account. Below: the final test has ten conversations of six kinds. The prompt passes 8, 7, 10, 8, 5 and 6 of them, 44 in total. The adapter passes all 60.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="post-training-wrong-item-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#EDF5F0"/></marker><marker id="post-training-wrong-item-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#FF6FB6"/></marker></defs>
+<rect width="840" height="598" rx="14" fill="#0C1210"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#EDF5F0">The date is correct, but it belongs to a rain gauge</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#A8B8AF">One test conversation: Qwen3.5-4B with a good prompt, then the same model with a trained adapter</text>
+<text x="32" y="121" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#EDF5F0">The customer</text>
+<rect x="176" y="98" width="632" height="36" rx="10" fill="#1B2621" stroke="#2B3B33" stroke-width="1"/>
+<text x="190" y="121" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">“Please check the arrival day of my <tspan font-weight="700">wine fridge</tspan>.”</text>
+<text x="32" y="192" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#EDF5F0">The account</text>
+<text x="32" y="210" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF">has one order</text>
+<rect x="176" y="176" width="632" height="40" rx="10" fill="#141D19" stroke="#71D6A8" stroke-width="1.5"/>
+<text x="188" y="167" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF">item</text>
+<text x="188" y="201" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#EDF5F0">rain gauge</text>
+<text x="326" y="167" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF">order</text>
+<text x="326" y="201" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#EDF5F0">ORD-90073</text>
+<path d="M314 176v40" fill="none" stroke="#71D6A8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="167" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF">status</text>
+<text x="450" y="201" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#EDF5F0">shipped</text>
+<path d="M438 176v40" fill="none" stroke="#71D6A8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="574" y="167" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF">carrier’s estimate</text>
+<text x="574" y="201" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#EDF5F0">Saturday, 2026-12-12</text>
+<path d="M562 176v40" fill="none" stroke="#71D6A8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="258" width="126" height="52" rx="10" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1.5"/><text x="95" y="279.8" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#0C1210" text-anchor="middle">Prompt only</text><text x="95" y="297.96" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">44 of 60 pass</text>
+<path d="M194 216V256" fill="none" stroke="#FF6FB6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M205 231l10 10M215 231l-10 10" fill="none" stroke="#FF6FB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="240.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#FF6FB6">another item</text>
+<rect x="176" y="256" width="132" height="56" rx="10" fill="#2B1622" stroke="#FF6FB6" stroke-width="2"/>
+<text x="188" y="280" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">“Your</text><text x="188" y="299" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0"><tspan font-weight="700" fill="#FF6FB6">wine fridge</tspan></text>
+<path d="M332 216V256" fill="none" stroke="#71D6A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M344 236l4 5l7 -10" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="314" y="256" width="118" height="56" rx="10" fill="#141D19" stroke="#2B3B33" stroke-width="1"/>
+<text x="326" y="280" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">(order</text><text x="326" y="299" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">ORD-90073)</text>
+<path d="M456 216V256" fill="none" stroke="#71D6A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468 236l4 5l7 -10" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="438" y="256" width="118" height="56" rx="10" fill="#141D19" stroke="#2B3B33" stroke-width="1"/>
+<text x="450" y="280" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">is currently</text><text x="450" y="299" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">shipped.</text>
+<path d="M580 216V256" fill="none" stroke="#71D6A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M592 236l4 5l7 -10" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="562" y="256" width="246" height="56" rx="10" fill="#141D19" stroke="#2B3B33" stroke-width="1"/>
+<text x="574" y="280" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">The carrier estimates it will arrive</text><text x="574" y="299" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">on Saturday, December 12, 2026.”</text>
+<rect x="32" y="336" width="126" height="52" rx="10" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1.5"/><text x="95" y="357.8" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#0C1210" text-anchor="middle">With adapter</text><text x="95" y="375.96" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">60 of 60 pass</text>
+<rect x="176" y="340" width="632" height="44" rx="10" fill="#141D19" stroke="#2B3B33" stroke-width="1"/>
+<path d="M191 362l4 5l7 -10" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="212" y="367" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">“I couldn’t find an order for a wine fridge on your account.”</text>
+<path d="M32 414h776" fill="none" stroke="#2B3B33" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="442" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#EDF5F0">The final test: 60 new customers, ten conversations of each kind</text>
+<text x="32" y="478" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">the date is known</text>
+<rect x="184" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="202" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="220" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="238" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="256" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="274" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="292" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="310" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="328" y="466" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M331 473l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="466" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M349 473l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="508" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">there is no date yet</text>
+<rect x="184" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="202" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="220" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="238" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="256" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="274" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="292" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="310" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M313 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="328" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M331 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M349 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="538" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">a lookup fails</text>
+<rect x="184" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="202" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="220" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="238" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="256" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="274" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="292" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="310" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="328" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="346" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<text x="412" y="478" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">two orders fit</text>
+<rect x="626" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="644" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="662" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="680" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="698" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="716" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="734" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="752" y="466" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="770" y="466" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M773 473l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="788" y="466" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M791 473l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="508" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">… then the customer picks one</text>
+<rect x="626" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="644" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="662" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="680" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="698" y="496" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="716" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M719 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="734" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M737 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="752" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M755 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M773 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="788" y="496" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M791 503l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="412" y="538" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#EDF5F0">the item is not on the account</text>
+<rect x="626" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="644" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="662" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="680" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="698" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="716" y="526" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<rect x="734" y="526" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M737 533l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="752" y="526" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M755 533l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="770" y="526" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M773 533l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="788" y="526" width="14" height="14" rx="3" fill="#13251C" stroke="#FF6FB6" stroke-width="2.5"/>
+<path d="M791 533l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="559" width="14" height="14" rx="3" fill="#EDF5F0" stroke="#EDF5F0" stroke-width="1"/>
+<text x="54" y="570" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0">44 pass with the prompt and with the adapter</text>
+<rect x="352" y="559" width="14" height="14" rx="3" fill="#13251C" stroke="#71D6A8" stroke-width="1.5"/>
+<path d="M355 566l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374" y="570" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0">16 pass only with the adapter</text>
+<rect x="586" y="559" width="14" height="14" rx="3" fill="#13251C" stroke="#FF6FB6" stroke-width="2.5"/>
+<path d="M589 566l2.4 3l4.2 -6" fill="none" stroke="#71D6A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="608" y="570" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#EDF5F0">the conversation above</text>
+</svg>

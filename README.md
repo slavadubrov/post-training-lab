@@ -2,22 +2,16 @@
 
 Code for the series "Post-training an open language model". It trains a released chat model further and measures whether the result is better than the model you started from.
 
-![Measure how training affects a chat model. Task, training, comparison.](docs/overview.svg)
-
-The lockfile pins the [Pillow security fix](https://github.com/python-pillow/Pillow/commit/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08) until a patched wheel is available. Install Git, a C compiler and the JPEG and zlib development headers before running uv. On Ubuntu, run `sudo apt install git build-essential libjpeg-dev zlib1g-dev`. On macOS, install the Xcode command line tools and run `brew install jpeg-turbo`.
-
-With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default. The tests use local fixtures. Only pass trusted Python files to `--task`.
-
-```sh
-make setup
-make test
-```
-
 - It works with any Hugging Face chat model that has a chat template.
 - It works with any task. A task is your data in JSON lines, plus an optional Python file that runs your tools and grades answers.
 - Part 1 of the series, supervised fine-tuning (SFT), is implemented. DPO, GRPO and distillation are the next parts, and [the last section](#what-the-next-parts-add) says where they attach.
 
 [`tasks/order_support`](tasks/order_support) is the worked example from the series: an assistant that answers delivery questions with two lookup tools. Its data, grader and the saved outputs of every run are in this repository.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/wrong-item.dark.svg">
+  <img alt="A customer asks about a wine fridge, but the account holds only a rain gauge. With the prompt only, the model gives the order number, the status and the date of the rain gauge for the wine fridge. With the trained adapter it says that there is no order for a wine fridge. In the final test 44 of 60 conversations pass with the prompt and all 60 with the adapter." src="docs/diagrams/wrong-item.svg" width="840">
+</picture>
 
 The series covers four methods. They differ in what the model learns from, and each one can train a LoRA adapter or all weights.
 
@@ -25,7 +19,7 @@ The series covers four methods. They differ in what the model learns from, and e
 
 ## Train and evaluate on your own data
 
-You need [uv](https://docs.astral.sh/uv/) and a Mac with Apple Silicon or Linux with an NVIDIA GPU. The commands pick the device.
+You need [uv](https://docs.astral.sh/uv/) and a Mac with Apple Silicon or Linux with an NVIDIA GPU. The commands pick the device. `make check` runs the code checks and the tests; it needs no GPU and no model.
 
 ```sh
 uv sync
@@ -48,7 +42,7 @@ uv run python -m posttrain compare --control run/control --candidate run/tuned
 
 `check` prints the text the model is trained to write for one example, runs one training step on the longest example, and trains eight steps on a single example to confirm that the loss falls. `eval` writes every conversation with its grade to `traces.jsonl` and the totals to `summary.json`. `compare` counts four outcomes: both pass, fixed, broken, both fail.
 
-To try the commands before you have data, use `Qwen/Qwen3.5-4B`, the files in [`data/order_support`](data/order_support) (`train-60.jsonl`, `valid-chat.jsonl`) and `--template-args '{"enable_thinking": false}'`.
+To try the commands before you have data, use `Qwen/Qwen3.5-4B`, the files in [`data/order_support`](data/order_support) (`train-60.jsonl`, `valid-chat.jsonl`) and `--template-args '{"enable_thinking": false}'`. The first command downloads the model, 9.3 GB. `check` then reports 74 scored tokens of 697.
 
 ### Data format
 
@@ -58,7 +52,7 @@ Write one JSON object per line. `messages` uses the Hugging Face chat format and
 {"id": "inv-17", "group": "supplier-acme", "messages": [{"role": "user", "content": "Total on this invoice? ..."}, {"role": "assistant", "content": "EUR 1,240.00"}]}
 ```
 
-- `group` names the unit that must be new in production: a customer, a supplier, a document. `sft` stops if a group is in both the training and the validation file.
+- `group` names the unit that must be new in production: a customer, a supplier, a document. `sft` stops if a group is in both the training and the validation file. A row without `group` counts as a group of its own, so then this check finds nothing.
 - Training scores only the assistant messages after the last user message. Everything before them is read and not scored. Write a conversation with several user questions as one line per question, each ending at the answer to that question.
 - An example longer than `--max-length` (2,048 tokens) stops the run. No command cuts an example.
 - At evaluation the model sees the row without its last assistant message and writes that message itself.
@@ -73,7 +67,7 @@ Tool calls are read with the tokenizer's own response parser when the model ship
 
 ### Your own task: tools and a grader
 
-Without a task, an answer passes when it equals the reference text. That fits extraction and classification. For anything else, write a Python file and pass it with `--task my_task.py` (or a module name such as `tasks.order_support`). Every function is optional.
+Without a task, an answer passes when it equals the reference text. That fits extraction and classification. For anything else, write a Python file and pass it with `--task my_task.py` (or a module name such as `tasks.order_support`). The command runs this file, so pass only files that you trust. Every function is optional.
 
 ```python
 TOOLS = [...]  # tool definitions in the JSON schema format, shown to the model
@@ -100,11 +94,12 @@ With a task, `eval` runs the whole conversation: the model generates, the code r
 
 ### Decide with a rule
 
-`compare` can apply an acceptance rule that you wrote before the test. Every part must hold.
+`compare` can apply an acceptance rule that you wrote before the test. Every part must hold. This is the rule of the worked example on its saved outputs. It needs no model and takes a second; `make compare` runs the same command.
 
 ```sh
-uv run python -m posttrain compare --candidate run/test-tuned \
-    --control run/test-control run/test-reasoning \
+RUNS=results/order_support/qwen3.5-4b
+uv run python -m posttrain compare --candidate $RUNS/test-60-rank-1 \
+    --control $RUNS/test-control $RUNS/test-reasoning \
     --min-pass-rate 0.95 --min-gain 3 --no-critical
 ```
 
@@ -142,9 +137,11 @@ Every `sft` and `eval` run writes a record next to its output: the model and its
 
 ## Results on the order-support task
 
-![Results on the order-support task: on 72 validation conversations the prompt-only model passes 46 and LoRA adapters pass 71 or 72; on the final test of 60 the adapter passes 60 against 44 and 41; Gemma 4 E4B goes from 38 to 72](docs/results.svg)
+Model: `Qwen/Qwen3.5-4B` at commit `851bf6e`, in bf16 on a MacBook Pro with an M5 Max and 64 GB. Every evaluation decodes greedily. The outputs are in [`results/order_support/qwen3.5-4b`](results/order_support/qwen3.5-4b). To repeat all of it in about three hours, write to a new folder:
 
-Model: `Qwen/Qwen3.5-4B` at commit `851bf6e`, in bf16 on a MacBook Pro with an M5 Max and 64 GB. Every evaluation decodes greedily. [`tasks/order_support/run.sh`](tasks/order_support/run.sh) repeats all of it in about three hours, and the outputs are in [`results/order_support/qwen3.5-4b`](results/order_support/qwen3.5-4b).
+```sh
+OUT=run/order-support sh tasks/order_support/run.sh
+```
 
 Validation, 72 conversations from 70 customers:
 
@@ -168,6 +165,8 @@ Final test, 60 conversations from 60 new customers:
 | LoRA rank 1, 60 training conversations | 60 | 0 |
 
 The adapter fixed 16 conversations and broke none against the prompt-only model. The rule in [`tasks/order_support/README.md`](tasks/order_support/README.md) accepts it.
+
+The grader is a set of text rules, and it makes mistakes. In 3 of the 16 fixed conversations the reply of the prompt-only model was good. Of the 9 conversations that it marks with a critical error, 3 contain one: the delivery date of an item that the customer did not ask about, as in the figure at the top. It missed a fourth.
 
 ### A second model
 
@@ -203,3 +202,5 @@ Only SFT is implemented. The other three methods need the parts below, and each 
 uv run python -m posttrain answers --model TEACHER --task my_task.py --data cases.jsonl --out run/teacher
 uv run python -m posttrain sft --model STUDENT --train run/teacher/rows.jsonl --out run/student
 ```
+
+License: [MIT](LICENSE).
