@@ -1,6 +1,7 @@
 [project]
 name = "post-training-lab"
 version = "0.1.0"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = ["torch>=2.8.0", "transformers>=5.0", "peft>=0.22", "torchvision", "pillow"]
 

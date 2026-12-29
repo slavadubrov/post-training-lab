@@ -202,3 +202,5 @@ Only SFT is implemented. The other three methods need the parts below, and each 
 uv run python -m posttrain answers --model TEACHER --task my_task.py --data cases.jsonl --out run/teacher
 uv run python -m posttrain sft --model STUDENT --train run/teacher/rows.jsonl --out run/student
 ```
+
+License: [MIT](LICENSE).
