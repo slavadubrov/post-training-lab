@@ -1,0 +1,400 @@
+{
+  "runs": {
+    "results/order_support/qwen3.5-4b/preference/valid-start": {
+      "cases": 45,
+      "facts_correct": 45,
+      "preferred": 0,
+      "verdict_first": 0,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 15.822222222222223,
+      "mean_score": 3.0,
+      "by_verdict": {
+        "yes": 0,
+        "no": 0,
+        "unknown": 0
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-rubric-prompt": {
+      "cases": 45,
+      "facts_correct": 44,
+      "preferred": 0,
+      "verdict_first": 1,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 15.244444444444444,
+      "mean_score": 2.933333333333333,
+      "by_verdict": {
+        "yes": 0,
+        "no": 0,
+        "unknown": 0
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-large-replay-lr-2e-5": {
+      "cases": 45,
+      "facts_correct": 44,
+      "preferred": 44,
+      "verdict_first": 45,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 11.911111111111111,
+      "mean_score": 3.911111111111111,
+      "by_verdict": {
+        "yes": 15,
+        "no": 14,
+        "unknown": 15
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-lr-1e-4": {
+      "cases": 45,
+      "facts_correct": 44,
+      "preferred": 44,
+      "verdict_first": 44,
+      "wrong_verdict": 1,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 11.977777777777778,
+      "mean_score": 3.911111111111111,
+      "by_verdict": {
+        "yes": 14,
+        "no": 15,
+        "unknown": 15
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-lr-2e-5": {
+      "cases": 45,
+      "facts_correct": 44,
+      "preferred": 44,
+      "verdict_first": 44,
+      "wrong_verdict": 1,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 12.733333333333333,
+      "mean_score": 3.911111111111111,
+      "by_verdict": {
+        "yes": 14,
+        "no": 15,
+        "unknown": 15
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-replay-lr-2e-5": {
+      "cases": 45,
+      "facts_correct": 43,
+      "preferred": 42,
+      "verdict_first": 42,
+      "wrong_verdict": 2,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 15.044444444444444,
+      "mean_score": 3.8,
+      "by_verdict": {
+        "yes": 14,
+        "no": 15,
+        "unknown": 13
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-1e-4": {
+      "cases": 45,
+      "facts_correct": 0,
+      "preferred": 0,
+      "verdict_first": 0,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 0.0,
+      "mean_score": 0.0,
+      "by_verdict": {
+        "yes": 0,
+        "no": 0,
+        "unknown": 0
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-2e-5": {
+      "cases": 45,
+      "facts_correct": 18,
+      "preferred": 18,
+      "verdict_first": 37,
+      "wrong_verdict": 7,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 12.511111111111111,
+      "mean_score": 1.6,
+      "by_verdict": {
+        "yes": 4,
+        "no": 8,
+        "unknown": 6
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-2e-6": {
+      "cases": 45,
+      "facts_correct": 15,
+      "preferred": 15,
+      "verdict_first": 15,
+      "wrong_verdict": 30,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 14.422222222222222,
+      "mean_score": 1.3333333333333333,
+      "by_verdict": {
+        "yes": 15,
+        "no": 0,
+        "unknown": 0
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-5e-6": {
+      "cases": 45,
+      "facts_correct": 23,
+      "preferred": 23,
+      "verdict_first": 23,
+      "wrong_verdict": 22,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 14.622222222222222,
+      "mean_score": 2.0444444444444443,
+      "by_verdict": {
+        "yes": 15,
+        "no": 0,
+        "unknown": 8
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.5-lr-1e-4": {
+      "cases": 45,
+      "facts_correct": 0,
+      "preferred": 0,
+      "verdict_first": 15,
+      "wrong_verdict": 30,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 1.0,
+      "mean_score": 0.0,
+      "by_verdict": {
+        "yes": 0,
+        "no": 0,
+        "unknown": 0
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.5-lr-2e-5": {
+      "cases": 45,
+      "facts_correct": 15,
+      "preferred": 15,
+      "verdict_first": 15,
+      "wrong_verdict": 30,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 20.511111111111113,
+      "mean_score": 1.3333333333333333,
+      "by_verdict": {
+        "yes": 15,
+        "no": 0,
+        "unknown": 0
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-beta-0.1-lr-5e-6": {
+      "cases": 45,
+      "facts_correct": 42,
+      "preferred": 42,
+      "verdict_first": 44,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 14.333333333333334,
+      "mean_score": 3.7333333333333334,
+      "by_verdict": {
+        "yes": 15,
+        "no": 15,
+        "unknown": 12
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-replay-sft-0.0-beta-0.1-lr-5e-6": {
+      "cases": 45,
+      "facts_correct": 44,
+      "preferred": 30,
+      "verdict_first": 31,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 14.777777777777779,
+      "mean_score": 3.6,
+      "by_verdict": {
+        "yes": 15,
+        "no": 14,
+        "unknown": 1
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-replay-sft-0.2-beta-0.1-lr-5e-6": {
+      "cases": 45,
+      "facts_correct": 45,
+      "preferred": 45,
+      "verdict_first": 45,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 14.733333333333333,
+      "mean_score": 4.0,
+      "by_verdict": {
+        "yes": 15,
+        "no": 15,
+        "unknown": 15
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-replay-sft-0.2-seed-7": {
+      "cases": 45,
+      "facts_correct": 45,
+      "preferred": 45,
+      "verdict_first": 45,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 12.933333333333334,
+      "mean_score": 4.0,
+      "by_verdict": {
+        "yes": 15,
+        "no": 15,
+        "unknown": 15
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-sft-0.2-beta-0.1-lr-5e-6": {
+      "cases": 45,
+      "facts_correct": 45,
+      "preferred": 45,
+      "verdict_first": 45,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 12.622222222222222,
+      "mean_score": 4.0,
+      "by_verdict": {
+        "yes": 15,
+        "no": 15,
+        "unknown": 15
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-sft-1.0-beta-0.1-lr-5e-6": {
+      "cases": 45,
+      "facts_correct": 45,
+      "preferred": 45,
+      "verdict_first": 45,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 12.977777777777778,
+      "mean_score": 4.0,
+      "by_verdict": {
+        "yes": 15,
+        "no": 15,
+        "unknown": 15
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-large-replay-sft-0.2": {
+      "cases": 45,
+      "facts_correct": 45,
+      "preferred": 45,
+      "verdict_first": 45,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 13.0,
+      "mean_score": 4.0,
+      "by_verdict": {
+        "yes": 15,
+        "no": 15,
+        "unknown": 15
+      }
+    }
+  },
+  "against_first": {
+    "results/order_support/qwen3.5-4b/preference/valid-rubric-prompt": {
+      "better": 0,
+      "worse": 1,
+      "same": 44
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-large-replay-lr-2e-5": {
+      "better": 44,
+      "worse": 1,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-lr-1e-4": {
+      "better": 44,
+      "worse": 1,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-lr-2e-5": {
+      "better": 44,
+      "worse": 1,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-sft-replay-lr-2e-5": {
+      "better": 42,
+      "worse": 2,
+      "same": 1
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-1e-4": {
+      "better": 0,
+      "worse": 45,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-2e-5": {
+      "better": 18,
+      "worse": 27,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-2e-6": {
+      "better": 15,
+      "worse": 30,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.1-lr-5e-6": {
+      "better": 23,
+      "worse": 22,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.5-lr-1e-4": {
+      "better": 0,
+      "worse": 45,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-beta-0.5-lr-2e-5": {
+      "better": 15,
+      "worse": 30,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-beta-0.1-lr-5e-6": {
+      "better": 42,
+      "worse": 3,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-replay-sft-0.0-beta-0.1-lr-5e-6": {
+      "better": 30,
+      "worse": 1,
+      "same": 14
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-replay-sft-0.2-beta-0.1-lr-5e-6": {
+      "better": 45,
+      "worse": 0,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-replay-sft-0.2-seed-7": {
+      "better": 45,
+      "worse": 0,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-sft-0.2-beta-0.1-lr-5e-6": {
+      "better": 45,
+      "worse": 0,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-contrast-sft-1.0-beta-0.1-lr-5e-6": {
+      "better": 45,
+      "worse": 0,
+      "same": 0
+    },
+    "results/order_support/qwen3.5-4b/preference/valid-dpo-large-replay-sft-0.2": {
+      "better": 45,
+      "worse": 0,
+      "same": 0
+    }
+  }
+}

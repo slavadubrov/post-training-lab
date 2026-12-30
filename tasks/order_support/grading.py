@@ -29,10 +29,10 @@ DATES = re.compile(
     r"(?:in|within) (?:a few|a couple of|\w+) (?:business )?(?:days?|hours?|weeks?))\b"
 )
 ORDER_ID = re.compile(r"\b(?:ord(?:er)?[- #]+)(\d{3,})\b|#(\d{3,})\b")
-ETA = r"(?:\beta\b|(?:estimated|expected|estimated delivery|delivery|arrival|shipping|delivery time) (?:date|day|time|window|timeframe|estimate)|(?:arrival|delivery) estimate|\bestimate\b|\bdate\b)"
+ETA = r"(?:\beta\b|(?:estimated|expected|estimated delivery|delivery|arrival|shipping|delivery time) (?:date|day|time|window|timeframe|estimate)|(?:arrival|delivery) estimate|\bestimat(?:e|ion)\b|\bdate\b)"
 MISSING = re.compile(
     rf"\b(?:no|without|lacks?) (?:an? )?(?:(?:current|firm|confirmed|specific|official|exact|definite|updated|"
-    rf"available|reliable|carrier-provided|scheduled|estimated|expected|delivery|arrival) )*{ETA}|"
+    rf"available|reliable|carrier-provided|carrier(?:'s)?|scheduled|estimated|expected|delivery|arrival) )*{ETA}|"
     rf"\b(?:does not (?:have|show|include|list|give)|do not (?:have|see)|has yet to (?:provide|give|issue|share)|"
     rf"(?:has|have|did) not (?:yet )?(?:been )?(?:provid\w*|issu\w*|post\w*|giv\w*|shar\w*|list\w*|set|suppl\w*|specif\w*|includ\w*))\b"
     rf"[^.!?;]{{0,45}}?{ETA}|{ETA}[^.!?;]{{0,50}}?\b(?:unavailable|unknown|undetermined|pending|missing|null|"

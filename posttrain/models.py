@@ -26,11 +26,14 @@ def load(
     adapter: str | None = None,
     full_precision: bool = False,
     four_bit: bool = False,
+    gradient_checkpointing: bool = False,
 ) -> tuple[Any, Any, dict]:
     """Return the tokenizer, the model in evaluation mode and a record of the run environment.
 
     `full_precision` loads 32-bit weights, which training all weights needs.
     `four_bit` loads the base model in 4-bit precision for QLoRA (NVIDIA only).
+    `gradient_checkpointing` computes most activations again in the backward pass instead of
+    keeping them. Training then needs less memory. The gradients are the same.
     """
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -69,6 +72,8 @@ def load(
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
     else:
         model.to(device)
+    if gradient_checkpointing:
+        model.activation_checkpointing_enable()
     if adapter:
         from peft import PeftModel
 
@@ -133,3 +138,23 @@ def add_lora(model, rank: int, target_modules: list[str]):
 
 def trainable(model) -> list:
     return [p for p in model.parameters() if p.requires_grad]
+
+
+def merge(args) -> None:
+    """Add an adapter to the base weights and save the result as one model.
+
+    A later stage then starts from that directory as its `--model`, and the same
+    directory is the frozen reference of a DPO run.
+    """
+    from .data import save_json
+
+    out = Path(args.out)
+    if out.exists():
+        raise SystemExit(f"{out} already exists. Choose a new --out.")
+    tokenizer, model, info = load(
+        args.model, args.device, revision=args.revision, adapter=args.adapter
+    )
+    model.merge_and_unload().save_pretrained(str(out))
+    tokenizer.save_pretrained(str(out))
+    save_json(out / "merge.json", info)
+    print(f"Saved {out}")

@@ -9,8 +9,12 @@ def encode(
     max_length: int,
     template_args: dict | None = None,
     stops: set[int] | None = None,
+    only_last: bool = False,
 ) -> tuple[list[int], list[int]]:
     """Return token IDs and labels. Only the assistant turns after the last user message keep a label.
+
+    `only_last` keeps a label on the last message alone. DPO compares two replies to one prompt,
+    and the tool calls before the reply are part of that prompt.
 
     Earlier turns are context. Several current templates render an old assistant turn differently
     from the newest one, so give a conversation with several user questions as one row per question.
@@ -41,6 +45,8 @@ def encode(
     labels = [IGNORE] * len(ids)
     for index, message in enumerate(messages):
         if message["role"] != "assistant" or index < last_user:
+            continue
+        if only_last and index != len(messages) - 1:
             continue
         prefix = render(messages[:index], generate=True)
         start = len(prefix)

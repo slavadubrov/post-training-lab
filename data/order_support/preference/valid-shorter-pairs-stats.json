@@ -1,0 +1,9 @@
+{
+  "prompts with a pair": 37,
+  "replies": 180,
+  "replies that do not answer first": 1,
+  "replies that promise delivery": 8,
+  "replies with a wrong fact or verdict": 7,
+  "replies within the word limit": 1,
+  "usable replies": 163
+}

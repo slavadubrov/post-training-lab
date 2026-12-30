@@ -1,0 +1,106 @@
+{
+  "runs": {
+    "results/order_support/qwen3.5-4b/preference/test-dpo-contrast-replay-sft-0.2-beta-0.1-lr-5e-6": {
+      "cases": 60,
+      "facts_correct": 59,
+      "preferred": 59,
+      "verdict_first": 60,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 15.116666666666667,
+      "mean_score": 3.933333333333333,
+      "by_verdict": {
+        "yes": 19,
+        "no": 20,
+        "unknown": 20
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/test-dpo-contrast-replay-sft-0.2-seed-7": {
+      "cases": 60,
+      "facts_correct": 60,
+      "preferred": 60,
+      "verdict_first": 60,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 13.183333333333334,
+      "mean_score": 4.0,
+      "by_verdict": {
+        "yes": 20,
+        "no": 20,
+        "unknown": 20
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/test-dpo-large-replay-sft-0.2": {
+      "cases": 60,
+      "facts_correct": 60,
+      "preferred": 59,
+      "verdict_first": 59,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 13.133333333333333,
+      "mean_score": 3.9833333333333334,
+      "by_verdict": {
+        "yes": 20,
+        "no": 20,
+        "unknown": 19
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/test-sft-replay-lr-2e-5": {
+      "cases": 60,
+      "facts_correct": 58,
+      "preferred": 58,
+      "verdict_first": 58,
+      "wrong_verdict": 2,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 15.25,
+      "mean_score": 3.8666666666666667,
+      "by_verdict": {
+        "yes": 19,
+        "no": 20,
+        "unknown": 19
+      }
+    },
+    "results/order_support/qwen3.5-4b/preference/test-sft-large-replay-lr-2e-5": {
+      "cases": 60,
+      "facts_correct": 60,
+      "preferred": 60,
+      "verdict_first": 60,
+      "wrong_verdict": 0,
+      "firm": 0,
+      "over_word_limit": 0,
+      "mean_words": 11.95,
+      "mean_score": 4.0,
+      "by_verdict": {
+        "yes": 20,
+        "no": 20,
+        "unknown": 20
+      }
+    }
+  },
+  "against_first": {
+    "results/order_support/qwen3.5-4b/preference/test-dpo-contrast-replay-sft-0.2-seed-7": {
+      "better": 1,
+      "worse": 0,
+      "same": 59
+    },
+    "results/order_support/qwen3.5-4b/preference/test-dpo-large-replay-sft-0.2": {
+      "better": 1,
+      "worse": 1,
+      "same": 58
+    },
+    "results/order_support/qwen3.5-4b/preference/test-sft-replay-lr-2e-5": {
+      "better": 1,
+      "worse": 2,
+      "same": 57
+    },
+    "results/order_support/qwen3.5-4b/preference/test-sft-large-replay-lr-2e-5": {
+      "better": 1,
+      "worse": 0,
+      "same": 59
+    }
+  }
+}

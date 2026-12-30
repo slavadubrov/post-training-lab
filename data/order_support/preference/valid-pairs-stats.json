@@ -1,0 +1,17 @@
+{
+  "chosen from plain": 1,
+  "chosen from rubric": 5,
+  "chosen from second": 37,
+  "prompts with a preferred reply": 43,
+  "prompts without a preferred reply": 2,
+  "rejected from friendly": 9,
+  "rejected from plain": 18,
+  "rejected from rubric": 9,
+  "rejected from second": 6,
+  "rejected from sft": 43,
+  "replies with score 0": 97,
+  "replies with score 1": 7,
+  "replies with score 2": 60,
+  "replies with score 3": 162,
+  "replies with score 4": 158
+}

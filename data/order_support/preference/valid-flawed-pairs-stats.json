@@ -1,0 +1,9 @@
+{
+  "prompts with a pair": 36,
+  "replies": 180,
+  "replies that promise delivery": 27,
+  "replies with a wrong fact or verdict": 11,
+  "replies within the word limit": 4,
+  "usable chosen replies": 65,
+  "usable rejected replies": 73
+}

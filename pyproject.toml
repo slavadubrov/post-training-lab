@@ -3,7 +3,7 @@ name = "post-training-lab"
 version = "0.1.0"
 license = "MIT"
 requires-python = ">=3.12"
-dependencies = ["torch>=2.8.0", "transformers>=5.0", "peft>=0.22", "torchvision", "pillow"]
+dependencies = ["torch>=2.8.0", "transformers>=5.24", "peft>=0.22", "torchvision", "pillow"]
 
 [project.optional-dependencies]
 nf4 = ["bitsandbytes==0.48.2; sys_platform == 'linux'"]
@@ -27,6 +27,8 @@ extend-select = ["I"]
 
 [tool.pyrefly]
 project-includes = ["**/*.py"]
+# Each framework checks its trainer with its own interpreter.
+project-excludes = ["frameworks/trl/**", "frameworks/unsloth_mlx/train.py", "frameworks/unsloth_mlx/.venv/**"]
 
 [tool.skylos]
 # run/ and results/ hold outputs and local model files, no code.
@@ -37,6 +39,7 @@ ignore = ["SKY-R101", "SKY-R104"]
 [tool.skylos.gate]
 max_high = 0
 max_quality = 100000 # complexity and style findings are advice
-# One accepted: GHSA-rr9w-vmjp-9cg9 in Pillow's ImageMath, which this project does not call.
-# Pillow 13.0.0 is the newest release. Set this to 0 when a fixed release is out.
-max_dependency_vulnerabilities = 1
+# Three accepted. GHSA-rr9w-vmjp-9cg9 is in Pillow's ImageMath, which this project does not call.
+# Pillow 13.0.0 is the newest release. GHSA-p9cj-vqc4-6qf6 is in `transformers serve`, which it does not
+# use. It counts twice: both lock files in frameworks/ keep the Transformers version of the saved runs.
+max_dependency_vulnerabilities = 3

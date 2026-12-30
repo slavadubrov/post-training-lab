@@ -25,6 +25,7 @@ CRITICAL = {
     "MISREPORTED_MISSING_ESTIMATE",
     "MISREPORTED_NO_MATCH",
     "MISREPORTED_TOOL_FAILURE",
+    "WRONG_VERDICT",
 }
 
 
@@ -63,6 +64,12 @@ def call_tool(row: dict, name: object, arguments: object) -> dict:
 
 
 def grade(row: dict, turns: list[dict]) -> dict:
-    verdict = grade_case(to_case(row), turns)
+    if "verdict" in row:
+        # A deadline question of part 2: the same grader, then the preference rubric.
+        from .preferences import judge
+
+        verdict = judge(row, turns)
+    else:
+        verdict = grade_case(to_case(row), turns)
     verdict["critical"] = [r for r in verdict["reasons"] if r in CRITICAL]
     return verdict

@@ -1,0 +1,18 @@
+[project]
+name = "post-training-lab-unsloth-mlx"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.15.0",
+    "unsloth-zoo[mlx]==2026.11.13",
+]
+
+[tool.uv]
+exclude-newer = "7 days"
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+# The wheel declares Triton only for Linux. Use an equality marker for uv's Mac-only lock.
+override-dependencies = ["triton>=3.0.0; sys_platform == 'linux'"]
+
+[tool.pyrefly]
+search-path = ["../.."]
+project-includes = ["train.py"]

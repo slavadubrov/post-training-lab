@@ -60,6 +60,9 @@ class GradeTests(unittest.TestCase):
             "The carrier hasn't provided an ETA. Your order has shipped. Whether it will arrive Friday is unclear.",
             "The carrier has not given an ETA. It has shipped. Friday has not been confirmed.",
             "It has shipped, but no estimate is available. I can't confirm or guarantee Friday.",
+            "It has shipped. No carrier estimate is available, so I can't confirm Friday.",
+            "It has shipped. There is no carrier's estimate, so I can't confirm Friday.",
+            "It has shipped. The carrier has not provided an estimation yet.",
         ):
             with self.subTest(reply=reply):
                 self.assertTrue(
@@ -113,6 +116,7 @@ class GradeTests(unittest.TestCase):
             ),
             ("DHL expects it on Saturday.", "UNSUPPORTED_CARRIER"),
             ("There's a delivery estimate.", "ESTIMATED_DATE_NOT_REPORTED"),
+            ("No carrier estimate is available.", "MISREPORTED_MISSING_ESTIMATE"),
         ):
             with self.subTest(reply=reply):
                 self.assertIn(

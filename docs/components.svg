@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="716" viewBox="0 0 960 716" role="img" aria-labelledby="title desc">
 <title id="title">What is inside the package</title>
-<desc id="desc">Component view of the posttrain package. __main__.py parses five commands. sft.py trains and uses encode.py for labels. evaluate.py runs evaluations through rollout.py and tasks.py. Both use models.py to load the model and data.py for files. Around the package: your terminal, your data files, your task file, the Hugging Face model and the results folder.</desc>
+<desc id="desc">Component view of the posttrain package. __main__.py parses nine commands. sft.py trains and uses encode.py for labels. evaluate.py runs evaluations through rollout.py and tasks.py. Both use models.py to load the model and data.py for files. Around the package: your terminal, your data files, your task file, the Hugging Face model and the results folder.</desc>
 <style>
 :root {
   --bg: #f6f8fa;
@@ -187,7 +187,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <rect x="64" y="252" width="620" height="56" rx="12" class="panel sh" style="stroke: var(--teal-border)"/>
 <text x="78" y="275" class="m bold x-teal" style="font-size:13.5px">__main__.py</text>
 <text x="670" y="275" class="cap" text-anchor="end">COMMAND LINE</text>
-<text x="78" y="295" class="b">five commands and the model options they share</text>
+<text x="78" y="295" class="b">nine commands and the model options they share</text>
 <rect x="64" y="344" width="300" height="76" rx="12" class="panel sh" style="stroke: var(--teal-border)"/>
 <text x="78" y="367" class="m bold x-teal" style="font-size:13.5px">sft.py</text>
 <text x="350" y="367" class="cap" text-anchor="end">TRAIN</text>
