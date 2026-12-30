@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="622" viewBox="0 0 960 622" role="img" aria-labelledby="title desc">
 <title id="title">Four ways to train a released model further</title>
-<desc id="desc">Four post-training methods. SFT learns from reference answers and is implemented. Distillation learns from the answers of a larger model and works with the answers and sft commands. DPO learns from a preferred and a rejected answer and is implemented with the merge and dpo commands. GRPO learns from a numeric reward and is planned; the parts it reuses are already in the repository.</desc>
+<desc id="desc">Four post-training methods. SFT learns from reference answers and is implemented. Distillation learns from the answers of a larger model and works with the answers and sft commands. DPO learns from a preferred and a rejected answer and is implemented with the merge and dpo commands. GRPO learns from a group of scored attempts and trains a LoRA adapter.</desc>
 <style>
 :root {
   --bg: #f6f8fa;
@@ -176,7 +176,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <rect x="0" y="0" width="960" height="4" fill="url(#brand)" clip-path="url(#card)"/>
 <text x="40" y="42" class="eyebrow x-teal">THE SERIES · FOUR METHODS</text>
 <text x="40" y="72" class="h1">Four ways to train a released model further</text>
-<text x="40" y="97" class="sub">They differ in what the model learns from. Each one can train a LoRA adapter or all weights.</text>
+<text x="40" y="97" class="sub">Each method uses a different training signal. All four can train a LoRA adapter.</text>
 <rect x="40" y="128" width="205" height="344" rx="12" class="panel sh"/>
 <rect x="56" y="144" width="30" height="30" rx="8.4" class="f-green"/><use href="#i-target" x="62.6" y="150.6" width="16.8" height="16.8" class="i-green"/>
 <text x="98" y="158" class="h2">SFT</text>
@@ -193,8 +193,8 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <rect x="56" y="374" width="104.5" height="22" rx="11" class="f-green"/>
 <use href="#i-check" x="64" y="379" width="12" height="12" class="i-green"/>
 <text x="82" y="389" class="m x-green bold" style="font-size:10.5px">implemented</text>
-<text x="56" y="422" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain check</tspan></text>
-<text x="56" y="442" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain sft</tspan></text>
+<text x="56" y="422" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain check</tspan></text>
+<text x="56" y="442" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain sft</tspan></text>
 <rect x="265" y="128" width="205" height="344" rx="12" class="panel sh"/>
 <rect x="281" y="144" width="30" height="30" rx="8.4" class="f-teal"/><use href="#i-users" x="287.6" y="150.6" width="16.8" height="16.8" class="i-teal"/>
 <text x="323" y="158" class="h2">Distillation</text>
@@ -211,8 +211,8 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <rect x="281" y="374" width="104.5" height="22" rx="11" class="f-green"/>
 <use href="#i-check" x="289" y="379" width="12" height="12" class="i-green"/>
 <text x="307" y="389" class="m x-green bold" style="font-size:10.5px">works today</text>
-<text x="281" y="422" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain answers</tspan></text>
-<text x="281" y="442" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain sft</tspan></text>
+<text x="281" y="422" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain answers</tspan></text>
+<text x="281" y="442" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain sft</tspan></text>
 <rect x="490" y="128" width="205" height="344" rx="12" class="panel sh"/>
 <rect x="506" y="144" width="30" height="30" rx="8.4" class="f-violet"/><use href="#i-compare" x="512.6" y="150.6" width="16.8" height="16.8" class="i-violet"/>
 <text x="548" y="158" class="h2">DPO</text>
@@ -229,8 +229,8 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <rect x="506" y="374" width="104.5" height="22" rx="11" class="f-green"/>
 <use href="#i-check" x="514" y="379" width="12" height="12" class="i-green"/>
 <text x="532" y="389" class="m x-green bold" style="font-size:10.5px">implemented</text>
-<text x="506" y="422" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain merge</tspan></text>
-<text x="506" y="442" class="m" style="font-size:11px" xml:space="preserve"><tspan class="t3">$ </tspan><tspan class="t1">posttrain dpo</tspan></text>
+<text x="506" y="422" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain merge</tspan></text>
+<text x="506" y="442" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain dpo</tspan></text>
 <rect x="715" y="128" width="205" height="344" rx="12" class="panel sh"/>
 <rect x="731" y="144" width="30" height="30" rx="8.4" class="f-amber"/><use href="#i-coins" x="737.6" y="150.6" width="16.8" height="16.8" class="i-amber"/>
 <text x="773" y="158" class="h2">GRPO</text>
@@ -238,22 +238,21 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <text x="731" y="206" class="cap x-amber">LEARNS FROM</text>
 <text x="731" y="225" class="h3">a reward per sample</text>
 <rect x="731" y="238" width="173" height="44" rx="6" class="code"/>
-<text x="741" y="255" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t2">prompt</tspan><tspan class="t3"> → </tspan><tspan class="x-amber">8 samples</tspan></text>
-<text x="741" y="273" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t3">       → </tspan><tspan class="x-amber">8 rewards</tspan></text>
-<text x="731" y="306" class="b">Reinforces the samples that</text>
-<text x="731" y="323" class="b">score above their group.</text>
+<text x="741" y="255" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t2">prompt</tspan><tspan class="t3"> → </tspan><tspan class="x-amber">4 samples</tspan></text>
+<text x="741" y="273" class="m" style="font-size:10.5px" xml:space="preserve"><tspan class="t3">       → </tspan><tspan class="x-amber">4 rewards</tspan></text>
+<text x="731" y="306" class="b">Reinforces replies with</text>
+<text x="731" y="323" class="b">above-average rewards.</text>
 <path d="M731 342 H904" class="hair"/>
 <text x="731" y="364" class="cap">IN THIS REPOSITORY</text>
-<rect x="731" y="374" width="79.2" height="22" rx="11" class="f-amber"/>
-<use href="#i-flag" x="739" y="379" width="12" height="12" class="i-amber"/>
-<text x="757" y="389" class="m x-amber bold" style="font-size:10.5px">planned</text>
-<text x="731" y="420" class="s" style="font-size:11px">here: grade returns reward,</text>
-<text x="731" y="437" class="s" style="font-size:11px">sampling temperature</text>
-<text x="731" y="454" class="s" style="font-size:11px">to add: groups, policy step</text>
+<rect x="731" y="374" width="104.5" height="22" rx="11" class="f-green"/>
+<use href="#i-check" x="739" y="379" width="12" height="12" class="i-green"/>
+<text x="757" y="389" class="m x-green bold" style="font-size:10.5px">implemented</text>
+<text x="731" y="422" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain merge</tspan></text>
+<text x="731" y="442" class="m" style="font-size:10px" xml:space="preserve"><tspan class="t1">python -m posttrain grpo</tspan></text>
 <rect x="40" y="492" width="880" height="96" rx="12" class="f-teal" style="stroke-width:1"/>
 <text x="64" y="520" class="cap x-teal">THE OTHER CHOICE</text>
 <text x="64" y="544" class="h2">Which weights the method changes</text>
-<text x="64" y="564" class="s">It does not depend on the method above.</text>
+<text x="64" y="564" class="s">GRPO supports only LoRA here.</text>
 <rect x="356" y="508" width="268" height="64" rx="12" class="panel"/>
 <text x="372" y="532" class="h3">A LoRA adapter</text>
 <rect x="480" y="516" width="60.1" height="22" rx="11" class="f-green"/>

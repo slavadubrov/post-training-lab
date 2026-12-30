@@ -1,0 +1,3879 @@
+{
+  "method": "grpo",
+  "runtime": {
+    "model": "results/order_support/qwen3.5-4b/sft-checkpoint/model",
+    "revision": null,
+    "adapter": null,
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "cb09abcce00a0d3d6c3e2d6244c4232a720282f8",
+    "code_has_uncommitted_changes": false
+  },
+  "train_file": "run/wands/train.jsonl",
+  "train_sha256": "1a49562ea8a02a02c3b80dcdd81c109553ef95f14727e2b4e8f80f6643474ec3",
+  "task": "tasks.catalog_search",
+  "template_args": {
+    "enable_thinking": false
+  },
+  "max_new_tokens": 24,
+  "seed": 2,
+  "epochs": 1,
+  "samples": 4,
+  "rank": 8,
+  "target_modules": [
+    "all-linear"
+  ],
+  "learning_rate": 1e-05,
+  "steps": 131,
+  "seconds": 318.5515333339572,
+  "groups": [
+    {
+      "id": "326",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.14682175870545575,
+        0.6312970571729054,
+        0.694355946562825
+      ],
+      "grad_norm": 9.04367733001709,
+      "rollout_seconds": 1.3041367499390617,
+      "update_seconds": 1.3695712090702727,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11958108160,
+      "mps_retained_bytes": 9482993664
+    },
+    {
+      "id": "440",
+      "epoch": 1,
+      "rewards": [
+        0.7836106837038425,
+        0.7836106837038425,
+        0.7836106837038425,
+        0.7836106837038425
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7869837500620633,
+      "update_seconds": 1.08394306153059e-06,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 9483075584,
+      "mps_retained_bytes": 9482993664
+    },
+    {
+      "id": "368",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        0.0,
+        0.22009176629808017
+      ],
+      "grad_norm": 6.581608772277832,
+      "rollout_seconds": 0.806911375024356,
+      "update_seconds": 1.2970557919470593,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11748261888,
+      "mps_retained_bytes": 9608822784
+    },
+    {
+      "id": "78",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.9383883330738172,
+      "update_seconds": 5.83939254283905e-07,
+      "generated_tokens": 23,
+      "mps_driver_bytes": 9608904704,
+      "mps_retained_bytes": 9608822784
+    },
+    {
+      "id": "338",
+      "epoch": 1,
+      "rewards": [
+        0.8259896754927477,
+        0.4584660801557625,
+        0.694355946562825,
+        0.8259896754927477
+      ],
+      "grad_norm": 5.2376179695129395,
+      "rollout_seconds": 0.8675974159268662,
+      "update_seconds": 1.3579499999759719,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 11790336000,
+      "mps_retained_bytes": 9608822784
+    },
+    {
+      "id": "282",
+      "epoch": 1,
+      "rewards": [
+        0.6179449332035313,
+        0.6179449332035313,
+        0.6179449332035313,
+        0.6179449332035313
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.652134875068441,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9608904704,
+      "mps_retained_bytes": 9608822784
+    },
+    {
+      "id": "432",
+      "epoch": 1,
+      "rewards": [
+        0.7606971932189102,
+        0.0,
+        0.7606971932189102,
+        0.0
+      ],
+      "grad_norm": 9.940430641174316,
+      "rollout_seconds": 0.9327143329428509,
+      "update_seconds": 1.0433205000590533,
+      "generated_tokens": 23,
+      "mps_driver_bytes": 11781947392,
+      "mps_retained_bytes": 9600434176
+    },
+    {
+      "id": "358",
+      "epoch": 1,
+      "rewards": [
+        0.6495384614877456,
+        0.7224773966319759,
+        0.7224773966319759,
+        0.9007771081967596
+      ],
+      "grad_norm": 6.5889129638671875,
+      "rollout_seconds": 0.807410915964283,
+      "update_seconds": 1.2837392080109566,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11773427712,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "178",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8366738751064986,
+      "update_seconds": 3.7497375160455704e-07,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 9634070528,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "458",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8530588339781389,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9634070528,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "208",
+      "epoch": 1,
+      "rewards": [
+        0.22009176629808017,
+        0.22009176629808017,
+        0.22009176629808017,
+        0.22009176629808017
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6687568339984864,
+      "update_seconds": 5.409820005297661e-07,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 9634070528,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "323",
+      "epoch": 1,
+      "rewards": [
+        0.58430979551639,
+        0.58430979551639,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 12.448125839233398,
+      "rollout_seconds": 0.7458881250349805,
+      "update_seconds": 1.3443200830370188,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11773558784,
+      "mps_retained_bytes": 9625600000
+    },
+    {
+      "id": "294",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        0.22009176629808017,
+        1.0
+      ],
+      "grad_norm": 9.093104362487793,
+      "rollout_seconds": 0.8946757919620723,
+      "update_seconds": 1.3477627079701051,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 12041994240,
+      "mps_retained_bytes": 9625600000
+    },
+    {
+      "id": "84",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 1.2429800410754979,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 35,
+      "mps_driver_bytes": 9625681920,
+      "mps_retained_bytes": 9625600000
+    },
+    {
+      "id": "441",
+      "epoch": 1,
+      "rewards": [
+        0.9575861412006988,
+        0.7484282537574317,
+        0.0,
+        0.9575861412006988
+      ],
+      "grad_norm": 14.410810470581055,
+      "rollout_seconds": 0.7027401669183746,
+      "update_seconds": 1.006574625032954,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11765039104,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "327",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.9311621669912711,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 22,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "20",
+      "epoch": 1,
+      "rewards": [
+        0.266379247589265,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 8.618590354919434,
+      "rollout_seconds": 0.8717100420035422,
+      "update_seconds": 1.351312791928649,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 11773558784,
+      "mps_retained_bytes": 9625600000
+    },
+    {
+      "id": "123",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.07336392209936006,
+        0.3956361712213147,
+        0.07336392209936006
+      ],
+      "grad_norm": 6.887341499328613,
+      "rollout_seconds": 0.748593291034922,
+      "update_seconds": 1.2933590000029653,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11765039104,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "312",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.9079495830228552,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 9634070528,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "205",
+      "epoch": 1,
+      "rewards": [
+        0.33333333333333337,
+        0.0,
+        0.33333333333333337,
+        0.0
+      ],
+      "grad_norm": 6.971790790557861,
+      "rollout_seconds": 0.7744222079636529,
+      "update_seconds": 1.0223220000043511,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 12083806208,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "99",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8009046670049429,
+      "update_seconds": 6.249174475669861e-07,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 9634070528,
+      "mps_retained_bytes": 9633988608
+    },
+    {
+      "id": "251",
+      "epoch": 1,
+      "rewards": [
+        0.8701249883466592,
+        0.0,
+        0.0,
+        0.8701249883466592
+      ],
+      "grad_norm": 12.223673820495605,
+      "rollout_seconds": 0.6673282500123605,
+      "update_seconds": 1.2748663329984993,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11731484672,
+      "mps_retained_bytes": 9650765824
+    },
+    {
+      "id": "461",
+      "epoch": 1,
+      "rewards": [
+        0.47001826010185915,
+        0.0,
+        0.10344714905816864,
+        0.0
+      ],
+      "grad_norm": 6.122865676879883,
+      "rollout_seconds": 0.7782756669912487,
+      "update_seconds": 1.3286694169510156,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11773558784,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "250",
+      "epoch": 1,
+      "rewards": [
+        0.10990826949013656,
+        0.9368077570869662,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 19.35739517211914,
+      "rollout_seconds": 0.7098339579533786,
+      "update_seconds": 1.2877083329949528,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11773427712,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "330",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8673570420360193,
+      "update_seconds": 6.670597940683365e-07,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "467",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.06943122193677727,
+        0.0,
+        0.06943122193677727
+      ],
+      "grad_norm": 8.563652992248535,
+      "rollout_seconds": 0.8406748330453411,
+      "update_seconds": 1.3434310000156984,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 11773558784,
+      "mps_retained_bytes": 9650765824
+    },
+    {
+      "id": "241",
+      "epoch": 1,
+      "rewards": [
+        0.5498021124785055,
+        0.5498021124785055,
+        0.5498021124785055,
+        0.5498021124785055
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6580296669853851,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9650847744,
+      "mps_retained_bytes": 9650765824
+    },
+    {
+      "id": "475",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8268519580597058,
+      "update_seconds": 7.08969309926033e-07,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 9650847744,
+      "mps_retained_bytes": 9650765824
+    },
+    {
+      "id": "48",
+      "epoch": 1,
+      "rewards": [
+        0.6285390820978635,
+        0.6285390820978635,
+        0.3914698682006918,
+        0.6285390820978635
+      ],
+      "grad_norm": 11.050070762634277,
+      "rollout_seconds": 0.669425416039303,
+      "update_seconds": 0.9931309579405934,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11773427712,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "183",
+      "epoch": 1,
+      "rewards": [
+        0.40738844762703985,
+        0.40738844762703985,
+        0.40738844762703985,
+        0.0
+      ],
+      "grad_norm": 9.871152877807617,
+      "rollout_seconds": 0.708165290998295,
+      "update_seconds": 0.6948770420858636,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11773427712,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "257",
+      "epoch": 1,
+      "rewards": [
+        0.6452394376534262,
+        0.6452394376534262,
+        0.6452394376534262,
+        0.8019503276307798
+      ],
+      "grad_norm": 8.251496315002441,
+      "rollout_seconds": 0.750784375006333,
+      "update_seconds": 0.9493678329745308,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11748130816,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "463",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "grad_norm": 7.060123443603516,
+      "rollout_seconds": 0.9456740830792114,
+      "update_seconds": 1.294704166939482,
+      "generated_tokens": 23,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9642377216
+    },
+    {
+      "id": "409",
+      "epoch": 1,
+      "rewards": [
+        0.18792948589674185,
+        0.18792948589674185,
+        0.18792948589674185,
+        0.18792948589674185
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7681926660006866,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9642459136,
+      "mps_retained_bytes": 9642377216
+    },
+    {
+      "id": "439",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        1.0,
+        0.43058172887126994,
+        1.0
+      ],
+      "grad_norm": 10.628875732421875,
+      "rollout_seconds": 0.8082619999768212,
+      "update_seconds": 1.3723903329810128,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11773689856,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "360",
+      "epoch": 1,
+      "rewards": [
+        0.7849818707050382,
+        0.7849818707050382,
+        0.7849818707050382,
+        0.7849818707050382
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.75641233404167,
+      "update_seconds": 5.83939254283905e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "275",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.9471951249288395,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 23,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "266",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8576619579689577,
+      "update_seconds": 5.84055669605732e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "268",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.824811500031501,
+      "update_seconds": 6.249174475669861e-07,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "391",
+      "epoch": 1,
+      "rewards": [
+        0.434112485669856,
+        0.4870862205754074,
+        0.434112485669856,
+        0.434112485669856
+      ],
+      "grad_norm": 8.266356468200684,
+      "rollout_seconds": 0.6973482079338282,
+      "update_seconds": 0.7148862910689786,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9650765824
+    },
+    {
+      "id": "43",
+      "epoch": 1,
+      "rewards": [
+        0.9477344873475498,
+        0.07336392209936006,
+        0.33333333333333337,
+        0.33333333333333337
+      ],
+      "grad_norm": 6.7318243980407715,
+      "rollout_seconds": 0.772989375051111,
+      "update_seconds": 1.0020118750398979,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "82",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.07336392209936006,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 5.1378326416015625,
+      "rollout_seconds": 0.867648542043753,
+      "update_seconds": 1.3357364579569548,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 12151046144,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "107",
+      "epoch": 1,
+      "rewards": [
+        0.21631052511061552,
+        0.21631052511061552,
+        0.21631052511061552,
+        0.0
+      ],
+      "grad_norm": 8.816401481628418,
+      "rollout_seconds": 0.757825208012946,
+      "update_seconds": 0.6545885419473052,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11748130816,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "365",
+      "epoch": 1,
+      "rewards": [
+        0.4897732675335136,
+        0.4897732675335136,
+        0.4897732675335136,
+        0.4897732675335136
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6451170420041308,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9659236352,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "144",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7656050840159878,
+      "update_seconds": 6.25033862888813e-07,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 9659236352,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "230",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6949335410026833,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 9659236352,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "211",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7173962079687044,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 9659236352,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "215",
+      "epoch": 1,
+      "rewards": [
+        0.37750281563625937,
+        0.0,
+        0.37750281563625937,
+        0.0
+      ],
+      "grad_norm": 8.676968574523926,
+      "rollout_seconds": 0.7238232910167426,
+      "update_seconds": 1.2831925409846008,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11748261888,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "288",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7580042920308188,
+      "update_seconds": 6.249174475669861e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9659236352,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "280",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.1635413866202963
+      ],
+      "grad_norm": 17.241474151611328,
+      "rollout_seconds": 0.8387003749376163,
+      "update_seconds": 1.3769760000286624,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 12159434752,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "157",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.6768586739829876,
+        0.6768586739829876,
+        0.6768586739829876
+      ],
+      "grad_norm": 5.612397193908691,
+      "rollout_seconds": 0.7929894169792533,
+      "update_seconds": 0.9933255420764908,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11790204928,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "353",
+      "epoch": 1,
+      "rewards": [
+        0.8471779732814125,
+        0.4584660801557625,
+        0.4584660801557625,
+        0.0
+      ],
+      "grad_norm": 9.61239242553711,
+      "rollout_seconds": 0.8067920421017334,
+      "update_seconds": 1.3680077500175685,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11798855680,
+      "mps_retained_bytes": 9650765824
+    },
+    {
+      "id": "199",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "grad_norm": 8.782872200012207,
+      "rollout_seconds": 0.8888462079921737,
+      "update_seconds": 1.0018517080461606,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 11798593536,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "229",
+      "epoch": 1,
+      "rewards": [
+        0.9575861412006988,
+        0.9575861412006988,
+        0.46900009332067477,
+        0.9575861412006988
+      ],
+      "grad_norm": 8.383952140808105,
+      "rollout_seconds": 0.804127458948642,
+      "update_seconds": 0.9808159170206636,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11756650496,
+      "mps_retained_bytes": 9659154432
+    },
+    {
+      "id": "2",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.3589542101716347,
+        0.3589542101716347,
+        0.2489083270225946
+      ],
+      "grad_norm": 8.90506362915039,
+      "rollout_seconds": 0.7862859589513391,
+      "update_seconds": 1.2866347910603508,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11748261888,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "478",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8701856669504195,
+      "update_seconds": 4.1606836020946503e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9676013568,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "41",
+      "epoch": 1,
+      "rewards": [
+        0.7273298443105218,
+        0.7273298443105218,
+        0.7141067939774891,
+        0.22009176629808017
+      ],
+      "grad_norm": 6.337759017944336,
+      "rollout_seconds": 0.8007759170141071,
+      "update_seconds": 1.0090492500457913,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 12092194816,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "469",
+      "epoch": 1,
+      "rewards": [
+        0.9048032373092418,
+        0.9048032373092418,
+        0.631496982252017,
+        0.631496982252017
+      ],
+      "grad_norm": 10.025139808654785,
+      "rollout_seconds": 0.7055476249661297,
+      "update_seconds": 0.702932458021678,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11765039104,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "276",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.9024929159786552,
+      "update_seconds": 6.25033862888813e-07,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "460",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6789025419857353,
+      "update_seconds": 5.419133231043816e-07,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 9667624960,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "454",
+      "epoch": 1,
+      "rewards": [
+        0.7630946912803436,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 11.366888999938965,
+      "rollout_seconds": 0.956250709015876,
+      "update_seconds": 0.718423290993087,
+      "generated_tokens": 24,
+      "mps_driver_bytes": 11765039104,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "402",
+      "epoch": 1,
+      "rewards": [
+        0.3844102377610974,
+        0.3844102377610974,
+        0.0,
+        0.3844102377610974
+      ],
+      "grad_norm": 8.450898170471191,
+      "rollout_seconds": 0.7741257500601932,
+      "update_seconds": 0.6802148330025375,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11806851072,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "356",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.28371255449703187,
+        0.0,
+        1.0
+      ],
+      "grad_norm": 9.92651653289795,
+      "rollout_seconds": 0.7023971249582246,
+      "update_seconds": 1.2915436669718474,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "219",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7618523749988526,
+      "update_seconds": 1.4170072972774506e-06,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9692790784,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "309",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.8006937664098819,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 6.561732292175293,
+      "rollout_seconds": 0.8238093339605257,
+      "update_seconds": 1.3062486660201102,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 12142526464,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "248",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7487335000187159,
+      "update_seconds": 6.25033862888813e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9684402176,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "86",
+      "epoch": 1,
+      "rewards": [
+        0.5705181411261643,
+        0.7414997428547777,
+        0.5705181411261643,
+        0.5705181411261643
+      ],
+      "grad_norm": 11.208651542663574,
+      "rollout_seconds": 0.7004246669821441,
+      "update_seconds": 0.9995928329881281,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11798593536,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "96",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.6489315753318465,
+        0.6489315753318465,
+        1.0
+      ],
+      "grad_norm": 15.538782119750977,
+      "rollout_seconds": 0.7350009999936447,
+      "update_seconds": 1.0505140000022948,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11790336000,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "130",
+      "epoch": 1,
+      "rewards": [
+        0.1196514033905449,
+        0.1196514033905449,
+        0.1196514033905449,
+        0.1196514033905449
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.765107374987565,
+      "update_seconds": 5.409820005297661e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9684402176,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "239",
+      "epoch": 1,
+      "rewards": [
+        0.5171650699734971,
+        0.5171650699734971,
+        1.0,
+        0.92663607790064
+      ],
+      "grad_norm": 12.148752212524414,
+      "rollout_seconds": 0.7494609999703243,
+      "update_seconds": 1.35323479201179,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11798724608,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "388",
+      "epoch": 1,
+      "rewards": [
+        0.542042305486879,
+        0.542042305486879,
+        0.542042305486879,
+        0.542042305486879
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7511339170159772,
+      "update_seconds": 5.83939254283905e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9676013568,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "153",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.3589542101716347,
+        0.0
+      ],
+      "grad_norm": 6.7126641273498535,
+      "rollout_seconds": 0.8466958750505,
+      "update_seconds": 0.9493574579246342,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 11764908032,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "151",
+      "epoch": 1,
+      "rewards": [
+        0.5818634578839544,
+        0.5818634578839544,
+        0.5818634578839544,
+        0.5818634578839544
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.749305458040908,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9676013568,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "216",
+      "epoch": 1,
+      "rewards": [
+        0.4662804118655444,
+        0.42215000375741857,
+        0.2831838135516465,
+        0.42215000375741857
+      ],
+      "grad_norm": 23.32473373413086,
+      "rollout_seconds": 0.6629617080325261,
+      "update_seconds": 1.0270417499123141,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11790336000,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "369",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.5821032065260975,
+        0.5821032065260975,
+        0.0
+      ],
+      "grad_norm": 16.323204040527344,
+      "rollout_seconds": 0.7514733750140294,
+      "update_seconds": 0.7001545419916511,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11773427712,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "135",
+      "epoch": 1,
+      "rewards": [
+        0.37574719213263447,
+        0.37574719213263447,
+        0.37574719213263447,
+        0.37574719213263447
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.9784754170104861,
+      "update_seconds": 5.409820005297661e-07,
+      "generated_tokens": 24,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "8",
+      "epoch": 1,
+      "rewards": [
+        0.6550910915065752,
+        0.6550910915065752,
+        0.6550910915065752,
+        0.6550910915065752
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6375066249165684,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "126",
+      "epoch": 1,
+      "rewards": [
+        0.43638289305226546,
+        1.0,
+        0.43638289305226546,
+        0.43638289305226546
+      ],
+      "grad_norm": 9.411656379699707,
+      "rollout_seconds": 0.7757278330391273,
+      "update_seconds": 0.7081944580422714,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11798593536,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "426",
+      "epoch": 1,
+      "rewards": [
+        0.7215194105726963,
+        0.7215194105726963,
+        0.7215194105726963,
+        0.7215194105726963
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7311758329160511,
+      "update_seconds": 4.580942913889885e-07,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 9692790784,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "188",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.23083349523617694,
+        0.23083349523617694,
+        0.23083349523617694
+      ],
+      "grad_norm": 6.030550003051758,
+      "rollout_seconds": 0.8080294169485569,
+      "update_seconds": 1.0170199590502307,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 12176080896,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "471",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "grad_norm": 8.820793151855469,
+      "rollout_seconds": 0.680334166972898,
+      "update_seconds": 0.6998217079089954,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "270",
+      "epoch": 1,
+      "rewards": [
+        0.3965255762463672,
+        1.0,
+        0.3965255762463672,
+        0.3965255762463672
+      ],
+      "grad_norm": 10.123281478881836,
+      "rollout_seconds": 0.6840725829824805,
+      "update_seconds": 1.0134903329890221,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11790204928,
+      "mps_retained_bytes": 9675931648
+    },
+    {
+      "id": "69",
+      "epoch": 1,
+      "rewards": [
+        0.33333333333333337,
+        0.0,
+        0.0,
+        0.33333333333333337
+      ],
+      "grad_norm": 11.958211898803711,
+      "rollout_seconds": 0.7849208749830723,
+      "update_seconds": 1.0131426660809666,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9667543040
+    },
+    {
+      "id": "92",
+      "epoch": 1,
+      "rewards": [
+        0.4690000933206748,
+        0.22009176629808017,
+        0.13886244387355454,
+        0.4690000933206748
+      ],
+      "grad_norm": 12.479427337646484,
+      "rollout_seconds": 0.713668999960646,
+      "update_seconds": 1.0105289170751348,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11798593536,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "442",
+      "epoch": 1,
+      "rewards": [
+        0.5637884576902256,
+        0.5637884576902256,
+        0.5637884576902256,
+        0.5637884576902256
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7481240420602262,
+      "update_seconds": 3.33995558321476e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9684402176,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "452",
+      "epoch": 1,
+      "rewards": [
+        0.3589542101716347,
+        0.3589542101716347,
+        0.0,
+        0.3589542101716347
+      ],
+      "grad_norm": 12.468411445617676,
+      "rollout_seconds": 0.6662459579529241,
+      "update_seconds": 0.7005302079487592,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11790204928,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "209",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8598319169832394,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "49",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.6848374495230163,
+        0.0,
+        0.3589542101716347
+      ],
+      "grad_norm": 19.029695510864258,
+      "rollout_seconds": 0.7402701660757884,
+      "update_seconds": 1.3724790830165148,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11824021504,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "163",
+      "epoch": 1,
+      "rewards": [
+        0.5250842331427514,
+        1.0,
+        0.5250842331427514,
+        0.5250842331427514
+      ],
+      "grad_norm": 8.522221565246582,
+      "rollout_seconds": 0.7043269999558106,
+      "update_seconds": 0.6903095000889152,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "204",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.13798567327742503,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 7.029421329498291,
+      "rollout_seconds": 0.9402714170282707,
+      "update_seconds": 1.033732832991518,
+      "generated_tokens": 23,
+      "mps_driver_bytes": 12150915072,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "70",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6547322910046205,
+      "update_seconds": 4.580942913889885e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9692790784,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "129",
+      "epoch": 1,
+      "rewards": [
+        0.8532721558012799,
+        0.8532721558012799,
+        0.0,
+        0.8532721558012799
+      ],
+      "grad_norm": 5.3571953773498535,
+      "rollout_seconds": 0.8856755830347538,
+      "update_seconds": 0.7119256249861792,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "332",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6517930419649929,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9684402176,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "411",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7825832910602912,
+      "update_seconds": 6.25033862888813e-07,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 9684402176,
+      "mps_retained_bytes": 9684320256
+    },
+    {
+      "id": "166",
+      "epoch": 1,
+      "rewards": [
+        0.7838409338645026,
+        0.2145894704617997,
+        0.7838409338645026,
+        0.2145894704617997
+      ],
+      "grad_norm": 12.33571720123291,
+      "rollout_seconds": 0.7402509590610862,
+      "update_seconds": 0.6997736250050366,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "226",
+      "epoch": 1,
+      "rewards": [
+        0.9537125187088151,
+        0.6738109341664468,
+        0.6738109341664468,
+        0.6738109341664468
+      ],
+      "grad_norm": 10.823226928710938,
+      "rollout_seconds": 0.6684086250606924,
+      "update_seconds": 0.695065459003672,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11773427712,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "91",
+      "epoch": 1,
+      "rewards": [
+        0.42215000375741857,
+        0.3649302102017379,
+        0.42215000375741857,
+        0.4156053110336411
+      ],
+      "grad_norm": 9.720444679260254,
+      "rollout_seconds": 0.7485148749547079,
+      "update_seconds": 0.9460442919516936,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11823628288,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "45",
+      "epoch": 1,
+      "rewards": [
+        0.07336392209936006,
+        0.07336392209936006,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 14.244847297668457,
+      "rollout_seconds": 0.8453721250407398,
+      "update_seconds": 1.3364964160136878,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 11798724608,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "334",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.02988761433588937,
+        0.0
+      ],
+      "grad_norm": 10.365294456481934,
+      "rollout_seconds": 0.891552583896555,
+      "update_seconds": 1.325924624921754,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 11832279040,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "393",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "grad_norm": 9.188627243041992,
+      "rollout_seconds": 0.7339221250731498,
+      "update_seconds": 0.6935295830480754,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "141",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7688805829966441,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "271",
+      "epoch": 1,
+      "rewards": [
+        0.7827068917847372,
+        0.7827068917847372,
+        0.7827068917847372,
+        0.7827068917847372
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6489115420263261,
+      "update_seconds": 4.169996827840805e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "74",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8794133339542896,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "139",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "grad_norm": 14.733570098876953,
+      "rollout_seconds": 0.7664779999759048,
+      "update_seconds": 1.0665442500030622,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11798724608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "33",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8795043329009786,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "72",
+      "epoch": 1,
+      "rewards": [
+        0.8340611153182702,
+        0.8340611153182702,
+        0.023143740645592423,
+        0.8340611153182702
+      ],
+      "grad_norm": 4.586914539337158,
+      "rollout_seconds": 0.7395327910780907,
+      "update_seconds": 0.6464190830010921,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11790073856,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "291",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.20601322094722546,
+        0.22397923410617848,
+        0.22397923410617848
+      ],
+      "grad_norm": 6.953888416290283,
+      "rollout_seconds": 0.7613855410600081,
+      "update_seconds": 1.3662666669115424,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11807113216,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "484",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        0.22009176629808017,
+        0.0
+      ],
+      "grad_norm": 6.977231502532959,
+      "rollout_seconds": 1.0448950841091573,
+      "update_seconds": 1.3717425420181826,
+      "generated_tokens": 27,
+      "mps_driver_bytes": 12192989184,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "281",
+      "epoch": 1,
+      "rewards": [
+        0.4584660801557625,
+        0.790775910220674,
+        0.4584660801557625,
+        0.790775910220674
+      ],
+      "grad_norm": 14.70903491973877,
+      "rollout_seconds": 0.6940852500265464,
+      "update_seconds": 0.7000653750728816,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11790204928,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "337",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8586301669711247,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "175",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.25996941123397327,
+        1.0,
+        0.25996941123397327
+      ],
+      "grad_norm": 11.865715026855469,
+      "rollout_seconds": 0.6944426670670509,
+      "update_seconds": 0.9946656250394881,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "112",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6528054580558091,
+      "update_seconds": 7.080379873514175e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "295",
+      "epoch": 1,
+      "rewards": [
+        0.18617532896157354,
+        0.0,
+        0.08966284300766812,
+        0.18617532896157354
+      ],
+      "grad_norm": 11.338082313537598,
+      "rollout_seconds": 0.7698466249275953,
+      "update_seconds": 1.348416458000429,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11823890432,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "397",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8366615410195664,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "283",
+      "epoch": 1,
+      "rewards": [
+        0.5069915613047878,
+        0.5069915613047878,
+        0.5069915613047878,
+        0.5069915613047878
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8571100829867646,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "444",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 22.525699615478516,
+      "rollout_seconds": 0.7035039999755099,
+      "update_seconds": 1.0131590829696506,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "341",
+      "epoch": 1,
+      "rewards": [
+        0.9477344873475498,
+        0.9477344873475498,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 12.146331787109375,
+      "rollout_seconds": 0.6698917080648243,
+      "update_seconds": 0.9946781250182539,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "412",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.5719409191630739,
+        0.694355946562825
+      ],
+      "grad_norm": 9.210090637207031,
+      "rollout_seconds": 0.676789041957818,
+      "update_seconds": 0.7178973329719156,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 12150915072,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "115",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        1.0,
+        0.5637884576902256
+      ],
+      "grad_norm": 10.100046157836914,
+      "rollout_seconds": 0.7716779580805451,
+      "update_seconds": 1.329673207947053,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11823890432,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "277",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.6610174548717319,
+        0.0,
+        0.03668196104968003
+      ],
+      "grad_norm": 9.15797233581543,
+      "rollout_seconds": 0.8613420419860631,
+      "update_seconds": 1.3089682080317289,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 12201246720,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "179",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.5422784580150619,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 8,
+      "mps_driver_bytes": 9692790784,
+      "mps_retained_bytes": 9692708864
+    },
+    {
+      "id": "149",
+      "epoch": 1,
+      "rewards": [
+        0.06625422345438904,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 16.797334671020508,
+      "rollout_seconds": 0.5924954171059653,
+      "update_seconds": 0.9900570829631761,
+      "generated_tokens": 10,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "213",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.0,
+        0.0,
+        0.694355946562825
+      ],
+      "grad_norm": 9.99760627746582,
+      "rollout_seconds": 0.7926418749848381,
+      "update_seconds": 1.0165549169760197,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 12192858112,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "76",
+      "epoch": 1,
+      "rewards": [
+        0.5821032065260975,
+        0.5821032065260975,
+        0.5821032065260975,
+        0.5821032065260975
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.758732583024539,
+      "update_seconds": 4.580942913889885e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "113",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7190777090145275,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "431",
+      "epoch": 1,
+      "rewards": [
+        0.665500430528152,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 4.239938735961914,
+      "rollout_seconds": 0.7912504579871893,
+      "update_seconds": 1.01211654196959,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11874091008,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "57",
+      "epoch": 1,
+      "rewards": [
+        0.5635086289379562,
+        0.5635086289379562,
+        0.5635086289379562,
+        0.5635086289379562
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7780879159690812,
+      "update_seconds": 6.660120561718941e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "184",
+      "epoch": 1,
+      "rewards": [
+        0.8926382747840401,
+        0.8926382747840401,
+        0.8926382747840401,
+        0.8926382747840401
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8448255839757621,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "95",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.33333333333333337,
+        0.0
+      ],
+      "grad_norm": 9.382221221923828,
+      "rollout_seconds": 0.7245471249334514,
+      "update_seconds": 1.0213449579896405,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11840536576,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "376",
+      "epoch": 1,
+      "rewards": [
+        0.5159958223394445,
+        0.5159958223394445,
+        0.5159958223394445,
+        0.5159958223394445
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6451994999079034,
+      "update_seconds": 4.5797787606716156e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "87",
+      "epoch": 1,
+      "rewards": [
+        0.5704044892860389,
+        0.5704044892860389,
+        1.0,
+        0.5704044892860389
+      ],
+      "grad_norm": 10.95624828338623,
+      "rollout_seconds": 0.6628678330453113,
+      "update_seconds": 0.6942590419203043,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "93",
+      "epoch": 1,
+      "rewards": [
+        0.40743168657718176,
+        0.40743168657718176,
+        0.40743168657718176,
+        0.40743168657718176
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7498069590656087,
+      "update_seconds": 4.169996827840805e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "474",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 9.27646541595459,
+      "rollout_seconds": 0.7986509170150384,
+      "update_seconds": 0.7018110830103979,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 12167692288,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "142",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7638036250136793,
+      "update_seconds": 4.5797787606716156e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "435",
+      "epoch": 1,
+      "rewards": [
+        0.5434417003179891,
+        0.17554440492323456,
+        0.37962081462451813,
+        0.6568177995565675
+      ],
+      "grad_norm": 7.637526035308838,
+      "rollout_seconds": 0.7431023330427706,
+      "update_seconds": 1.2339018339989707,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11781685248,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "1",
+      "epoch": 1,
+      "rewards": [
+        0.3649302102017379,
+        0.24095440361649048,
+        0.3649302102017379,
+        0.3649302102017379
+      ],
+      "grad_norm": 18.036136627197266,
+      "rollout_seconds": 0.6694012500811368,
+      "update_seconds": 0.6970662910025567,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "247",
+      "epoch": 1,
+      "rewards": [
+        0.7554661962991247,
+        0.7554661962991247,
+        0.7554661962991247,
+        0.7554661962991247
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.746298750047572,
+      "update_seconds": 4.169996827840805e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "357",
+      "epoch": 1,
+      "rewards": [
+        0.6834732387465436,
+        0.6970011491857465,
+        0.6834732387465436,
+        0.22009176629808017
+      ],
+      "grad_norm": 9.993276596069336,
+      "rollout_seconds": 0.7200498749734834,
+      "update_seconds": 1.0314139999682084,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11857444864,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "14",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.6750643316580717,
+        0.6750643316580717,
+        0.6750643316580717
+      ],
+      "grad_norm": 10.73513412475586,
+      "rollout_seconds": 0.7180211249506101,
+      "update_seconds": 1.0074159159557894,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11848925184,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "401",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.09063815133642783,
+        0.387887999376737
+      ],
+      "grad_norm": 8.92045783996582,
+      "rollout_seconds": 0.6712231250712648,
+      "update_seconds": 1.2980357500491664,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11798593536,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "378",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "grad_norm": 6.722214698791504,
+      "rollout_seconds": 0.9022731250151992,
+      "update_seconds": 1.0167656249832362,
+      "generated_tokens": 21,
+      "mps_driver_bytes": 12167692288,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "481",
+      "epoch": 1,
+      "rewards": [
+        0.6179449332035313,
+        0.6179449332035313,
+        0.6179449332035313,
+        0.6179449332035313
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6480877920985222,
+      "update_seconds": 4.5902561396360397e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "386",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.5670429581667766,
+        0.5670429581667766,
+        0.5670429581667766
+      ],
+      "grad_norm": 8.675697326660156,
+      "rollout_seconds": 0.6700600830372423,
+      "update_seconds": 0.6938347080722451,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "265",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8583189160563052,
+      "update_seconds": 4.169996827840805e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "58",
+      "epoch": 1,
+      "rewards": [
+        0.39838971970273285,
+        0.39838971970273285,
+        0.39838971970273285,
+        0.39838971970273285
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6373936670133844,
+      "update_seconds": 5.41098415851593e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "383",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7439613749738783,
+      "update_seconds": 4.5902561396360397e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "321",
+      "epoch": 1,
+      "rewards": [
+        0.15282202671858752,
+        1.0,
+        0.15282202671858752,
+        1.0
+      ],
+      "grad_norm": 6.7674055099487305,
+      "rollout_seconds": 0.8258347089868039,
+      "update_seconds": 1.3166913340101019,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 12167692288,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "39",
+      "epoch": 1,
+      "rewards": [
+        0.33333333333333337,
+        0.5637884576902256,
+        0.33333333333333337,
+        0.33333333333333337
+      ],
+      "grad_norm": 14.120576858520508,
+      "rollout_seconds": 0.7550233339425176,
+      "update_seconds": 0.6606266249436885,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11790073856,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "173",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.04455226209887732,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 18.34679412841797,
+      "rollout_seconds": 0.6864579160464928,
+      "update_seconds": 0.9955078340135515,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11823759360,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "79",
+      "epoch": 1,
+      "rewards": [
+        0.5181001594748443,
+        0.0,
+        0.5181001594748443,
+        0.5181001594748443
+      ],
+      "grad_norm": 4.951182842254639,
+      "rollout_seconds": 0.6865235839504749,
+      "update_seconds": 0.7173569169826806,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "363",
+      "epoch": 1,
+      "rewards": [
+        0.6501804739518687,
+        0.6501804739518687,
+        0.6501804739518687,
+        0.6501804739518687
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6526108750840649,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "29",
+      "epoch": 1,
+      "rewards": [
+        0.7151857987862356,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 11.619750022888184,
+      "rollout_seconds": 0.7219172500772402,
+      "update_seconds": 0.7021175830159336,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "4",
+      "epoch": 1,
+      "rewards": [
+        0.26689792213662733,
+        0.26689792213662733,
+        0.14216923284438973,
+        0.26689792213662733
+      ],
+      "grad_norm": 6.789455890655518,
+      "rollout_seconds": 0.850780958076939,
+      "update_seconds": 0.7249027909711003,
+      "generated_tokens": 19,
+      "mps_driver_bytes": 12192858112,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "132",
+      "epoch": 1,
+      "rewards": [
+        0.21222636597291458,
+        0.20785134924025245,
+        0.20785134924025245,
+        0.20785134924025245
+      ],
+      "grad_norm": 14.476853370666504,
+      "rollout_seconds": 0.6824596669757739,
+      "update_seconds": 0.6967281670076773,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9743040512
+    },
+    {
+      "id": "7",
+      "epoch": 1,
+      "rewards": [
+        0.33333333333333337,
+        0.5005962147771917,
+        0.5005962147771917,
+        0.5005962147771917
+      ],
+      "grad_norm": 22.945533752441406,
+      "rollout_seconds": 0.7718362499726936,
+      "update_seconds": 0.7016078750602901,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9743040512
+    },
+    {
+      "id": "225",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.2975541490581222
+      ],
+      "grad_norm": 17.407012939453125,
+      "rollout_seconds": 0.7442981670610607,
+      "update_seconds": 0.7035235409857705,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 12192858112,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "328",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7470673330826685,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "164",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7460639579221606,
+      "update_seconds": 4.169996827840805e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "445",
+      "epoch": 1,
+      "rewards": [
+        0.842063127520229,
+        0.842063127520229,
+        0.7217713111327612,
+        0.842063127520229
+      ],
+      "grad_norm": 11.405221939086914,
+      "rollout_seconds": 0.7151897500734776,
+      "update_seconds": 0.7492528329603374,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "429",
+      "epoch": 1,
+      "rewards": [
+        0.07336392209936006,
+        0.07336392209936006,
+        0.07336392209936006,
+        0.07336392209936006
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6534632080001757,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "237",
+      "epoch": 1,
+      "rewards": [
+        0.5352861443647993,
+        0.5352861443647993,
+        0.5352861443647993,
+        0.5352861443647993
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7409643329447135,
+      "update_seconds": 5.409820005297661e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "168",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 13.000044822692871,
+      "rollout_seconds": 0.7145131659926847,
+      "update_seconds": 0.6978792920708656,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "89",
+      "epoch": 1,
+      "rewards": [
+        0.5484844173648727,
+        0.5484844173648727,
+        0.5484844173648727,
+        0.5484844173648727
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7513982080854475,
+      "update_seconds": 6.670597940683365e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "5",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        0.33333333333333337,
+        0.12001861896278906
+      ],
+      "grad_norm": 10.691882133483887,
+      "rollout_seconds": 0.8085560420295224,
+      "update_seconds": 1.0186714580049738,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11840536576,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "118",
+      "epoch": 1,
+      "rewards": [
+        0.4066972554326934,
+        0.7550276532939807,
+        0.7550276532939807,
+        0.3891711256355607
+      ],
+      "grad_norm": 12.832588195800781,
+      "rollout_seconds": 0.7325005829334259,
+      "update_seconds": 0.9856957909651101,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "246",
+      "epoch": 1,
+      "rewards": [
+        0.33333333333333337,
+        0.33333333333333337,
+        0.33333333333333337,
+        0.33333333333333337
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7558394999941811,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "117",
+      "epoch": 1,
+      "rewards": [
+        0.5997125809225984,
+        0.5997125809225984,
+        0.5997125809225984,
+        0.5997125809225984
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6412507500499487,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "242",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.29572429941508355,
+        0.29572429941508355,
+        0.2048342475185909
+      ],
+      "grad_norm": 9.383186340332031,
+      "rollout_seconds": 0.7182776249246672,
+      "update_seconds": 0.9905001670122147,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11798593536,
+      "mps_retained_bytes": 9743040512
+    },
+    {
+      "id": "273",
+      "epoch": 1,
+      "rewards": [
+        0.47001826010185915,
+        0.5389830261406382,
+        0.47001826010185915,
+        0.5389830261406382
+      ],
+      "grad_norm": 7.33582878112793,
+      "rollout_seconds": 0.9599269590107724,
+      "update_seconds": 0.7121002080384642,
+      "generated_tokens": 24,
+      "mps_driver_bytes": 12159303680,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "140",
+      "epoch": 1,
+      "rewards": [
+        0.5843696273690621,
+        0.1159758728325473,
+        0.5843696273690621,
+        0.5843696273690621
+      ],
+      "grad_norm": 13.89167594909668,
+      "rollout_seconds": 0.6558533339994028,
+      "update_seconds": 0.6432392080314457,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 11798462464,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "480",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7221291669411585,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "373",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7461479159537703,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "26",
+      "epoch": 1,
+      "rewards": [
+        0.9477344873475498,
+        0.9477344873475498,
+        0.9477344873475498,
+        0.9477344873475498
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7414399579865858,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "339",
+      "epoch": 1,
+      "rewards": [
+        0.8889173285594402,
+        0.8889173285594402,
+        0.8889173285594402,
+        0.8889173285594402
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7805899999802932,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "382",
+      "epoch": 1,
+      "rewards": [
+        0.5921055141178829,
+        0.5921055141178829,
+        0.5734654091600279,
+        0.14666876434217202
+      ],
+      "grad_norm": 9.411316871643066,
+      "rollout_seconds": 0.6934712500078604,
+      "update_seconds": 0.9996610409580171,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 12201246720,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "245",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 22.120582580566406,
+      "rollout_seconds": 0.6599293749313802,
+      "update_seconds": 0.6677122080000117,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 11806851072,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "160",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6703281250083819,
+      "update_seconds": 5.419133231043816e-07,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "223",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6426926249405369,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "422",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7402465830091387,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "400",
+      "epoch": 1,
+      "rewards": [
+        0.3088720787393924,
+        0.0,
+        0.21501812929496175,
+        0.0
+      ],
+      "grad_norm": 8.876374244689941,
+      "rollout_seconds": 0.9605862500611693,
+      "update_seconds": 1.028068457962945,
+      "generated_tokens": 24,
+      "mps_driver_bytes": 12150915072,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "56",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7085239589214325,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "224",
+      "epoch": 1,
+      "rewards": [
+        0.13886244387355454,
+        0.13886244387355454,
+        0.13886244387355454,
+        0.13886244387355454
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.742876874981448,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "182",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7457768329186365,
+      "update_seconds": 6.669433787465096e-07,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "267",
+      "epoch": 1,
+      "rewards": [
+        0.5416870696036743,
+        0.5416870696036743,
+        0.6909032516569062,
+        0.5416870696036743
+      ],
+      "grad_norm": 5.670282363891602,
+      "rollout_seconds": 0.8013793750433251,
+      "update_seconds": 0.7116039999527857,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11823759360,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "191",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6513997090514749,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "396",
+      "epoch": 1,
+      "rewards": [
+        0.5079525961276137,
+        0.0,
+        0.5079525961276137,
+        0.5079525961276137
+      ],
+      "grad_norm": 22.52775001525879,
+      "rollout_seconds": 0.6179847919847816,
+      "update_seconds": 0.6973462499445304,
+      "generated_tokens": 11,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "335",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.0,
+        0.8006937664098819,
+        0.0
+      ],
+      "grad_norm": 21.881093978881836,
+      "rollout_seconds": 0.6932573750382289,
+      "update_seconds": 0.985650832997635,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "399",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "grad_norm": 8.276206016540527,
+      "rollout_seconds": 0.9046408330323175,
+      "update_seconds": 0.7017245839815587,
+      "generated_tokens": 22,
+      "mps_driver_bytes": 12192858112,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "359",
+      "epoch": 1,
+      "rewards": [
+        0.6295856119783005,
+        0.6295856119783005,
+        0.6295856119783005,
+        0.6295856119783005
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7264426670735702,
+      "update_seconds": 5.409820005297661e-07,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "212",
+      "epoch": 1,
+      "rewards": [
+        0.055176610840879596,
+        0.055176610840879596,
+        0.055176610840879596,
+        0.055176610840879596
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6418153750710189,
+      "update_seconds": 5.83939254283905e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "3",
+      "epoch": 1,
+      "rewards": [
+        0.955830517697074,
+        0.955830517697074,
+        0.955830517697074,
+        0.33333333333333337
+      ],
+      "grad_norm": 15.792399406433105,
+      "rollout_seconds": 0.71251141699031,
+      "update_seconds": 1.000048583955504,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "398",
+      "epoch": 1,
+      "rewards": [
+        0.17002304381943067,
+        0.8188458073987622,
+        0.17002304381943067,
+        0.17002304381943067
+      ],
+      "grad_norm": 24.420040130615234,
+      "rollout_seconds": 0.5915280419867486,
+      "update_seconds": 0.9845479159848765,
+      "generated_tokens": 9,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "486",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6404855829896405,
+      "update_seconds": 5.84055669605732e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "459",
+      "epoch": 1,
+      "rewards": [
+        0.18496630421416344,
+        0.18496630421416344,
+        0.18496630421416344,
+        0.18496630421416344
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7481939579593018,
+      "update_seconds": 5.830079317092896e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "222",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.13305201013572895,
+        0.13305201013572895,
+        0.13305201013572895
+      ],
+      "grad_norm": 7.281007766723633,
+      "rollout_seconds": 0.6880033330526203,
+      "update_seconds": 0.9959415419725701,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11806982144,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "114",
+      "epoch": 1,
+      "rewards": [
+        0.5159958223394445,
+        0.5159958223394445,
+        0.5159958223394445,
+        0.5159958223394445
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8128283750265837,
+      "update_seconds": 5.83939254283905e-07,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "364",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.13886244387355454,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 12.092605590820312,
+      "rollout_seconds": 0.9276734580053017,
+      "update_seconds": 1.3496418329887092,
+      "generated_tokens": 23,
+      "mps_driver_bytes": 12201377792,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "161",
+      "epoch": 1,
+      "rewards": [
+        0.09142182315178937,
+        0.0,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "grad_norm": 5.830384731292725,
+      "rollout_seconds": 0.85355250001885,
+      "update_seconds": 1.0354688339866698,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 11832279040,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "261",
+      "epoch": 1,
+      "rewards": [
+        0.07336392209936006,
+        0.07336392209936006,
+        0.8611375561264454,
+        0.0
+      ],
+      "grad_norm": 6.9916510581970215,
+      "rollout_seconds": 0.7906117918901145,
+      "update_seconds": 0.9876817909535021,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11832147968,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "286",
+      "epoch": 1,
+      "rewards": [
+        0.7759944384848244,
+        0.7759944384848244,
+        0.7273298443105218,
+        0.7759944384848244
+      ],
+      "grad_norm": 11.921332359313965,
+      "rollout_seconds": 0.7046436660457402,
+      "update_seconds": 0.6989152079913765,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11840536576,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "262",
+      "epoch": 1,
+      "rewards": [
+        0.3222722491219547,
+        0.3222722491219547,
+        0.3222722491219547,
+        0.3222722491219547
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8616019999608397,
+      "update_seconds": 4.5797787606716156e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "46",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7531207500724122,
+      "update_seconds": 5.409820005297661e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "40",
+      "epoch": 1,
+      "rewards": [
+        0.5955189330975376,
+        0.5955189330975376,
+        0.5955189330975376,
+        0.5955189330975376
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7533994580153376,
+      "update_seconds": 7.080379873514175e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "127",
+      "epoch": 1,
+      "rewards": [
+        0.7799082337019199,
+        0.7799082337019199,
+        0.7799082337019199,
+        0.7799082337019199
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6363152499543503,
+      "update_seconds": 7.080379873514175e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "284",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6358756249537691,
+      "update_seconds": 4.5797787606716156e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "272",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.80317487497814,
+      "update_seconds": 4.5902561396360397e-07,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "390",
+      "epoch": 1,
+      "rewards": [
+        0.22009176629808017,
+        0.22009176629808017,
+        0.22009176629808017,
+        0.22009176629808017
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8574468749575317,
+      "update_seconds": 6.660120561718941e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9724248064,
+      "mps_retained_bytes": 9724166144
+    },
+    {
+      "id": "97",
+      "epoch": 1,
+      "rewards": [
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825,
+        0.694355946562825
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7053052090341225,
+      "update_seconds": 6.25033862888813e-07,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 9724248064,
+      "mps_retained_bytes": 9724166144
+    },
+    {
+      "id": "472",
+      "epoch": 1,
+      "rewards": [
+        0.22009176629808017,
+        0.03668196104968003,
+        0.03668196104968003,
+        0.03668196104968003
+      ],
+      "grad_norm": 7.0684638023376465,
+      "rollout_seconds": 0.679139457992278,
+      "update_seconds": 0.9972881670109928,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11798593536,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "370",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.618385334033519,
+      "update_seconds": 6.249174475669861e-07,
+      "generated_tokens": 11,
+      "mps_driver_bytes": 9734733824,
+      "mps_retained_bytes": 9734651904
+    },
+    {
+      "id": "430",
+      "epoch": 1,
+      "rewards": [
+        0.45298473672387823,
+        0.45298473672387823,
+        0.45298473672387823,
+        0.0
+      ],
+      "grad_norm": 9.525410652160645,
+      "rollout_seconds": 0.774086624966003,
+      "update_seconds": 0.706986750010401,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11832147968,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "180",
+      "epoch": 1,
+      "rewards": [
+        0.4487910888988174,
+        1.0,
+        0.9537125187088151,
+        0.9537125187088151
+      ],
+      "grad_norm": 5.695954322814941,
+      "rollout_seconds": 0.7731959170196205,
+      "update_seconds": 0.9973573329625651,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11823759360,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "389",
+      "epoch": 1,
+      "rewards": [
+        0.49738113253454846,
+        0.49738113253454846,
+        0.46900009332067477,
+        0.4261560046354771
+      ],
+      "grad_norm": 10.949050903320312,
+      "rollout_seconds": 0.7700242910068482,
+      "update_seconds": 0.993358499952592,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11823759360,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "0",
+      "epoch": 1,
+      "rewards": [
+        0.5123033571450284,
+        0.5123033571450284,
+        0.5123033571450284,
+        0.5123033571450284
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7456434580963105,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "111",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7417609170079231,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9726345216,
+      "mps_retained_bytes": 9726263296
+    },
+    {
+      "id": "436",
+      "epoch": 1,
+      "rewards": [
+        0.3965255762463672,
+        0.4066972554326934,
+        0.4066972554326934,
+        0.3965255762463672
+      ],
+      "grad_norm": 9.500608444213867,
+      "rollout_seconds": 0.8013206250034273,
+      "update_seconds": 0.7043561250902712,
+      "generated_tokens": 18,
+      "mps_driver_bytes": 11823759360,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "120",
+      "epoch": 1,
+      "rewards": [
+        0.6921161927624769,
+        0.6921161927624769,
+        0.6921161927624769,
+        0.6921161927624769
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7644837920088321,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "438",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        0.7367599437581304,
+        0.7367599437581304,
+        0.7273298443105218
+      ],
+      "grad_norm": 8.645715713500977,
+      "rollout_seconds": 0.723434624960646,
+      "update_seconds": 1.067102333996445,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11823890432,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "292",
+      "epoch": 1,
+      "rewards": [
+        0.1196514033905449,
+        0.1196514033905449,
+        0.1196514033905449,
+        0.1196514033905449
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.645440167048946,
+      "update_seconds": 6.25033862888813e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "258",
+      "epoch": 1,
+      "rewards": [
+        0.7586611315770575,
+        0.7586611315770575,
+        0.7586611315770575,
+        0.3589542101716347
+      ],
+      "grad_norm": 7.481209754943848,
+      "rollout_seconds": 0.7641754160868004,
+      "update_seconds": 0.7020515830954537,
+      "generated_tokens": 17,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "293",
+      "epoch": 1,
+      "rewards": [
+        0.21631052511061552,
+        0.1196514033905449,
+        0.21631052511061552,
+        0.1196514033905449
+      ],
+      "grad_norm": 12.402388572692871,
+      "rollout_seconds": 0.6915498749585822,
+      "update_seconds": 0.691418958012946,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11815370752,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "331",
+      "epoch": 1,
+      "rewards": [
+        0.49603760342286135,
+        0.49603760342286135,
+        0.49603760342286135,
+        0.49603760342286135
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.8523410829948261,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 9717956608,
+      "mps_retained_bytes": 9717874688
+    },
+    {
+      "id": "355",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "grad_norm": 15.686017990112305,
+      "rollout_seconds": 0.6865102500887588,
+      "update_seconds": 1.3618408750044182,
+      "generated_tokens": 14,
+      "mps_driver_bytes": 11815632896,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "16",
+      "epoch": 1,
+      "rewards": [
+        0.43887756526942745,
+        0.43887756526942745,
+        0.43887756526942745,
+        0.43887756526942745
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6492096669971943,
+      "update_seconds": 4.5797787606716156e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "221",
+      "epoch": 1,
+      "rewards": [
+        0.6970011491857465,
+        0.6970011491857465,
+        0.6970011491857465,
+        0.6200631707173111
+      ],
+      "grad_norm": 3.9164459705352783,
+      "rollout_seconds": 0.8581450420897454,
+      "update_seconds": 0.9528094580164179,
+      "generated_tokens": 20,
+      "mps_driver_bytes": 12125618176,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "108",
+      "epoch": 1,
+      "rewards": [
+        0.7517844850103086,
+        0.22009176629808017,
+        0.22009176629808017,
+        0.7517844850103086
+      ],
+      "grad_norm": 11.118271827697754,
+      "rollout_seconds": 0.7466436249669641,
+      "update_seconds": 0.9653042500140145,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11798462464,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "465",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6434362500440329,
+      "update_seconds": 4.5890919864177704e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9709568000,
+      "mps_retained_bytes": 9709486080
+    },
+    {
+      "id": "156",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.6592194812166503,
+        0.04522848179705543,
+        0.6592194812166503
+      ],
+      "grad_norm": 11.72221565246582,
+      "rollout_seconds": 0.7410527910105884,
+      "update_seconds": 1.0453653750009835,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 11832279040,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "414",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.772218415979296,
+      "update_seconds": 5.419133231043816e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "449",
+      "epoch": 1,
+      "rewards": [
+        0.914856882358379,
+        0.22009176629808017,
+        0.914856882358379,
+        0.16421958630632805
+      ],
+      "grad_norm": 8.779340744018555,
+      "rollout_seconds": 0.7108000000007451,
+      "update_seconds": 1.2871507499366999,
+      "generated_tokens": 15,
+      "mps_driver_bytes": 11790204928,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "71",
+      "epoch": 1,
+      "rewards": [
+        0.589088768612251,
+        0.589088768612251,
+        0.589088768612251,
+        0.589088768612251
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7602184159914032,
+      "update_seconds": 6.660120561718941e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "421",
+      "epoch": 1,
+      "rewards": [
+        0.8611375561264454,
+        0.8611375561264454,
+        0.8611375561264454,
+        0.8611375561264454
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7477004170650616,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "410",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6604799579363316,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "227",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": 16.55655288696289,
+      "rollout_seconds": 0.6254423749633133,
+      "update_seconds": 1.2642169590108097,
+      "generated_tokens": 11,
+      "mps_driver_bytes": 11765039104,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "243",
+      "epoch": 1,
+      "rewards": [
+        0.4602839781042224,
+        0.4602839781042224,
+        0.4602839781042224,
+        0.4602839781042224
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6469519160455093,
+      "update_seconds": 5.420297384262085e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "174",
+      "epoch": 1,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6651425419840962,
+      "update_seconds": 5.83939254283905e-07,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "201",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.741269874968566,
+      "update_seconds": 7.079215720295906e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "434",
+      "epoch": 1,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.7452897500479594,
+      "update_seconds": 6.25033862888813e-07,
+      "generated_tokens": 16,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "313",
+      "epoch": 1,
+      "rewards": [
+        0.49998295509338914,
+        0.5556566185791553,
+        0.49998295509338914,
+        0.49998295509338914
+      ],
+      "grad_norm": 15.578611373901367,
+      "rollout_seconds": 0.5893554999493062,
+      "update_seconds": 0.6980141249950975,
+      "generated_tokens": 10,
+      "mps_driver_bytes": 11781816320,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "122",
+      "epoch": 1,
+      "rewards": [
+        0.54512467120655,
+        0.0,
+        0.22009176629808017,
+        0.22009176629808017
+      ],
+      "grad_norm": 15.620123863220215,
+      "rollout_seconds": 0.6710929579567164,
+      "update_seconds": 1.3224796659778804,
+      "generated_tokens": 13,
+      "mps_driver_bytes": 11798724608,
+      "mps_retained_bytes": 9701097472
+    },
+    {
+      "id": "457",
+      "epoch": 1,
+      "rewards": [
+        0.7799082337019198,
+        0.7799082337019198,
+        0.7799082337019198,
+        0.7799082337019198
+      ],
+      "grad_norm": null,
+      "rollout_seconds": 0.6401886669918895,
+      "update_seconds": 5.00003807246685e-07,
+      "generated_tokens": 12,
+      "mps_driver_bytes": 9701179392,
+      "mps_retained_bytes": 9701097472
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "method": "sft",
+  "runtime": {
+    "model": "results/order_support/qwen3.5-4b/sft-checkpoint/model",
+    "revision": null,
+    "adapter": null,
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "73ecceeb1b9557be864820f2c856bf40bef8754f",
+    "code_has_uncommitted_changes": false
+  },
+  "train_file": "results/order_support/qwen3.5-4b/repeat/warm-chat.jsonl",
+  "train_sha256": "5d371d0d7cd972a95cdd3c66dbda5f04fbbfc814d343eaa795a97f2aacff17a8",
+  "valid_file": null,
+  "rows": 12,
+  "groups": 12,
+  "trained": "lora",
+  "rank": 8,
+  "target_modules": [
+    "all-linear"
+  ],
+  "trainable_weights": 16232448,
+  "learning_rate": 0.0001,
+  "seed": 42,
+  "template_args": {
+    "enable_thinking": false
+  },
+  "steps": 12,
+  "training_seconds": 14.701997749973089,
+  "epochs": [
+    {
+      "epoch": 1,
+      "training_loss": 0.11294530889184291,
+      "step_losses": [
+        0.9396912455558777,
+        0.02516290917992592,
+        0.006444367580115795,
+        0.030073869973421097,
+        0.023733248934149742,
+        0.0006503225304186344,
+        0.0005855027120560408,
+        0.3128758668899536,
+        0.0027238402981311083,
+        0.011593868024647236,
+        0.0001425823720637709,
+        0.0016660826513543725
+      ]
+    }
+  ]
+}

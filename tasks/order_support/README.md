@@ -6,6 +6,8 @@ One field changes the correct answer: with the same question and the same order,
 
 All customers, orders and conversations are synthetic. A coding agent wrote them, and no person has reviewed the full set.
 
+[Part 3 on repeat purchases](GRPO.md) uses the same two tools with dated purchases and separate fixtures. It tests GRPO against more SFT from the Part 1 checkpoint.
+
 ## Files
 
 | File | What it is |

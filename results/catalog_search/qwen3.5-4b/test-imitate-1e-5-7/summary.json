@@ -1,0 +1,38 @@
+{
+  "cases": 160,
+  "groups": 160,
+  "passed": 41,
+  "cases_with_critical_error": 0,
+  "mean_reward": 0.549213647731401,
+  "failure_reasons": {
+    "no_exact_first_hit": 119
+  },
+  "seconds_p50": 0.18302816699724644,
+  "seconds_p95": 0.22570520802401006,
+  "runtime": {
+    "model": "results/order_support/qwen3.5-4b/sft-checkpoint/model",
+    "revision": null,
+    "adapter": "run/search/imitate-1e-5-7/adapter",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "device": "mps",
+    "precision": "bf16",
+    "platform": "Darwin arm64",
+    "python": "3.11.16",
+    "versions": {
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0"
+    },
+    "code_commit": "4799b8416fac252d3a777bfefc2a6ea19d16fe42",
+    "code_has_uncommitted_changes": false
+  },
+  "data_file": "run/wands/test.jsonl",
+  "data_sha256": "0bd6ba607f89f2bde9b7d901287d231e402aa7d04c937b6fb9907e9138dd96e8",
+  "task": "tasks.catalog_search",
+  "variant": null,
+  "template_args": {
+    "enable_thinking": false
+  },
+  "max_new_tokens": 24,
+  "decoding": "greedy"
+}
