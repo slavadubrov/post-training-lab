@@ -71,6 +71,11 @@ def main() -> None:
                 default=0,
                 help="also measure the validation pairs every N steps",
             )
+            command.add_argument(
+                "--keep-checkpoints",
+                action="store_true",
+                help="save the adapter at every validation point, as step-N",
+            )
         else:
             command.add_argument("--train", required=True)
         command.add_argument("--rank", type=int, default=16)
@@ -80,7 +85,15 @@ def main() -> None:
             action="store_true",
             help="train all weights in 32-bit precision and save a whole model",
         )
-        command.add_argument("--learning-rate", type=float, default=1e-4)
+        command.add_argument(
+            "--gradient-checkpointing",
+            action="store_true",
+            help="need less memory: compute activations again in the backward pass",
+        )
+        # DPO needs a much lower rate. With 1e-4 the order-support model repeated one word.
+        command.add_argument(
+            "--learning-rate", type=float, default=5e-6 if name == "dpo" else 1e-4
+        )
         command.add_argument("--max-length", type=int, default=2048)
         if name != "check":
             command.add_argument("--valid")

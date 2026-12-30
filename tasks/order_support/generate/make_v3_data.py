@@ -1,7 +1,7 @@
-"""Write data/study-v3.json: the study-v2 data with 150 more training customers.
+"""Write study-v3.json: the study-v2 data with 150 more training customers.
 
-Run once after make_v2_data.py: python scripts/make_v3_data.py
-The first 50 training customers are unchanged, so --train-groups 10, 50 and 200 give
+Run once after make_v2_data.py: uv run python tasks/order_support/generate/make_v3_data.py
+The first 50 training customers are unchanged, so the first 10, 50 and 200 customers give
 three nested training sets of 12, 60 and 240 conversations for a learning curve.
 Validation is unchanged. The script stops if a new customer, order, item or sentence
 occurs in validation or in final-test-b.json.

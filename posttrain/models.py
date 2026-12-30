@@ -26,11 +26,14 @@ def load(
     adapter: str | None = None,
     full_precision: bool = False,
     four_bit: bool = False,
+    gradient_checkpointing: bool = False,
 ) -> tuple[Any, Any, dict]:
     """Return the tokenizer, the model in evaluation mode and a record of the run environment.
 
     `full_precision` loads 32-bit weights, which training all weights needs.
     `four_bit` loads the base model in 4-bit precision for QLoRA (NVIDIA only).
+    `gradient_checkpointing` computes most activations again in the backward pass instead of
+    keeping them. Training then needs less memory. The gradients are the same.
     """
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -69,6 +72,8 @@ def load(
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
     else:
         model.to(device)
+    if gradient_checkpointing:
+        model.activation_checkpointing_enable()
     if adapter:
         from peft import PeftModel
 
