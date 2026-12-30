@@ -1,6 +1,8 @@
 import json
 import unittest
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from posttrain import evaluate, sft
@@ -172,6 +174,35 @@ class RolloutTests(unittest.TestCase):
 
 
 class CompareTests(unittest.TestCase):
+    def test_exact_pass_rate(self) -> None:
+        run = {str(i): {"passed": i < 14} for i in range(100)}
+
+        def checks(rate: float) -> dict[str, bool]:
+            return evaluate.decide(
+                run, [run], min_pass_rate=rate, min_gain=None, no_critical=False
+            )
+
+        self.assertEqual(checks(0.14), {"passes at least 14": True})
+        run["0"]["passed"] = False
+        self.assertEqual(checks(0.14), {"passes at least 14": False})
+        for rate in [-0.1, 1.1, float("nan")]:
+            with self.assertRaises(SystemExit):
+                checks(rate)
+
+    def test_trace_ids_and_counts(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "summary.json").write_text('{"cases": 2}')
+            for ids in [[], ["a"], ["a", "a"], ["a", " "], ["a", "b"]]:
+                (root / "traces.jsonl").write_text(
+                    "\n".join(json.dumps({"id": i, "verdict": {}}) for i in ids)
+                )
+                if ids == ["a", "b"]:
+                    self.assertEqual(list(evaluate.verdicts(directory)), ids)
+                else:
+                    with self.assertRaises(SystemExit):
+                        evaluate.verdicts(directory)
+
     def test_paired_outcomes_and_the_acceptance_rule(self) -> None:
         def run(*passed, critical=()):
             return {

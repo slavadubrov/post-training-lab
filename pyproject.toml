@@ -1,7 +1,8 @@
 [project]
 name = "post-training-lab"
 version = "0.1.0"
-requires-python = ">=3.11,<3.12"
+license = "MIT"
+requires-python = ">=3.12"
 dependencies = ["torch>=2.8.0", "transformers>=5.24", "peft>=0.22", "torchvision", "pillow"]
 
 [project.optional-dependencies]
@@ -16,8 +17,6 @@ dev = [
 
 [tool.uv]
 exclude-newer = "7 days"
-# The pilot used younger releases of these packages. Remove these dates after 2026-12-11.
-exclude-newer-package = { filelock = "2026-12-06T00:00:00Z", idna = "2026-12-06T00:00:00Z", regex = "2026-12-06T00:00:00Z" }
 environments = [
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
     "sys_platform == 'linux' and platform_machine == 'x86_64'",
@@ -31,5 +30,16 @@ project-includes = ["**/*.py"]
 # Each framework checks its trainer with its own interpreter.
 project-excludes = ["frameworks/trl/**", "frameworks/unsloth_mlx/train.py", "frameworks/unsloth_mlx/.venv/**"]
 
+[tool.skylos]
+# run/ and results/ hold outputs and local model files, no code.
+exclude = [".env", ".env.*", ".skylos", "run", "results"]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
 [tool.skylos.gate]
 max_high = 0
+max_quality = 100000 # complexity and style findings are advice
+# Three accepted. GHSA-rr9w-vmjp-9cg9 is in Pillow's ImageMath, which this project does not call.
+# Pillow 13.0.0 is the newest release. GHSA-p9cj-vqc4-6qf6 is in `transformers serve`, which it does not
+# use. It counts twice: both lock files in frameworks/ keep the Transformers version of the saved runs.
+max_dependency_vulnerabilities = 3
